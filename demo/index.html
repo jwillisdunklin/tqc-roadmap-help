@@ -11075,10 +11075,11 @@ window.HELP_TOPICS = [
       '**Audio**: choose **Resource** (or an assignment) and use **Attach a file** with an MP3 or M4A file up to 10 MB. People see **▶ Play recording** and listen right in the course. Other formats (WAV, AAC) need to be saved as MP3 or M4A first; an iPhone Voice Memo shared to Files is already M4A.',
       '**Check videos** (on **Classes**, and on the Business courses list) asks YouTube whether every course video still plays here and lists any that are private, deleted, or blocked from embedding, with the courses that use them.'] },
   { id: 'business-area', roles: ['admin'], title: 'Business courses (for approved business sign-ins)', requires: ['getBusinessCourses', 'importBusinessCourses', 'removeBusinessCourse', 'listCourseVideos'],
-    steps: ['Approved business sign-ins choose **Education** (the superintendent program), **Business** (corporate leadership courses), or **Leadership Roadmap Sample Client** (the Meridian Group sample, described below) after signing in. To switch, click **Education · Switch** or **Business · Switch** at the top.',
+    steps: ['Approved business sign-ins choose **Education** (the superintendent program), **Superintendent Roadmap Sample** (the superintendent program with fictional people), **Business** (corporate leadership courses), or **Leadership Roadmap Sample Client** (the Meridian Group sample) after signing in. To switch, click **Education · Switch** or **Business · Switch** at the top.',
       'The **Business courses** list groups courses by client category. Type in the search box to find a course by name, code, or client; click a course to open it, build its modules, and add content the same way as any course.',
       '**Add courses from a TalentLMS report**: in TalentLMS open **Reports → Courses → Save as CSV**, then choose that file (CSV, up to 2 MB). Each course’s name, code, and category come across; courses already here are skipped. A file that isn’t a TalentLMS course report is refused with a message.',
       '**Remove** takes a course off the list but keeps its content; it can be put back on the spreadsheet’s Courses tab (Active = TRUE). **Check videos** checks this area’s course videos.',
+      '**Superintendent Roadmap Sample** opens the superintendent program as the public demo shows it: fictional superintendents, districts, and progress. Use the buttons above it to view as a **Superintendent**, **Mentor/coach**, **Board president**, or **Site administrator**; **Open in a new tab** shows it full size. Nothing in it is saved or touches the real program. **Choose an area** (or the **Switch** button at the top) goes back.',
       '**Leadership Roadmap Sample Client** (on the choice screen, or the card at the top of the Business list) opens the Leadership Roadmap for Business sample; see **Leadership Roadmap for Business (sample client)**.',
       'In Business, the top line, footer, and privacy reminder use business wording (no DESE or AASA references, and a reminder not to enter confidential employee information). The sign-in page and the choice screen use wording for both programs.',
       'Business courses never appear in the superintendent pathway, its catalog, or its reports, and administrators who aren’t approved business sign-ins don’t see them.'] },
@@ -11591,8 +11592,8 @@ window.HELP_TOPICS = [
     // A business login (Settings BUSINESS_EMAILS) chooses Education or Business; the pathway's tabs belong to Education.
     var areaBtn = document.getElementById('areaBtn');
     setAreaText();
-    areaBtn.hidden = !D.viewer.business || !S.area;
-    areaBtn.innerHTML = icon('grid') + ' <span class="btn-label">' + (S.area === 'business' ? 'Business' : 'Education') + ' · Switch</span>';
+    areaBtn.hidden = !D.viewer.business || (!S.area && !S.supSample);
+    areaBtn.innerHTML = icon('grid') + ' <span class="btn-label">' + (S.supSample && !S.area ? 'Superintendent sample' : S.area === 'business' ? 'Business' : 'Education') + ' · Switch</span>';
     if (D.viewer.business && S.area !== 'education') { nav.hidden = true; bar.hidden = true; back.hidden = !S.area || (!S.biz && S.view !== 'help'); return; }
     if (D.viewer.isBoard) { nav.hidden=true; help.hidden=true; back.hidden=true; bar.hidden=true; return; }
     help.hidden=false;
@@ -11710,7 +11711,7 @@ window.HELP_TOPICS = [
     var D = S.data;
     if (D.viewer.isBoard) { $app.innerHTML=sharedReportHtml(D.boardReport,true); return; }
     if (D.viewer.business && S.area !== 'education') {
-      if (!S.area) { $app.innerHTML = areaChooserHtml(); return; }
+      if (!S.area) { if (S.supSample) { renderSupSample(); return; } $app.innerHTML = areaChooserHtml(); return; }
       if (S.view === 'help') { renderHelp(); return; }
       renderBusiness(); return;
     }
@@ -13259,6 +13260,7 @@ window.HELP_TOPICS = [
     };
     return '<section class="card section area-pick"><div class="section-head"><h2>Where would you like to go?</h2><p>You can switch any time with the button at the top of the page.</p></div>' +
       '<div class="area-grid">' + card('education', 'map', 'Education', 'The superintendent pathway: roster, classes, calendar, and reports.') +
+      card('education', 'cap', 'Superintendent Roadmap Sample', 'The New/Early Career Superintendent Pathway with fictional superintendents and districts: see what a superintendent, a mentor/coach, a board president, and a site administrator each see.', 'area-sup-sample') +
       card('business', 'grid', 'Business', 'Corporate leadership and apprenticeship courses brought over from TalentLMS.') +
       card('business', 'users', 'Leadership Roadmap Sample Client', 'Leadership Roadmap for Business, shown with Meridian Group, a fictional client: job descriptions become competency rubrics, each person gets a development plan and a TQC coach, and progress is proven, not just completed.', 'area-sample') + '</div></section>';
   }
@@ -13353,6 +13355,21 @@ window.HELP_TOPICS = [
     go({ biz: hit.code, cwTab: 'home', cwItem: '' });
     toast('Opened ' + hit.title + ' from the sample.');
   });
+  /*
+   * Superintendent Roadmap Sample: the public demo (rebuilt from this code each time the Help site is published, with
+   * fictional people only) shown inside this page, with a role switcher. Nothing in it touches the real program.
+   */
+  var SUP_SAMPLE_ROLES = [['sup', 'Superintendent'], ['coach', 'Mentor/coach'], ['board', 'Board president'], ['admin', 'Site administrator']];
+  function renderSupSample() {
+    var role = S.supRole || 'sup', base = (HELP_SITE || 'https://jwillisdunklin.github.io/tqc-roadmap-help/').replace(/\/?$/, '/');
+    var src = base + 'demo/?as=' + encodeURIComponent(role);
+    $app.innerHTML = '<section class="card section biz-sample-view"><button class="linkish back" type="button" data-act="area-choose">' + icon('chevron') + ' Choose an area</button>' +
+      '<div class="section-head"><h2>Superintendent Roadmap Sample</h2><p class="muted small">The New/Early Career Superintendent Pathway with fictional superintendents, districts, and progress. Choose whose view to see; each one sees a different part of the program. Nothing here is saved, and it never touches the real program.</p></div>' +
+      '<div role="group" aria-label="View as" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px">' + SUP_SAMPLE_ROLES.map(function (r) {
+        return '<button type="button" class="btn' + (r[0] === role ? ' btn-primary' : '') + '" data-act="sup-sample-role" data-role="' + r[0] + '" aria-pressed="' + (r[0] === role) + '">' + esc(r[1]) + '</button>';
+      }).join('') + '<a class="btn" href="' + esc(src) + '" target="_blank" rel="noopener">' + icon('external') + ' Open in a new tab</a></div>' +
+      '<iframe class="pw-frame" title="Superintendent Roadmap Sample: ' + esc((SUP_SAMPLE_ROLES.filter(function (r) { return r[0] === role; })[0] || [])[1] || '') + ' view" src="' + esc(src) + '" loading="eager"></iframe></section>';
+  }
   function renderBusiness() {
     if (S.bizSample && !S.biz) { renderPathwaysSample(); return; }
     if (S.biz) { if (window.TQC_COURSE) window.TQC_COURSE.open(S.biz, ''); return; }
@@ -13992,9 +14009,11 @@ window.HELP_TOPICS = [
     if (act && act.indexOf('cw-') === 0 && window.TQC_COURSE && window.TQC_COURSE.handle(act, el)) return;
     if (act === 'course-create') { window.TQC_COURSE.createCourse(); return; }
     if (act === 'import-open') { go({ view: 'import', course: null }); return; }
-    if (act === 'area-pick') { S.bizSample = false; setArea(el.dataset.area); S.stack = []; S.biz = null; S.course = null; S.view = 'roadmap'; S.bizNote = ''; if (window.TQC_COURSE) window.TQC_COURSE.reset(); render(); window.scrollTo(0, 0); return; }
-    if (act === 'area-sample') { setArea('business'); S.stack = []; S.biz = null; S.course = null; S.view = 'roadmap'; S.bizNote = ''; S.bizSample = true; if (window.TQC_COURSE) window.TQC_COURSE.reset(); render(); window.scrollTo(0, 0); return; }
-    if (act === 'area-choose') { S.bizSample = false; setArea(null); S.stack = []; S.biz = null; S.course = null; S.view = 'roadmap'; render(); window.scrollTo(0, 0); return; }
+    if (act === 'area-pick') { S.bizSample = false; S.supSample = false; setArea(el.dataset.area); S.stack = []; S.biz = null; S.course = null; S.view = 'roadmap'; S.bizNote = ''; if (window.TQC_COURSE) window.TQC_COURSE.reset(); render(); window.scrollTo(0, 0); return; }
+    if (act === 'area-sup-sample') { S.bizSample = false; setArea(null); S.supSample = true; S.supRole = S.supRole || 'sup'; S.stack = []; S.biz = null; S.course = null; S.view = 'roadmap'; render(); window.scrollTo(0, 0); return; }
+    if (act === 'sup-sample-role') { S.supRole = el.dataset.role; renderSupSample(); return; }
+    if (act === 'area-sample') { S.supSample = false; setArea('business'); S.stack = []; S.biz = null; S.course = null; S.view = 'roadmap'; S.bizNote = ''; S.bizSample = true; if (window.TQC_COURSE) window.TQC_COURSE.reset(); render(); window.scrollTo(0, 0); return; }
+    if (act === 'area-choose') { S.bizSample = false; S.supSample = false; setArea(null); S.stack = []; S.biz = null; S.course = null; S.view = 'roadmap'; render(); window.scrollTo(0, 0); return; }
     if (act === 'biz-sample') { S.bizSample = true; renderBusiness(); window.scrollTo(0, 0); return; }
     if (act === 'biz-sample-close') { S.bizSample = false; S.pwFrame = null; renderBusiness(); window.scrollTo(0, 0); return; }
     if (act === 'biz-file') { var bf = document.getElementById('bizFile'); if (bf) { bf.value = ''; bf.click(); } return; }
@@ -14394,7 +14413,7 @@ window.HELP_TOPICS = [
     var v = S.data && S.data.viewer, login = document.getElementById('login');
     if (!v || (login && !login.hidden)) return 'neutral'; // the sign-in page serves both programs
     if (!v.business) return 'education';
-    return S.area === 'business' ? 'business' : S.area === 'education' ? 'education' : 'neutral';
+    return S.area === 'business' ? 'business' : (S.area === 'education' || S.supSample) ? 'education' : 'neutral';
   }
   function setAreaText() {
     var key = areaTextKey(), eb = document.getElementById('siteEyebrow'), fine = document.getElementById('footerFine');
