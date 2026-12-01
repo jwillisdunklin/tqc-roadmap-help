@@ -1974,6 +1974,7 @@ var SHEETS = {
   FEEDBACK: 'Feedback',
   SURVEY: 'Survey Responses',
   BIZ_PEOPLE: 'Business People',
+  BIZ_CREDIT: 'Business Credit',
   PLAN: 'Pathway Plan',
   LOG: 'Sync Log'
 };
@@ -1989,7 +1990,7 @@ var HEADERS = {
   SUBS: ['Request ID', 'Email', 'Course Code', 'Evidence', 'Status', 'Requested On', 'Decided By', 'Decided On', 'Note'],
   COURSES: ['Code', 'Link', 'Course Title', 'Phase', 'Status', 'Format', 'Hours', 'Window', 'Option', 'Series', 'Kind', 'Category',
     'Standard #', 'DESE Competencies', 'Level', 'Indicator', 'Evidence', 'Modality', 'Provider', 'Minutes', 'Active', 'Session Date', 'Session Time', 'Instructor Emails', 'ALE', 'Eval Indicators', 'Count Required', 'Area', 'Source Code',
-    'Recording Link', 'Location', 'Designer', 'Facilitator', 'Registration Opens', 'Registration Closes', 'Plan Status', 'Planning Notes', 'Enroll To Take'],
+    'Recording Link', 'Location', 'Designer', 'Facilitator', 'Registration Opens', 'Registration Closes', 'Plan Status', 'Planning Notes', 'Enroll To Take', 'Roadmap Workshops'],
   SUPTS: ['Name', 'Email', 'District', 'Title', 'Start Date', 'Year 1 Starts', 'Coach', 'Mentor', 'Current Level', 'Courses Completed', 'Active',
     'Evaluation System', 'Local Evaluation Name', 'Evaluation File', 'Certificate Awarded', 'Coach Email', 'Mentor Email'],
   PROGRESS: ['Email', 'Course Code', 'Status', 'Completion %', 'Completed On', 'Source', 'Updated', 'Note'],
@@ -2017,6 +2018,7 @@ var HEADERS = {
   RECOGNITION: ['Email', 'Notify Board', 'Also Notify', 'Board Notified On', 'Conference Recognition', 'Recognized On', 'Updated', 'Updated By'],
   FEEDBACK: ['Feedback ID', 'Email', 'Role', 'Submitted', 'Rating', 'Working Well', 'Change', 'May Contact'],
   BIZ_PEOPLE: ['Name', 'Email', 'Company', 'Cohort', 'Active', 'Added On', 'Added By'],
+  BIZ_CREDIT: ['Email', 'Course Code', 'Workshops', 'Completed On', 'Source', 'Recorded By'],
   SURVEY: ['Response ID', 'Email', 'Code', 'Item ID', 'Attended', 'Answers', 'Submitted'],
   PLAN: ['Section', 'Item', 'Detail', 'Date', 'Owner', 'Status', 'Notes'],
   LOG: ['Timestamp', 'Run By', 'Superintendent', 'Result', 'Detail']
@@ -2668,7 +2670,9 @@ function getCoursesFresh_() {
         recording: /^https:\/\/\S+$/i.test(String(c['Recording Link'] || '').trim()) ? String(c['Recording Link']).trim() : '', location: String(c.Location || ''),
         // Enroll To Take: people open the class (Zoom link, documents, survey) only after enrolling (Schedule.js).
         enrollToTake: isTrue_(c['Enroll To Take'], false), regOpens: ymd_(c['Registration Opens']), regCloses: ymd_(c['Registration Closes']),
-        times: sessionTimes_(c['Session Time'])
+        times: sessionTimes_(c['Session Time']),
+        // Business courses: the Leadership Roadmap workshops a finished course counts toward (Roadmap Workshops, or by title).
+        workshops: /^business$/i.test(String(c.Area || '').trim()) ? courseWorkshops_(c['Roadmap Workshops'], c['Course Title']) : []
       };
     });
 }
@@ -3278,7 +3282,8 @@ function businessReply_() {
     return { code: c.code, title: String(c.title || ''), category: c.category || 'No category', sourceCode: c.sourceCode, items: items[c.code] || 0,
       // what the class editor and the course pages read from a course
       link: c.link, sessionDate: c.sessionDate, sessionTime: c.sessionTime, provider: c.provider, modality: c.modality, indicator: String(c.indicator || ''),
-      evidence: String(c.evidence || ''), instructors: c.instructors, format: c.format, kind: c.kind, window: c.window, status: c.status, area: 'Business' };
+      evidence: String(c.evidence || ''), instructors: c.instructors, format: c.format, kind: c.kind, window: c.window, status: c.status, area: 'Business',
+      workshops: workshopsInfo_(c.workshops).map(function (w) { return { id: w.id, title: w.title }; }) };
   }), seed: businessSeedCount_() };
 }
 /** Business login: the business courses, with their TalentLMS category and code. */
@@ -3420,6 +3425,10 @@ function getPathwaysSample() {
   Object.keys(PATHWAYS_WORKSHOP_COURSES).forEach(function (ws) {
     var hit = bySource[PATHWAYS_WORKSHOP_COURSES[ws].toLowerCase()];
     if (hit) map[ws] = hit;
+  });
+  // Other workshops: the business course aligned with it (Roadmap Workshops or by title), the shortest (most general) title first.
+  getBusinessCourses_().slice().sort(function (a, b) { return String(a.title).length - String(b.title).length; }).forEach(function (c) {
+    (c.workshops || []).forEach(function (ws) { if (!map[ws]) map[ws] = { code: c.code, title: c.title }; });
   });
   return { html: HtmlService.createHtmlOutputFromFile('PathwaysSample').getContent(), map: map };
 }
@@ -4627,6 +4636,7 @@ function appFunctions_() {
     getPdSchedule: getPdSchedule,
     getBusinessPeople: getBusinessPeople,
     addBusinessPeople: addBusinessPeople,
+    setBusinessCredit: setBusinessCredit,
     savePdSession: savePdSession,
     addSessionSurvey: addSessionSurvey,
     setManualCredit: setManualCredit,
@@ -5909,7 +5919,7 @@ function menuAddAccount() {
 var GO_LIVE_PEOPLE_TABS = {
   SUPTS: ['Email'], PROGRESS: ['Email'], SELECTIONS: ['Email'], HOURS: ['Email'], SUBS: ['Email'], SUBMISSIONS: ['Email'], ENROLL: ['Email'],
   CONNECTIONS: ['Email', 'Viewer Email'], SHARING: ['Email', 'Viewer Email'], GOALS: ['Email'], ITEM_PROGRESS: ['Email'], NOTIFY_PREFS: ['Email'],
-  DISC_READS: ['Email'], QUIZ_ATTEMPTS: ['Email'], SURVEY: ['Email'], BIZ_PEOPLE: ['Email'], DISCUSSIONS: ['Email'], RECOGNITION: ['Email'], FEEDBACK: ['Email'], ALIGN: ['Superintendent Email'],
+  DISC_READS: ['Email'], QUIZ_ATTEMPTS: ['Email'], SURVEY: ['Email'], BIZ_PEOPLE: ['Email'], BIZ_CREDIT: ['Email'], DISCUSSIONS: ['Email'], RECOGNITION: ['Email'], FEEDBACK: ['Email'], ALIGN: ['Superintendent Email'],
   ACCOUNTS: ['Email'], ANNOUNCEMENTS: ['Posted By']
 };
 
@@ -7141,7 +7151,8 @@ function getTeaching(code) {
     all[email].filter(function (s) { return s.code === t.course.code; }).forEach(function (s) { subs.push(Object.assign({ email: email, name: names[email] }, s)); });
   });
   subs.sort(function (a, b) { return (a.status === 'Submitted' ? 0 : 1) - (b.status === 'Submitted' ? 0 : 1) || a.name.localeCompare(b.name); });
-  return { code: t.course.code, participants: people, submissions: subs, eligible: enrollEligible_(t.course, people), times: t.course.times || [],
+  if (t.course.area === 'Business') { var cr = businessCreditAll_(); people.forEach(function (p) { p.credit = !!(cr[p.email] || {})[t.course.code]; if (p.credit) p.status = 'Credit earned'; }); }
+  return { code: t.course.code, participants: people, submissions: subs, eligible: enrollEligible_(t.course, people), times: t.course.times || [], workshops: workshopsInfo_(t.course.workshops || []),
     enrollToTake: !!t.course.enrollToTake || t.course.area === 'Business' || isOpenOffering_(t.course) };
 }
 
@@ -7499,6 +7510,10 @@ function getCourse(code, subjectEmail) {
     info.items = []; info.modules = []; info.announcements = []; info.link = ''; info.recording = ''; info.prospect = true;
     info.enroll = { times: c.times || [], regOpens: c.regOpens, regCloses: c.regCloses, problem: enrollSelfProblem_(a.viewer.email, c) };
   }
+  if (c.area === 'Business') {
+    info.workshops = workshopsInfo_(c.workshops);
+    if (a.subject) info.businessCredit = (businessCreditAll_()[a.subject] || {})[c.code] || null;
+  }
   if (a.learner && (c.enrollToTake || c.area === 'Business')) info.enrolledTime = ((enrollmentsAll_()[a.viewer.email] || {})[c.code] || {}).time || '';
   if (seeAll) { info.instructorEmails = a.viewer.isAdmin ? c.instructors : []; info.questionBank = questionsOf_(c.code); info.rubrics = rubricsOf_(c.code); info.surveyCounts = surveyCounts_(c.code); }
   return info;
@@ -7590,8 +7605,12 @@ function progressFor_(email, code, items, mods, settings) {
 
 /** After learner activity: when every requirement is met (with real work), record the course completion once. */
 function checkCourseCredit_(email, code) {
-  if ((allCourses_().filter(function (x) { return x.code === String(code); })[0] || {}).area === 'Business') return false; // no pathway for business courses
+  var bcourse = allCourses_().filter(function (x) { return x.code === String(code); })[0] || {};
   var settings = courseSettings_(code);
+  if (bcourse.area === 'Business') { // no pathway: finished business courses count toward the Leadership Roadmap workshops
+    var bp = progressFor_(email, code, itemsOf_(code), modulesOf_(code), settings);
+    return bp.credit ? recordBusinessCredit_(email, bcourse, 'Course requirements met', email) : false;
+  }
   var p = progressFor_(email, code, itemsOf_(code), modulesOf_(code), settings);
   if (!p.credit) return false;
   var P = pathwayStatus_(email);
@@ -11272,26 +11291,28 @@ function bizParticipants_(code) {
 
 function bizCourseSummary_(c, en) {
   return { code: c.code, title: String(c.title || ''), category: c.category || '', sessionDate: c.sessionDate, sessionTime: c.sessionTime, times: c.times || [],
-    modality: c.modality, enrolled: !!en, time: en ? en.time : '' };
+    modality: c.modality, enrolled: !!en, time: en ? en.time : '', workshops: workshopsInfo_(c.workshops).map(function (w) { return { id: w.id, title: w.title }; }) };
 }
 
 /** A business participant's page: the courses they're enrolled in and every business course they can enroll in. */
 function bizLearnerData_(viewer, settings) {
   var mine = enrollmentsAll_()[viewer.email] || {};
   var me = bizPeople_().filter(function (p) { return p.email === viewer.email; })[0] || {};
-  var all = getBusinessCourses_().map(function (c) { return bizCourseSummary_(c, mine[c.code]); });
+  var credit = businessCreditAll_()[viewer.email] || {}, titles = {};
+  var all = getBusinessCourses_().map(function (c) { titles[c.code] = String(c.title || ''); var o = bizCourseSummary_(c, mine[c.code]); o.credit = !!credit[c.code]; return o; });
   return { viewer: { email: viewer.email, name: me.name || viewer.name || '', bizLearner: true, isSandbox: !!viewer.sandboxRole, demoRole: viewer.sandboxRole || '' },
-    settings: publicSettings_(settings), bizLearner: { company: me.company || '', cohort: me.cohort || '', courses: all }, today: todayYmd_() };
+    settings: publicSettings_(settings), bizLearner: { company: me.company || '', cohort: me.cohort || '', courses: all, roadmap: businessRoadmapFor_(viewer.email, titles) }, today: todayYmd_() };
 }
 
 /** Business login: the business participants and the courses each is enrolled in. */
 function getBusinessPeople() {
   assertBusiness_();
-  var en = enrollmentsAll_(), titles = {};
+  var en = enrollmentsAll_(), titles = {}, cr = businessCreditAll_();
   getBusinessCourses_().forEach(function (c) { titles[c.code] = String(c.title || ''); });
   return { people: bizPeople_().map(function (p) {
     var mine = Object.keys(en[p.email] || {}).filter(function (k) { return titles[k]; });
-    return Object.assign({}, p, { courses: mine.map(function (k) { return { code: k, title: titles[k], time: en[p.email][k].time }; }) });
+    return Object.assign({}, p, { courses: mine.map(function (k) { return { code: k, title: titles[k], time: en[p.email][k].time, credit: !!(cr[p.email] || {})[k] }; }),
+      roadmap: businessRoadmapFor_(p.email, titles).map(function (w) { return w.title; }) });
   }) };
 }
 
@@ -11331,6 +11352,130 @@ function addBusinessPeople(people, options) {
   var out = getBusinessPeople();
   out.added = added; out.skipped = skipped; out.invited = invited; out.inviteFailed = inviteFailed;
   return out;
+}
+
+/* ---------------- Business credit toward the Leadership Roadmap ---------------- */
+/*
+ * The Leadership Roadmap for Business sample (dev/pathways/source.html, WORKSHOPS) lists TQC workshops, each building
+ * competencies. A business course counts toward the workshop(s) it best aligns with: the Courses tab's "Roadmap Workshops"
+ * column (workshop ids such as "w1, w19", or "none"), or, when that is blank, the alignment read from the course title
+ * (BUSINESS_ALIGN_RULES). When a participant finishes the course (every requirement met with real work, or its survey
+ * turned in) the credit is recorded on the Business Credit tab; a business login or the course's instructor can also give
+ * or remove credit from the course's People tab.
+ */
+var BUSINESS_ROADMAP_WORKSHOPS = [
+  { id: 'w1', title: 'Leading Through Coaching', topics: ['Leading People', 'Developing Others', 'Coaching and Developing Others'] },
+  { id: 'w2', title: 'Difficult Conversations Lab', topics: ['Leading People', 'Communication and Influence', 'Executive Communication', 'Accountability Conversations'] },
+  { id: 'w3', title: 'Influence Without Authority', topics: ['Communication and Influence', 'Cross-functional Collaboration', 'Client Relationships', 'Building Trust and Relationships'] },
+  { id: 'w4', title: 'Systems That Run Without You', topics: ['Leading Processes', 'Close and Reporting', 'Controls and Compliance'] },
+  { id: 'w5', title: 'Data-Driven Decisions', topics: ['Results and Accountability', 'Problem Solving and Judgment', 'Analysis and Insight', 'Value Realization'] },
+  { id: 'w6', title: 'Finance for Non-Financial Leaders', topics: ['Budget and Financial Acumen', 'Account Strategy'] },
+  { id: 'w7', title: 'Strategic Planning Studio', topics: ['Strategic Planning', 'Account Strategy'] },
+  { id: 'w8', title: 'Foundations of Supervision', topics: ['Leading People', 'Leading Processes'] },
+  { id: 'w9', title: 'Client Partnership Essentials', topics: ['Client Relationships', 'Executive Communication', 'Value Realization'] },
+  { id: 'w10', title: 'Building the Leadership Pipeline', topics: ['Leading People', 'Developing Others', 'Coaching and Developing Others'] },
+  { id: 'w11', title: 'MEET: Leading Meetings That Matter', topics: ['Communication and Influence', 'Executive Communication', 'Communicating Expectations'] },
+  { id: 'w12', title: 'Judgment Under Pressure', topics: ['Problem Solving and Judgment', 'Technical Accounting'] },
+  { id: 'w15', title: 'New Leader Launch: Your First 90 Days', topics: ['Building Trust and Relationships', 'Communicating Expectations', 'Modeling and Promoting Culture'] },
+  { id: 'w16', title: 'Leading with Your Style (DISC)', topics: ['Self-Awareness and Style Adaptability'] },
+  { id: 'w17', title: 'Culture Carriers', topics: ['Modeling and Promoting Culture'] },
+  { id: 'w18', title: 'What Drives You: Leading with Driving Forces', topics: ['Self-Awareness and Style Adaptability', 'Building Trust and Relationships'] },
+  { id: 'w19', title: 'Emotional Intelligence for Leaders', topics: ['Self-Awareness and Style Adaptability', 'Accountability Conversations', 'Building Trust and Relationships'] }
+];
+
+/**
+ * Title patterns -> workshops, checked in order; a course gets every workshop whose pattern matches. Platform how-tos,
+ * tests, and capstones (which pull a whole series together) match nothing and count toward no single workshop.
+ */
+var BUSINESS_ALIGN_RULES = [
+  [/talent\s*lms|e-?learning|scorm|\btest\b|zoho|^new course$|content and|training 101|related learning hours/i, []],
+  [/authentic leader|individual contributor|new leader|first 90|^onboarding\b/i, ['w15']],
+  [/behaviou?ral style|\bdisc\b|style diversity/i, ['w16']],
+  [/quality communication|meeting|communication for success|driving the vision/i, ['w11']],
+  [/coach/i, ['w1']],
+  [/conflict|difficult conversation|workplace drama|feedback/i, ['w2']],
+  [/\beq\b|emotional intelligence|leading by feel/i, ['w19']],
+  [/culture|collaboration|kindness|employee engagement/i, ['w17']],
+  [/delegat|pipeline|succession|retention/i, ['w10']],
+  [/strateg|mastermind|vision/i, ['w7']],
+  [/trust|respect|appreciation|motivation|\btram\b/i, ['w18', 'w19']],
+  [/problem solving|judg(e)?ment|critical thinking|decision/i, ['w12', 'w5']],
+  [/change/i, ['w3']],
+  [/supervis|front line leader/i, ['w8']],
+  [/financ|budget/i, ['w6']],
+  [/client|customer/i, ['w9']],
+  [/process|system/i, ['w4']]
+];
+
+/** The workshops a business course counts toward: its Roadmap Workshops column, or the title rules. */
+function courseWorkshops_(column, title) {
+  var known = {};
+  BUSINESS_ROADMAP_WORKSHOPS.forEach(function (w) { known[w.id] = true; });
+  var col = String(column === undefined || column === null ? '' : column).trim();
+  if (/^none$/i.test(col)) return [];
+  if (col) return col.split(/[,;\s]+/).map(function (x) { return x.toLowerCase(); }).filter(function (x) { return known[x]; });
+  var t = String(title || ''), out = [];
+  for (var i = 0; i < BUSINESS_ALIGN_RULES.length; i++) {
+    var r = BUSINESS_ALIGN_RULES[i];
+    if (!r[0].test(t)) continue;
+    if (!r[1].length && !out.length) return []; // platform courses and tests
+    r[1].forEach(function (w) { if (out.indexOf(w) === -1) out.push(w); });
+  }
+  return out;
+}
+function workshopsInfo_(ids) {
+  return (ids || []).map(function (id) { return BUSINESS_ROADMAP_WORKSHOPS.filter(function (w) { return w.id === id; })[0]; }).filter(Boolean);
+}
+
+/** { email: { courseCode: { on, workshops, source } } } */
+function businessCreditAll_() {
+  var out = {};
+  if (!tabByName_(SHEETS.BIZ_CREDIT)) return out;
+  readTable_(SHEETS.BIZ_CREDIT).forEach(function (r) {
+    var e = norm_(r.Email);
+    if (e && r['Course Code']) (out[e] = out[e] || {})[String(r['Course Code'])] = { on: fmtDate_(r['Completed On']), workshops: String(r.Workshops || '').split(/[,\s]+/).filter(String), source: String(r.Source || '') };
+  });
+  return out;
+}
+
+/** Records business credit once for a finished course. Returns true when it added a row. */
+function recordBusinessCredit_(email, c, source, by) {
+  email = norm_(email);
+  var added = false;
+  withLock_(function () {
+    var rows = tabByName_(SHEETS.BIZ_CREDIT) ? readTable_(SHEETS.BIZ_CREDIT) : [];
+    if (rows.some(function (r) { return norm_(r.Email) === email && String(r['Course Code']) === c.code; })) return;
+    rows.push({ 'Email': email, 'Course Code': c.code, 'Workshops': (c.workshops || []).join(', '), 'Completed On': new Date(), 'Source': source, 'Recorded By': by });
+    writeTable_(SHEETS.BIZ_CREDIT, HEADERS.BIZ_CREDIT, rows);
+    added = true;
+  });
+  if (added) log_(by, email, 'Business credit', c.code + ((c.workshops || []).length ? ' → ' + c.workshops.join(', ') : ''));
+  return added;
+}
+
+/** Business login or the course's instructor: give (grant true) or remove business credit for one participant. */
+function setBusinessCredit(code, email, grant) {
+  viewer_(); // signed in first
+  var c = courseByCode_(code);
+  if (c.area !== 'Business') throw new Error('Business credit is for business courses.');
+  var a = enrollActor_(c, email);
+  if (!a.staff) throw new Error('Only a business login or this course’s instructor can give credit.');
+  if (grant) recordBusinessCredit_(a.who, c, 'Given by ' + a.viewer.email, a.viewer.email);
+  else withLock_(function () {
+    var rows = tabByName_(SHEETS.BIZ_CREDIT) ? readTable_(SHEETS.BIZ_CREDIT) : [];
+    writeTable_(SHEETS.BIZ_CREDIT, HEADERS.BIZ_CREDIT, rows.filter(function (r) { return !(norm_(r.Email) === a.who && String(r['Course Code']) === c.code); }));
+    log_(a.viewer.email, a.who, 'Business credit removed', c.code);
+  });
+  return getTeaching(c.code);
+}
+
+/** One participant's credit toward the roadmap: each workshop with the courses that count toward it. */
+function businessRoadmapFor_(email, titles) {
+  var mine = businessCreditAll_()[norm_(email)] || {}, by = {};
+  Object.keys(mine).forEach(function (code) {
+    mine[code].workshops.forEach(function (w) { (by[w] = by[w] || []).push({ code: code, title: titles[code] || code, on: mine[code].on }); });
+  });
+  return BUSINESS_ROADMAP_WORKSHOPS.filter(function (w) { return by[w.id]; }).map(function (w) { return { id: w.id, title: w.title, topics: w.topics, courses: by[w.id] }; });
 }
 
 </script>
@@ -11972,6 +12117,11 @@ window.HELP_TOPICS = [
     steps: ['On the **Business** screen, click **Add a cohort** and paste one person per line: **Name, Email, Company, Cohort**. Leave **Email each person a link** checked so they can set a password.',
       'When a participant signs in, **My courses** lists the courses they are enrolled in and every business course they can enroll in. Enrolling opens the course.',
       'To enroll someone yourself, open the course, go to **People**, choose them under **Enroll someone**, and click **Enroll**.'] },
+  { id: 'business-credit', roles: ['admin'], title: 'Business credit toward the Leadership Roadmap', requires: ['setBusinessCredit', 'courseWorkshops_'],
+    steps: ['Each business course counts toward the Leadership Roadmap workshops it best aligns with (for example, the Coaching courses toward **Leading Through Coaching**, Leveraging Behavioral Styles toward **Leading with Your Style (DISC)**). The business course list shows them; TalentLMS how-tos, tests, and capstones count toward none.',
+      'When a participant finishes a course (every requirement, or its survey), the credit is recorded toward those workshops and the competencies they build. Participants see it under **My Leadership Roadmap credit**; the Business participants list shows it too.',
+      'To give or remove credit yourself, open the course, go to **People**, and click **Give credit** or **Remove credit**.',
+      'To change what a course counts toward, put workshop ids (for example **w1, w19**) or **none** in its **Roadmap Workshops** column on the Courses tab.'] },
   { id: 'admin-coverage', roles: ['admin'], title: 'See which performance indicators the program covers', requires: ['getCourses_'],
     show: { view: 'standards', target: '#coverage', tip: 'Coverage of the 23 performance indicators.' },
     steps: ['Open **Standards Alignment**. Program staff see **Evaluation indicator coverage**: each of the 23 performance indicators, the ALEs and sessions aligned to it, the series badges that include them, and other requirements.',
@@ -13919,13 +14069,14 @@ window.HELP_TOPICS = [
     if (!P) return '<section class="card section" id="bizPeople"><p class="muted">Loading business participants…</p></section>';
     var rows = P.people.map(function (p) {
       return '<tr><td><b>' + esc(p.name) + '</b><div class="small muted">' + esc(p.email) + '</div></td><td class="small">' + esc(p.company || '—') + '</td><td class="small">' + esc(p.cohort || '—') + '</td>' +
-        '<td class="small">' + (p.courses.length ? p.courses.map(function (c) { return esc(c.title) + (c.time ? ' (' + esc(c.time) + ')' : ''); }).join('<br>') : '<span class="muted">Not enrolled yet</span>') + '</td></tr>';
+        '<td class="small">' + (p.courses.length ? p.courses.map(function (c) { return esc(c.title) + (c.time ? ' (' + esc(c.time) + ')' : '') + (c.credit ? ' ✓' : ''); }).join('<br>') : '<span class="muted">Not enrolled yet</span>') + '</td>' +
+        '<td class="small">' + ((p.roadmap || []).length ? esc(p.roadmap.join(', ')) : '<span class="muted">—</span>') + '</td></tr>';
     }).join('');
     return '<section class="card section" id="bizPeople"><div class="section-head row"><div><h2>' + icon('users') + ' Business participants</h2>' +
       '<p>Adding people puts them in the business program and (optionally) emails each a link to set a password. They then enroll in courses themselves, or you enroll them from a course’s <b>People</b> tab.</p></div>' +
       '<div class="roster-tools"><button class="btn btn-primary" type="button" data-act="biz-people-add">' + icon('users') + ' Add a cohort</button></div></div>' +
       (S.bizPeopleNote ? '<p role="status"><b>' + esc(S.bizPeopleNote) + '</b></p>' : '') +
-      (rows ? '<details' + (P.people.length <= 8 ? ' open' : '') + '><summary>' + P.people.length + ' participant' + (P.people.length === 1 ? '' : 's') + '</summary><div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th>Company</th><th>Cohort</th><th>Courses</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>'
+      (rows ? '<details' + (P.people.length <= 8 ? ' open' : '') + '><summary>' + P.people.length + ' participant' + (P.people.length === 1 ? '' : 's') + '</summary><div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th>Company</th><th>Cohort</th><th>Courses (✓ credit)</th><th>Roadmap credit</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>'
         : '<p class="muted small">No business participants yet.</p>') + '</section>';
   }
   function openBizPeopleAdd() {
@@ -13961,13 +14112,19 @@ window.HELP_TOPICS = [
     order.sort(function (a, b) { return a.localeCompare(b); });
     var row = function (c, enrolled) {
       return '<li class="y1-item"><div class="y1-main">' + (enrolled ? '<button class="title-link" type="button" data-act="biz-open" data-code="' + esc(c.code) + '">' + esc(c.title) + '</button>' : '<b>' + esc(c.title) + '</b>') +
-        '<div class="small muted">' + esc([c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : '', c.modality].filter(String).join(' · ')) + '</div></div>' +
+        '<div class="small muted">' + esc([c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : '', c.modality].filter(String).join(' · ')) + '</div>' +
+        ((c.workshops || []).length ? '<div class="small">Counts toward: ' + esc(c.workshops.map(function (w) { return w.title; }).join(', ')) + '</div>' : '') + '</div>' +
+        (c.credit ? '<span class="chip st ok">' + icon('award') + ' Credit earned</span>' : '') +
         (enrolled ? '<span class="chip st ok">' + icon('check') + ' Enrolled' + (c.time ? ' · ' + esc(c.time) : '') + '</span><button class="btn btn-ghost btn-sm" type="button" data-act="biz-open" data-code="' + esc(c.code) + '">Open</button>'
           : '<button class="btn btn-primary btn-sm" type="button" data-act="biz-enroll" data-code="' + esc(c.code) + '">' + icon('plus') + ' Enroll</button>') + '</li>';
     };
     $app.innerHTML = '<section class="card section"><div class="section-head"><h2>' + icon('book') + ' My courses</h2>' +
         '<p>' + esc(S.data.viewer.name || '') + (B.company ? ' · ' + esc(B.company) : '') + (B.cohort ? ' · ' + esc(B.cohort) : '') + '</p></div>' +
         (mine.length ? '<ul class="y1-list">' + mine.map(function (c) { return row(c, true); }).join('') + '</ul>' : '<p class="muted">You aren’t enrolled in a course yet. Choose one below.</p>') + '</section>' +
+      '<section class="card section" id="bizRoadmap"><div class="section-head"><h2>' + icon('award') + ' My Leadership Roadmap credit</h2><p>Each course you finish counts toward the roadmap workshops it aligns with, and the competencies they build.</p></div>' +
+        ((B.roadmap || []).length ? '<ul class="y1-list">' + B.roadmap.map(function (w) {
+          return '<li class="y1-item"><div class="y1-main"><b>' + esc(w.title) + '</b><div class="small muted">' + esc(w.topics.join(', ')) + '</div><div class="small">From: ' + esc(w.courses.map(function (x) { return x.title; }).join(', ')) + '</div></div><span class="chip st ok">' + icon('check') + ' Credit</span></li>';
+        }).join('') + '</ul>' : '<p class="muted small">No credit yet. Finish an enrolled course to start your roadmap.</p>') + '</section>' +
       '<section class="card section"><div class="section-head row"><div><h2>Find a course</h2><p>Enroll to open a course’s materials.</p></div>' +
         '<div class="roster-tools"><label class="search">' + icon('search') + '<input id="bizFilter" placeholder="Course name or topic" aria-label="Find a course" value="' + esc(S.bizFilter || '') + '"></label></div></div>' +
         order.map(function (k) { return '<details class="biz-group"' + (q || order.length <= 3 ? ' open' : '') + '><summary><b>' + esc(k) + '</b> <span class="muted">' + cats[k].length + '</span></summary><ul class="y1-list">' + cats[k].map(function (c) { return row(c, false); }).join('') + '</ul></details>'; }).join('') +
@@ -14215,6 +14372,7 @@ window.HELP_TOPICS = [
         '<ul class="biz-list">' + list.map(function (c) {
           return '<li><button type="button" class="title-link" data-act="biz-open" data-code="' + esc(c.code) + '">' + esc(c.title) + '</button> ' +
             (c.sourceCode ? '<span class="chip chip-mono">' + esc(c.sourceCode) + '</span> ' : '') +
+            ((c.workshops || []).length ? '<span class="chip" title="Counts toward these Leadership Roadmap workshops">' + icon('award') + ' ' + esc(c.workshops.map(function (w) { return w.title; }).join(', ')) + '</span> ' : '') +
             '<span class="muted small">' + (c.items ? c.items + ' item' + (c.items === 1 ? '' : 's') : 'No content yet') + '</span>' +
             '<button type="button" class="linkish small biz-remove" data-act="biz-remove" data-code="' + esc(c.code) + '" aria-label="Remove ' + esc(c.title) + '">Remove</button></li>';
         }).join('') + '</ul></details>';
@@ -15785,7 +15943,7 @@ window.HELP_TOPICS = [
             (ed() ? '<span class="item-tools"><button class="linkish" data-act="cw-ann-edit" data-id="' + esc(a.id) + '">Edit</button><button class="linkish" data-act="cw-ann-del" data-id="' + esc(a.id) + '">Remove</button></span>' : '') + '</div><div class="rich">' + a.body + '</div></article>';
         }).join('') + (anns.length > 3 && !CW.allAnns ? '<button class="linkish" data-act="cw-ann-all">Show all ' + anns.length + '</button>' : '') : '<p class="muted small">No announcements yet.</p>') + '</div>' +
       section('Welcome', 'welcome', st.welcome, 'Add a welcome message.') +
-      '<div class="cw-section"><h3>Session</h3>' + enrolledHtml() + session + '</div>' + surveyCallHtml() + anchorDocsHtml() + alignmentHtml(d.code) +
+      '<div class="cw-section"><h3>Session</h3>' + enrolledHtml() + session + '</div>' + roadmapCreditHtml() + surveyCallHtml() + anchorDocsHtml() + alignmentHtml(d.code) +
       section('What you’ll learn', 'objectives', st.objectives, 'Add the course objectives.') +
       section('Syllabus', 'syllabus', st.syllabus, 'Add a syllabus: schedule, expectations, and how credit works.') +
       section('Your instructor', 'instructorInfo', st.instructorInfo, 'Add instructor information and how to reach you.') +
@@ -15807,6 +15965,16 @@ window.HELP_TOPICS = [
           (en.regCloses ? '<p class="small muted">Enroll by ' + esc(fmt(en.regCloses)) + '.</p>' : '') +
           '<button class="btn btn-primary" type="button" data-act="cw-enroll">' + icon('plus') + ' Enroll</button>') + '</div>' +
       alignmentHtml(d.code) + section('What you’ll learn', 'objectives', d.settings.objectives, '');
+  }
+  /** Business courses: the Leadership Roadmap workshops (and competencies) this course counts toward, and the credit earned. */
+  function roadmapCreditHtml() {
+    var d = CW.data;
+    if (!d.workshops) return '';
+    var cr = d.businessCredit;
+    return '<div class="cw-section" id="cwRoadmapCredit"><h3>' + icon('award') + ' Counts toward your Leadership Roadmap</h3>' +
+      (d.workshops.length ? '<ul class="small">' + d.workshops.map(function (w) { return '<li><b>' + esc(w.title) + '</b> · ' + esc(w.topics.join(', ')) + '</li>'; }).join('') + '</ul>' +
+        (cr ? '<p class="chip st ok">' + icon('check') + ' Credit earned' + (cr.on ? ' ' + esc(cr.on) : '') + '</p>' : d.isLearner ? '<p class="small muted">Finish the course (its requirements, or its survey) and the credit is recorded on your roadmap.</p>' : '')
+        : '<p class="small muted">This course isn’t aligned to a roadmap workshop. A business login can set its workshops in the Roadmap Workshops column of the Courses tab.</p>') + '</div>';
   }
   /** Enrolled: the time chosen, and Drop. */
   function enrolledHtml() {
@@ -16182,7 +16350,8 @@ window.HELP_TOPICS = [
         : '<p class="muted small">' + (biz ? 'Every business participant is enrolled. Add people on the Business screen.' : 'Everyone with this session on their pathway is enrolled or has finished it.') + '</p>') + '</div>' : '';
     return html + enrollBox + '<h3>Taking this course (' + P.participants.length + ')</h3>' + (P.participants.length ? '<div class="table-wrap"><table><thead><tr><th>Name</th><th>' + (biz ? 'Company' : 'District') + '</th><th>Status</th>' + (P.enrollToTake ? '<th></th>' : '') + '</tr></thead><tbody>' +
       P.participants.map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td class="sub">' + esc(p.district) + '</td><td><span class="chip' + (p.status === 'Completed' ? ' st ok' : '') + '">' + esc(p.status) + '</span></td>' +
-        (P.enrollToTake ? '<td>' + (p.enrolled && p.status !== 'Completed' ? '<button class="linkish" type="button" data-act="cw-drop-other" data-email="' + esc(p.email) + '">Drop</button>' : '') + '</td>' : '') + '</tr>'; }).join('') +
+        (P.enrollToTake ? '<td>' + (biz ? '<button class="linkish" type="button" data-act="cw-credit" data-email="' + esc(p.email) + '" data-grant="' + (p.credit ? '' : '1') + '">' + (p.credit ? 'Remove credit' : 'Give credit') + '</button> ' : '') +
+          (p.enrolled && p.status !== 'Completed' ? '<button class="linkish" type="button" data-act="cw-drop-other" data-email="' + esc(p.email) + '">Drop</button>' : '') + '</td>' : '') + '</tr>'; }).join('') +
       '</tbody></table></div>' : '<p class="muted">No one yet.</p>') + '<p class="muted small">As an instructor you see who is taking this course and the work they turn in here. You don’t see their evaluation, coaching notes, or other courses.</p>';
   }
 
@@ -16580,6 +16749,9 @@ window.HELP_TOPICS = [
         api('enrollIn', d.code, who.value, tt ? tt.value : '').then(function () { CW.people = null; draw(); T.toast('Enrolled.'); }, function (x) { el.disabled = false; T.fail(x); });
         return true;
       }
+      case 'cw-credit':
+        api('setBusinessCredit', d.code, el.dataset.email, !!el.dataset.grant).then(function (t) { CW.people = t; draw(); T.toast(el.dataset.grant ? 'Credit given. It counts on their roadmap.' : 'Credit removed.'); }, T.fail);
+        return true;
       case 'cw-drop-other':
         if (!confirm('Drop this person from the course?')) return true;
         api('dropEnrollment', d.code, el.dataset.email).then(function () { CW.people = null; draw(); T.toast('Dropped.'); }, T.fail);
