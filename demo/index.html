@@ -605,6 +605,15 @@
   .pd-table details summary { cursor: pointer; color: var(--muted); }
   .pd-table details p { margin: 6px 0 0; max-width: 46ch; }
   .rating-row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+  .y1-phase { margin: 16px 0 6px; font-size: 15px; }
+  .y1-list { list-style: none; margin: 0; padding: 0; }
+  .y1-item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .y1-item:last-child { border-bottom: 0; }
+  .y1-main { flex: 1; min-width: 0; }
+  .y1-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .enroll-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .enroll-row label { min-width: 200px; }
+  .enroll-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: var(--surface-2); }
   .nowrap { white-space: nowrap; }
   /* ---------- Pathway: phases, pipeline, events, badges, hours ---------- */
   .ph-0 { --c: #5F6A86; --t: #EEF1F7; --f: #A9B3CB; }
@@ -1964,6 +1973,7 @@ var SHEETS = {
   RECOGNITION: 'Recognition',
   FEEDBACK: 'Feedback',
   SURVEY: 'Survey Responses',
+  BIZ_PEOPLE: 'Business People',
   PLAN: 'Pathway Plan',
   LOG: 'Sync Log'
 };
@@ -1979,7 +1989,7 @@ var HEADERS = {
   SUBS: ['Request ID', 'Email', 'Course Code', 'Evidence', 'Status', 'Requested On', 'Decided By', 'Decided On', 'Note'],
   COURSES: ['Code', 'Link', 'Course Title', 'Phase', 'Status', 'Format', 'Hours', 'Window', 'Option', 'Series', 'Kind', 'Category',
     'Standard #', 'DESE Competencies', 'Level', 'Indicator', 'Evidence', 'Modality', 'Provider', 'Minutes', 'Active', 'Session Date', 'Session Time', 'Instructor Emails', 'ALE', 'Eval Indicators', 'Count Required', 'Area', 'Source Code',
-    'Recording Link', 'Location', 'Designer', 'Facilitator', 'Registration Opens', 'Registration Closes', 'Plan Status', 'Planning Notes'],
+    'Recording Link', 'Location', 'Designer', 'Facilitator', 'Registration Opens', 'Registration Closes', 'Plan Status', 'Planning Notes', 'Enroll To Take'],
   SUPTS: ['Name', 'Email', 'District', 'Title', 'Start Date', 'Year 1 Starts', 'Coach', 'Mentor', 'Current Level', 'Courses Completed', 'Active',
     'Evaluation System', 'Local Evaluation Name', 'Evaluation File', 'Certificate Awarded', 'Coach Email', 'Mentor Email'],
   PROGRESS: ['Email', 'Course Code', 'Status', 'Completion %', 'Completed On', 'Source', 'Updated', 'Note'],
@@ -2000,12 +2010,13 @@ var HEADERS = {
   COURSE_FILES: ['File ID', 'Code', 'Name', 'Uploaded By', 'Uploaded On', 'Kind'],
   DISCUSSIONS: ['Post ID', 'Code', 'Board ID', 'Email', 'Name', 'Body', 'Reply To', 'Posted On', 'Status'],
   SUBMISSIONS: ['Submission ID', 'Email', 'Code', 'Assignment', 'Response', 'Link', 'Submitted On', 'Status', 'Feedback', 'Reviewed By', 'Reviewed On', 'Item ID', 'File ID', 'File Name', 'Score', 'Rubric Scores', 'Attempt', 'Graded By'],
-  ENROLL: ['Email', 'Code', 'Status', 'Enrolled On', 'Enrolled By', 'Dropped On'],
+  ENROLL: ['Email', 'Code', 'Status', 'Enrolled On', 'Enrolled By', 'Dropped On', 'Time'],
   CONNECTIONS: ['Email', 'Viewer Email', 'Role', 'Name', 'Active'],
   SHARING: ['Email', 'Viewer Email', 'Pathway', 'Standards', 'Hours', 'Goals', 'Notes', 'Updated', 'Updated By'],
   GOALS: ['Email', 'Standard #', 'Goal', 'Measures', 'Evaluation Area', 'Updated', 'Updated By'],
   RECOGNITION: ['Email', 'Notify Board', 'Also Notify', 'Board Notified On', 'Conference Recognition', 'Recognized On', 'Updated', 'Updated By'],
   FEEDBACK: ['Feedback ID', 'Email', 'Role', 'Submitted', 'Rating', 'Working Well', 'Change', 'May Contact'],
+  BIZ_PEOPLE: ['Name', 'Email', 'Company', 'Cohort', 'Active', 'Added On', 'Added By'],
   SURVEY: ['Response ID', 'Email', 'Code', 'Item ID', 'Attended', 'Answers', 'Submitted'],
   PLAN: ['Section', 'Item', 'Detail', 'Date', 'Owner', 'Status', 'Notes'],
   LOG: ['Timestamp', 'Run By', 'Superintendent', 'Result', 'Detail']
@@ -2143,6 +2154,7 @@ function buildAppData_() {
       options: tctx.options, series: tctx.series, hoursCategories: HOURS_CATEGORIES, certificate: PATHWAY_CERTIFICATE, materials: getMaterials_(true), indicators: SEED.evalIndicators,
       today: tctx.today, evaluationSystems: [], superintendents: [], teaching: teaching };
   }
+  if (!supts.length && !viewer.isAdmin && !viewer.isVisitor && isBizPerson_(viewer.email)) return bizLearnerData_(viewer, settings); // business participants: My courses
   if (!supts.length && !viewer.isAdmin) {
     return { viewer: { email: viewer.email, name: viewer.name || '', isSandbox:!!viewer.sandboxRole,demoRole:viewer.sandboxRole||'' }, settings: publicSettings_(settings), notEnrolled: true };
   }
@@ -2287,7 +2299,8 @@ function evaluationFor_(s, align, isAdmin) {
 
 /** Courses for the page: instructor emails go only to admins (everyone else sees the Led by name). */
 function publicCourses_(courses, isAdmin) {
-  return isAdmin ? courses : courses.map(function (c) { var o = Object.assign({}, c); delete o.instructors; return o; });
+  // Enroll-to-take sessions: the Zoom and recording links come with the class page (getCourse), only for people enrolled.
+  return isAdmin ? courses : courses.map(function (c) { var o = Object.assign({}, c); delete o.instructors; if (o.enrollToTake) { o.link = ''; o.recording = ''; } return o; });
 }
 
 /** { email: 'last sign-in' } from the Accounts tab (admins see it on the roster). */
@@ -2652,7 +2665,10 @@ function getCoursesFresh_() {
         area: /^business$/i.test(String(c.Area || '').trim()) ? 'Business' : '', sourceCode: String(c['Source Code'] || ''),
         // The session recording (Zoom cloud recording, YouTube, Drive…) and the place, for people who take the course.
         // Planning fields (designer, facilitator, registration, plan status, notes) stay on the sheet: admins read them in getPdSchedule.
-        recording: /^https:\/\/\S+$/i.test(String(c['Recording Link'] || '').trim()) ? String(c['Recording Link']).trim() : '', location: String(c.Location || '')
+        recording: /^https:\/\/\S+$/i.test(String(c['Recording Link'] || '').trim()) ? String(c['Recording Link']).trim() : '', location: String(c.Location || ''),
+        // Enroll To Take: people open the class (Zoom link, documents, survey) only after enrolling (Schedule.js).
+        enrollToTake: isTrue_(c['Enroll To Take'], false), regOpens: ymd_(c['Registration Opens']), regCloses: ymd_(c['Registration Closes']),
+        times: sessionTimes_(c['Session Time'])
       };
     });
 }
@@ -4119,7 +4135,7 @@ function nameIndexFresh_() {
 }
 function courseByCode_(code) {
   var c = getCourses_().filter(function (x) { return x.code === String(code); })[0];
-  if (!c && SESSION_ && businessViewer_(viewer_())) c = getBusinessCourses_().filter(function (x) { return x.code === String(code); })[0]; // business logins only
+  if (!c && SESSION_ && (businessViewer_(viewer_()) || isBizPerson_(viewer_().email))) c = getBusinessCourses_().filter(function (x) { return x.code === String(code); })[0]; // business logins and participants only
   if (!c) throw new Error('Unknown course: ' + code);
   return c;
 }
@@ -4609,6 +4625,8 @@ function appFunctions_() {
     submitSurvey: submitSurvey,
     getSurveyResults: getSurveyResults,
     getPdSchedule: getPdSchedule,
+    getBusinessPeople: getBusinessPeople,
+    addBusinessPeople: addBusinessPeople,
     savePdSession: savePdSession,
     addSessionSurvey: addSessionSurvey,
     setManualCredit: setManualCredit,
@@ -5173,6 +5191,7 @@ function programEmails_() {
     add(r['Mentor Email'], String(r.Mentor || ''), 'Mentor');
   });
   getCourses_().forEach(function (c) { c.instructors.forEach(function (e) { add(e, '', 'Instructor'); }); });
+  bizPeople_().forEach(function (p) { add(p.email, p.name, 'Business participant'); });
   readTable_(SHEETS.CONNECTIONS).filter(function(r){return isTrue_(r.Active,true);}).forEach(function(r){ add(r['Viewer Email'], r.Name, r.Role === 'board' ? 'Board president' : r.Role); });
   var s = getSettings_();
   emailList_(s.MASA_EMAILS).forEach(function (e) { add(e, '', 'MASA staff'); });
@@ -5890,7 +5909,7 @@ function menuAddAccount() {
 var GO_LIVE_PEOPLE_TABS = {
   SUPTS: ['Email'], PROGRESS: ['Email'], SELECTIONS: ['Email'], HOURS: ['Email'], SUBS: ['Email'], SUBMISSIONS: ['Email'], ENROLL: ['Email'],
   CONNECTIONS: ['Email', 'Viewer Email'], SHARING: ['Email', 'Viewer Email'], GOALS: ['Email'], ITEM_PROGRESS: ['Email'], NOTIFY_PREFS: ['Email'],
-  DISC_READS: ['Email'], QUIZ_ATTEMPTS: ['Email'], SURVEY: ['Email'], DISCUSSIONS: ['Email'], RECOGNITION: ['Email'], FEEDBACK: ['Email'], ALIGN: ['Superintendent Email'],
+  DISC_READS: ['Email'], QUIZ_ATTEMPTS: ['Email'], SURVEY: ['Email'], BIZ_PEOPLE: ['Email'], DISCUSSIONS: ['Email'], RECOGNITION: ['Email'], FEEDBACK: ['Email'], ALIGN: ['Superintendent Email'],
   ACCOUNTS: ['Email'], ANNOUNCEMENTS: ['Posted By']
 };
 
@@ -6599,7 +6618,7 @@ function enrollmentsAllFresh_() {
   readTable_(SHEETS.ENROLL).forEach(function (r) {
     var e = norm_(r.Email);
     if (!e || !r.Code || String(r.Status || 'Enrolled') !== 'Enrolled') return;
-    (out[e] = out[e] || {})[String(r.Code)] = { on: fmtDate_(r['Enrolled On']), by: String(r['Enrolled By'] || '') };
+    (out[e] = out[e] || {})[String(r.Code)] = { on: fmtDate_(r['Enrolled On']), by: String(r['Enrolled By'] || ''), time: String(r.Time || '') };
   });
   return out;
 }
@@ -6609,8 +6628,16 @@ function enrollmentsAllFresh_() {
  * academy are automatic; coaching and other hours-based events count from logged hours; finished and past-phase events
  * are closed.
  */
-function enrollProblem_(c, P) {
+function enrollProblem_(c, P, staff) {
   var e = P.events[c.code];
+  if (c.enrollToTake) {
+    if (!e) return 'That session isn’t on this person’s pathway.';
+    if (e.done) return 'You’ve already completed this.';
+    var today = todayYmd_();
+    if (!staff && c.regOpens && today < c.regOpens) return 'Enrollment opens ' + c.regOpens + '.';
+    if (!staff && c.regCloses && today > c.regCloses) return 'Enrollment closed ' + c.regCloses + '. Ask your program administrator to enroll you.';
+    return '';
+  }
   if (c.status === 'Required') return 'Required events are on your pathway automatically.';
   if (c.option && !isMenuCourse_(c)) return 'Choose the path to take its sessions; they are added for you.';
   if (c.kind === 'support') return 'This counts from the hours you log.';
@@ -6620,27 +6647,38 @@ function enrollProblem_(c, P) {
   return '';
 }
 
-/** Enroll in an open, elected, or recommended event. Superintendents enroll themselves; admins pass email. */
-function enrollIn(code, email) {
-  var a = pathwayActor_(email);
+/**
+ * Enroll in an event: an open, elected, or recommended offering, or an enroll-to-take session (Schedule.js), or a business
+ * course. People enroll themselves; admins, the course's instructors, and (business courses) business logins pass email.
+ * time: which of a session's times (for sessions offered twice, e.g. "11:30 or 3:30").
+ */
+function enrollIn(code, email, time) {
+  viewer_(); // signed in first
   var c = courseByCode_(code);
-  var problem = enrollProblem_(c, pathwayStatus_(a.who, personContext_([a.who], {}))); // support events return before e.done is read
-  if (problem) throw new Error(problem);
+  var a = enrollActor_(c, email);
+  if (c.area !== 'Business') {
+    var problem = enrollProblem_(c, pathwayStatus_(a.who, personContext_([a.who], {})), a.staff); // support events return before e.done is read
+    if (problem) throw new Error(problem);
+  }
+  time = String(time || '').trim();
+  if (c.times && c.times.length) { if (c.times.indexOf(time) === -1) throw new Error('Choose a time: ' + c.times.join(' or ') + '.'); }
+  else time = '';
   withLock_(function () {
     var rows = readTable_(SHEETS.ENROLL);
     var r = rows.filter(function (x) { return norm_(x.Email) === a.who && String(x.Code) === c.code; })[0];
-    if (r && r.Status === 'Enrolled') return;
+    if (r && r.Status === 'Enrolled' && String(r.Time || '') === time) return;
     if (!r) { r = { 'Email': a.who, 'Code': c.code }; rows.push(r); }
-    r.Status = 'Enrolled'; r['Enrolled On'] = new Date(); r['Enrolled By'] = a.viewer.email; r['Dropped On'] = '';
+    r.Status = 'Enrolled'; r['Enrolled On'] = new Date(); r['Enrolled By'] = a.viewer.email; r['Dropped On'] = ''; r.Time = time;
     writeTable_(SHEETS.ENROLL, HEADERS.ENROLL, rows);
   });
-  log_(a.viewer.email, a.who, 'Enrolled', c.code);
-  return saveReply_([a.who]) || buildAppData_();
+  log_(a.viewer.email, a.who, 'Enrolled', c.code + (time ? ' · ' + time : ''));
+  return enrollReply_(a, c);
 }
 
 function dropEnrollment(code, email) {
-  var a = pathwayActor_(email);
+  viewer_();
   var c = courseByCode_(code);
+  var a = enrollActor_(c, email);
   withLock_(function () {
     var rows = readTable_(SHEETS.ENROLL);
     var r = rows.filter(function (x) { return norm_(x.Email) === a.who && String(x.Code) === c.code && x.Status === 'Enrolled'; })[0];
@@ -6649,7 +6687,7 @@ function dropEnrollment(code, email) {
     writeTable_(SHEETS.ENROLL, HEADERS.ENROLL, rows);
   });
   log_(a.viewer.email, a.who, 'Dropped', c.code);
-  return saveReply_([a.who]) || buildAppData_();
+  return enrollReply_(a, c);
 }
 
 /** One-time update: the Enrollments tab, plus the sample open offerings (and their materials) on an existing sheet. */
@@ -6968,6 +7006,8 @@ function assertCanTeach_(code) {
 
 /** People taking a class: active superintendents whose pathway includes it (required, chosen path, or enrolled). */
 function participantsOf_(code, ctx) {
+  var bc = allCourses_().filter(function (x) { return x.code === String(code); })[0];
+  if (bc && bc.area === 'Business') return bizParticipants_(bc.code);
   ctx = ctx || pathwayContext_();
   var enrolls = enrollmentsAll_();
   return rosterRows_().filter(function (s) { return s.Email && isTrue_(s.Active, true); }).map(function (s) {
@@ -6979,10 +7019,10 @@ function participantsOf_(code, ctx) {
 function participantRow_(s, code, ctx, enrolls) {
   var email = norm_(s.Email), P = pathwayStatus_(email, ctx), e = P.events[code], c = ctx.courses.filter(function (x) { return x.code === code; })[0];
   if (!e || !c) return null;
-  var open = isOpenOffering_(c);
-  if (open && !(enrolls[email] || {})[code] && !e.done) return null; // open offerings: only people who enrolled (or finished)
-  return { email: email, name: String(s.Name || email), district: String(s.District || ''),
-    status: e.done ? 'Completed' : e.reported === 'Pending' ? 'Marked complete' : (enrolls[email] || {})[code] ? 'Enrolled' : 'On pathway' };
+  var open = isOpenOffering_(c) || c.enrollToTake, en = (enrolls[email] || {})[code];
+  if (open && !en && !e.done) return null; // open offerings and enroll-to-take sessions: only people who enrolled (or finished)
+  return { email: email, name: String(s.Name || email), district: String(s.District || ''), enrolled: !!en, time: en ? en.time : '',
+    status: e.done ? 'Completed' : e.reported === 'Pending' ? 'Marked complete' : en ? 'Enrolled' + (en.time ? ' · ' + en.time : '') : 'On pathway' };
 }
 
 /**
@@ -6992,6 +7032,8 @@ function participantRow_(s, code, ctx, enrolls) {
 function isParticipant_(email, code) {
   email = norm_(email);
   if (!email) return false;
+  var bc = allCourses_().filter(function (x) { return x.code === String(code); })[0];
+  if (bc && bc.area === 'Business') return isBizPerson_(email) && !!(enrollmentsAll_()[email] || {})[bc.code];
   var rows = readTable_(SHEETS.SUPTS).filter(function (s) { return s.Email && isTrue_(s.Active, true) && norm_(s.Email) === email; });
   if (!rows.length) return false;
   var ctx = personContext_([email], {}), enrolls = enrollmentsAll_();
@@ -7099,7 +7141,8 @@ function getTeaching(code) {
     all[email].filter(function (s) { return s.code === t.course.code; }).forEach(function (s) { subs.push(Object.assign({ email: email, name: names[email] }, s)); });
   });
   subs.sort(function (a, b) { return (a.status === 'Submitted' ? 0 : 1) - (b.status === 'Submitted' ? 0 : 1) || a.name.localeCompare(b.name); });
-  return { code: t.course.code, participants: people, submissions: subs };
+  return { code: t.course.code, participants: people, submissions: subs, eligible: enrollEligible_(t.course, people), times: t.course.times || [],
+    enrollToTake: !!t.course.enrollToTake || t.course.area === 'Business' || isOpenOffering_(t.course) };
 }
 
 /* ---------------- Discussion boards ---------------- */
@@ -7322,6 +7365,7 @@ function courseAccess_(code, subjectEmail) {
   if (!v.email) throw new Error('Please sign in again.');
   if (subject === v.email) {
     if (isParticipant_(v.email, c.code)) { a.subject = v.email; a.learner = true; a.notes = true; }
+    else if (!edit && mayEnrollSelf_(v.email, c)) a.prospect = true; // can enroll: sees the class description and the Enroll button
     else if (!edit) throw new Error('You aren’t taking this class.');
     return a;
   }
@@ -7451,6 +7495,11 @@ function getCourse(code, subjectEmail) {
   if (!settings.published && !seeAll) {
     info.items = []; info.modules = []; info.announcements = []; info.closedCourse = true;
   }
+  if (a.prospect) { // not enrolled yet: the description and when, never the links, content, or survey
+    info.items = []; info.modules = []; info.announcements = []; info.link = ''; info.recording = ''; info.prospect = true;
+    info.enroll = { times: c.times || [], regOpens: c.regOpens, regCloses: c.regCloses, problem: enrollSelfProblem_(a.viewer.email, c) };
+  }
+  if (a.learner && (c.enrollToTake || c.area === 'Business')) info.enrolledTime = ((enrollmentsAll_()[a.viewer.email] || {})[c.code] || {}).time || '';
   if (seeAll) { info.instructorEmails = a.viewer.isAdmin ? c.instructors : []; info.questionBank = questionsOf_(c.code); info.rubrics = rubricsOf_(c.code); info.surveyCounts = surveyCounts_(c.code); }
   return info;
 }
@@ -7541,6 +7590,7 @@ function progressFor_(email, code, items, mods, settings) {
 
 /** After learner activity: when every requirement is met (with real work), record the course completion once. */
 function checkCourseCredit_(email, code) {
+  if ((allCourses_().filter(function (x) { return x.code === String(code); })[0] || {}).area === 'Business') return false; // no pathway for business courses
   var settings = courseSettings_(code);
   var p = progressFor_(email, code, itemsOf_(code), modulesOf_(code), settings);
   if (!p.credit) return false;
@@ -10925,6 +10975,11 @@ function getPdSchedule() {
   });
   var counts = {};
   if (tabByName_(SHEETS.SURVEY)) readTable_(SHEETS.SURVEY).forEach(function (r) { var k = String(r.Code) + '#' + String(r['Item ID']); counts[k] = (counts[k] || 0) + 1; });
+  var en = enrollmentsAll_(), live = liveSite_(), enrolled = {};
+  Object.keys(en).forEach(function (email) {
+    if (live && isSampleEmail_(email)) return;
+    Object.keys(en[email]).forEach(function (code) { var t = en[email][code].time || ''; var o = enrolled[code] = enrolled[code] || { total: 0, byTime: {} }; o.total++; if (t) o.byTime[t] = (o.byTime[t] || 0) + 1; });
+  });
   var sessions = getCourses_().filter(function (c) {
     var r = raw[c.code] || {};
     var planned = ['Designer', 'Facilitator', 'Planning Notes', 'Plan Status'].some(function (k) { return String(r[k] || '').trim(); });
@@ -10935,7 +10990,7 @@ function getPdSchedule() {
       indicators: (c.evalIndicators || []).map(function (x) { return x.id; }), sessionDate: c.sessionDate, sessionTime: c.sessionTime, link: c.link, recording: c.recording,
       modality: c.modality, location: c.location, designer: String(r.Designer || ''), facilitator: String(r.Facilitator || ''),
       regOpens: ymd_(r['Registration Opens']), regCloses: ymd_(r['Registration Closes']), planStatus: String(r['Plan Status'] || ''), planningNotes: String(r['Planning Notes'] || ''),
-      instructors: c.instructors, docs: m.docs, survey: sv ? { id: sv.id, published: sv.published, opens: sv.opens, responses: counts[c.code + '#' + sv.id] || 0 } : null };
+      instructors: c.instructors, docs: m.docs, enrollToTake: c.enrollToTake, times: c.times, enrolled: enrolled[c.code] || { total: 0, byTime: {} }, survey: sv ? { id: sv.id, published: sv.published, opens: sv.opens, responses: counts[c.code + '#' + sv.id] || 0 } : null };
   }).sort(function (a, b) {
     return a.phase - b.phase || (a.sessionDate ? 0 : 1) - (b.sessionDate ? 0 : 1) || String(a.sessionDate).localeCompare(String(b.sessionDate)) || (a.ale || 99) - (b.ale || 99);
   });
@@ -11058,7 +11113,7 @@ var PATHWAY_PLAN_1201 = [
 ];
 
 var PD_SCHEDULE_PROP = 'PD_SCHEDULE';
-var PD_SCHEDULE_VERSION = '2026-12-01';
+var PD_SCHEDULE_VERSION = '2026-12-01b'; // b: enroll-to-take sessions and the Business People tab
 
 /**
  * Once: fills the workbook's schedule into the Courses tab (only blank cells, so nothing an admin already entered is
@@ -11103,10 +11158,179 @@ function moveToPdSchedule1201_() {
       if (c && c.kind === 'session' && ensureSessionSurvey_(s.code)) added++;
     });
     if (added) done.push('session surveys on ' + added + ' sessions');
+    // Enroll to take: the scheduled sessions open for people once they enroll. Sample people (the demo) are enrolled in
+    // the ones on their pathway so the demo still opens; real people enroll themselves or are enrolled by staff.
+    var cs = readTable_(SHEETS.COURSES), gated = [];
+    cs.forEach(function (r) {
+      var s = PD_SCHEDULE_1201.filter(function (x) { return x.code === String(r.Code); })[0];
+      if (s && /^session$/i.test(String(r.Kind || 'session')) && String(r['Enroll To Take'] === undefined ? '' : r['Enroll To Take']).trim() === '') { r['Enroll To Take'] = true; gated.push(String(r.Code)); }
+    });
+    if (gated.length) { writeTable_(SHEETS.COURSES, HEADERS.COURSES, cs); done.push(gated.length + ' sessions now open after enrolling'); }
+    resetRequestMemo_();
+    var ens = readTable_(SHEETS.ENROLL), have = {}, sampleAdds = 0;
+    ens.forEach(function (r) { have[norm_(r.Email) + '#' + r.Code] = true; });
+    var ctx = pathwayContext_();
+    readTable_(SHEETS.SUPTS).filter(function (r) { return isSampleEmail_(r.Email) && isTrue_(r.Active, true); }).forEach(function (r) {
+      var email = norm_(r.Email), P = pathwayStatus_(email, ctx);
+      gated.forEach(function (code) {
+        var c = allCourses_().filter(function (x) { return x.code === code; })[0];
+        if (!P.events[code] || P.events[code].done || have[email + '#' + code]) return;
+        ens.push({ 'Email': email, 'Code': code, 'Status': 'Enrolled', 'Enrolled On': new Date(), 'Enrolled By': 'sample', 'Time': (c && c.times[0]) || '' });
+        sampleAdds++;
+      });
+    });
+    if (sampleAdds) writeTable_(SHEETS.ENROLL, HEADERS.ENROLL, ens);
+    if (!ss.getSheetByName(SHEETS.BIZ_PEOPLE)) { writeTable_(SHEETS.BIZ_PEOPLE, HEADERS.BIZ_PEOPLE, []); done.push('Business People tab'); }
     props.setProperty(PD_SCHEDULE_PROP, PD_SCHEDULE_VERSION);
   });
   resetRequestMemo_();
   return done;
+}
+
+/* ------------------------------------------------------------------ */
+/* Enrollment in individual courses (education sessions and business) */
+/* ------------------------------------------------------------------ */
+/*
+ * Adding someone to the program (a superintendent cohort, or business participants) does not put them in a class.
+ * Enroll-to-take sessions (Courses "Enroll To Take" TRUE: the Onboarding and Year 1 sessions) and business courses open
+ * only for people enrolled in them: the person enrolls from the class page, or an admin, the course's instructor, or
+ * (business) a business login enrolls them from the class's People tab. A session offered twice the same day ("11:30
+ * or 3:30") asks which time. Registration Opens/Closes limit when people can enroll themselves (staff can any time).
+ */
+
+/** A session's times when it is offered more than once that day: "11:30 or 3:30 (two sessions…)" -> ['11:30', '3:30']. */
+function sessionTimes_(t) {
+  var m = String(t || '').replace(/\(.*\)\s*$/, '').match(/^\s*(.+?)\s+or\s+(.+?)\s*$/i);
+  return m ? [m[1].trim(), m[2].trim()] : [];
+}
+
+/** Who is enrolling whom: themselves, or (staff) someone else. */
+function enrollActor_(c, email) {
+  var v = viewer_();
+  if (!v.email || v.isVisitor) throw new Error('The demo is view-only. Sign in with your own account to make changes.');
+  var who = email ? norm_(email) : v.email;
+  var staff = !!(v.isAdmin || c.instructors.indexOf(v.email) > -1 || (c.area === 'Business' && businessViewer_(v)));
+  if (who !== v.email && !staff) throw new Error('Only a program administrator or this class’s instructor can enroll someone else.');
+  if (c.area === 'Business') { if (!isBizPerson_(who)) throw new Error(who + ' is not a business participant. Add them on the Business screen first.'); }
+  else if (!readTable_(SHEETS.SUPTS).some(function (s) { return norm_(s.Email) === who && isTrue_(s.Active, true); })) throw new Error(who + ' is not on the roster.');
+  return { viewer: v, who: who, staff: staff, asAdmin: who !== v.email || v.isAdmin };
+}
+
+/** What an enrollment call returns: the person's pathway for the page (self or admin), else a short reply. */
+function enrollReply_(a, c) {
+  if (c.area === 'Business') return a.who === a.viewer.email && !a.staff ? bizLearnerData_(a.viewer, getSettings_()) : { ok: true };
+  if (a.viewer.isAdmin || a.who === a.viewer.email) return saveReply_([a.who]) || buildAppData_();
+  return { ok: true }; // instructors: no one's pathway data
+}
+
+/** Could this person enroll themselves in this course now or later (so the class page shows them its Enroll button)? */
+function mayEnrollSelf_(email, c) {
+  if (c.area === 'Business') return isBizPerson_(email);
+  if (!(c.enrollToTake || isOpenOffering_(c))) return false;
+  if (!readTable_(SHEETS.SUPTS).some(function (s) { return norm_(s.Email) === norm_(email) && isTrue_(s.Active, true); })) return false;
+  var P = pathwayStatus_(email, personContext_([email], {}));
+  return !!(P.events[c.code] && !P.events[c.code].done);
+}
+function enrollSelfProblem_(email, c) {
+  if (c.area === 'Business') return '';
+  return enrollProblem_(c, pathwayStatus_(email, personContext_([email], {})), false);
+}
+
+/** Staff: who could still be enrolled in this course (for the class's People tab). */
+function enrollEligible_(c, participants) {
+  var taken = {};
+  (participants || []).forEach(function (p) { if (p.enrolled || /^Completed/.test(p.status)) taken[p.email] = true; });
+  if (c.area === 'Business') return bizPeople_().filter(function (p) { return !taken[p.email]; }).map(function (p) { return { email: p.email, name: p.name, detail: p.company }; });
+  if (!(c.enrollToTake || isOpenOffering_(c))) return [];
+  var ctx = pathwayContext_();
+  return rosterRows_().filter(function (s) { return s.Email && isTrue_(s.Active, true); }).map(function (s) {
+    var email = norm_(s.Email), P = pathwayStatus_(email, ctx), e = P.events[c.code];
+    if (!e || e.done || taken[email]) return null;
+    return { email: email, name: String(s.Name || email), detail: String(s.District || '') };
+  }).filter(Boolean).sort(function (a, b) { return a.name.localeCompare(b.name); });
+}
+
+/* ---------------- Business participants ---------------- */
+
+function bizPeople_() {
+  if (!tabByName_(SHEETS.BIZ_PEOPLE)) return [];
+  var live = liveSite_();
+  return readTable_(SHEETS.BIZ_PEOPLE).filter(function (r) { return r.Email && isTrue_(r.Active, true) && !(live && isSampleEmail_(r.Email)); }).map(function (r) {
+    return { email: norm_(r.Email), name: String(r.Name || r.Email), company: String(r.Company || ''), cohort: String(r.Cohort || '') };
+  }).sort(function (a, b) { return a.name.localeCompare(b.name); });
+}
+function isBizPerson_(email) { email = norm_(email); return !!email && bizPeople_().some(function (p) { return p.email === email; }); }
+
+/** People enrolled in a business course, in the shape participantsOf_ returns. */
+function bizParticipants_(code) {
+  var en = enrollmentsAll_();
+  return bizPeople_().filter(function (p) { return (en[p.email] || {})[code]; }).map(function (p) {
+    var x = en[p.email][code];
+    return { email: p.email, name: p.name, district: p.company, enrolled: true, time: x.time, status: 'Enrolled' + (x.time ? ' · ' + x.time : '') };
+  });
+}
+
+function bizCourseSummary_(c, en) {
+  return { code: c.code, title: String(c.title || ''), category: c.category || '', sessionDate: c.sessionDate, sessionTime: c.sessionTime, times: c.times || [],
+    modality: c.modality, enrolled: !!en, time: en ? en.time : '' };
+}
+
+/** A business participant's page: the courses they're enrolled in and every business course they can enroll in. */
+function bizLearnerData_(viewer, settings) {
+  var mine = enrollmentsAll_()[viewer.email] || {};
+  var me = bizPeople_().filter(function (p) { return p.email === viewer.email; })[0] || {};
+  var all = getBusinessCourses_().map(function (c) { return bizCourseSummary_(c, mine[c.code]); });
+  return { viewer: { email: viewer.email, name: me.name || viewer.name || '', bizLearner: true, isSandbox: !!viewer.sandboxRole, demoRole: viewer.sandboxRole || '' },
+    settings: publicSettings_(settings), bizLearner: { company: me.company || '', cohort: me.cohort || '', courses: all }, today: todayYmd_() };
+}
+
+/** Business login: the business participants and the courses each is enrolled in. */
+function getBusinessPeople() {
+  assertBusiness_();
+  var en = enrollmentsAll_(), titles = {};
+  getBusinessCourses_().forEach(function (c) { titles[c.code] = String(c.title || ''); });
+  return { people: bizPeople_().map(function (p) {
+    var mine = Object.keys(en[p.email] || {}).filter(function (k) { return titles[k]; });
+    return Object.assign({}, p, { courses: mine.map(function (k) { return { code: k, title: titles[k], time: en[p.email][k].time }; }) });
+  }) };
+}
+
+/**
+ * Business login: add business participants (a cohort). people = [{ name, email, company, cohort }]; options.cohort fills a
+ * blank cohort; options.invite emails each a one-time link to set a password. Then they enroll in courses (or are enrolled).
+ */
+function addBusinessPeople(people, options) {
+  var v = assertBusiness_();
+  options = options || {};
+  if (!Array.isArray(people) || !people.length) throw new Error('Paste at least one person.');
+  if (people.length > 200) throw new Error('Add up to 200 people at a time.');
+  var added = [], skipped = [];
+  withLock_(function () {
+    var rows = tabByName_(SHEETS.BIZ_PEOPLE) ? readTable_(SHEETS.BIZ_PEOPLE) : [], have = {};
+    rows.forEach(function (r) { have[norm_(r.Email)] = true; });
+    people.forEach(function (p) {
+      var email = norm_(p && p.email), name = String((p && p.name) || '').trim().slice(0, 200);
+      if (!validEmail_(email)) { skipped.push({ email: String((p && p.email) || ''), name: name, reason: 'not a valid email' }); return; }
+      if (!name) { skipped.push({ email: email, name: '', reason: 'name missing' }); return; }
+      if (have[email]) { skipped.push({ email: email, name: name, reason: 'already added' }); return; }
+      rows.push({ 'Name': name, 'Email': email, 'Company': String(p.company || '').trim().slice(0, 200), 'Cohort': String(p.cohort || options.cohort || '').trim().slice(0, 120),
+        'Active': true, 'Added On': new Date(), 'Added By': v.email });
+      have[email] = true;
+      added.push({ email: email, name: name });
+    });
+    if (added.length) writeTable_(SHEETS.BIZ_PEOPLE, HEADERS.BIZ_PEOPLE, rows);
+  });
+  if (added.length) log_(v.email, added.length + ' business participants', 'Added (cohort)', added.map(function (a) { return a.email; }).join(', ').slice(0, 450));
+  var invited = 0, inviteFailed = [];
+  if (options.invite) added.forEach(function (a) {
+    try {
+      if (!findAccount_(a.email)) createAccount_(a.email, a.name, 'Member', v.email);
+      if (!isSampleEmail_(a.email)) { issueSetupCode_(a.email, INVITE_DAYS * 24, true, v.email); invited++; }
+    } catch (e) { inviteFailed.push({ email: a.email, reason: String(e.message).slice(0, 120) }); }
+  });
+  var out = getBusinessPeople();
+  out.added = added; out.skipped = skipped; out.invited = invited; out.inviteFailed = inviteFailed;
+  return out;
 }
 
 </script>
@@ -11525,8 +11749,9 @@ window.HELP_TOPICS = [
     steps: ['Click the **Calendar** tab. Use **‹ ›** to change months and **Today** to come back.',
       'Colors: sessions, coaching, assignments due, offerings you can still enroll in, and completed classes.',
       'Click any item to open the class. A busy day shows 3 items and **+N more**; click it to see the rest.'] },
-  { id: 'session-survey', roles: ['sup'], title: 'Get credit for a session: take the survey', requires: ['submitSurvey'],
-    steps: ['Open the session from your pathway. The class **Home** has the **Join on Zoom** link, the **anchor documents**, and, after the session, a **Watch the recording** link.',
+  { id: 'session-survey', roles: ['sup'], title: 'Enroll in a session, then take the survey for credit', requires: ['submitSurvey', 'enrollIn'],
+    steps: ['Each session opens after you **enroll**: open it from your pathway and click **Enroll** (for a session offered twice, choose your time). Can’t enroll? Your program administrator or the instructor can enroll you.',
+      'Open the session from your pathway. The class **Home** has the **Join on Zoom** link, the **anchor documents**, and, after the session, a **Watch the recording** link.',
       'On the day of the session, **After the session** shows **Take the survey**. Say whether you joined live or watched the recording, answer the questions, and click **Turn in the survey**.',
       'That’s it: the session counts on your pathway right away, toward your phase badge and the MASA/TQC Pathway Certificate of Completion. Missed the live session? Watch the recording any time and take the survey then.'] },
   { id: 'course-learner', video: 'course-learner', roles: ['sup'], title: 'Take a course: Home, Modules, and your progress', requires: ['getCourse', 'progressFor_'],
@@ -11738,6 +11963,15 @@ window.HELP_TOPICS = [
       'Click a session’s title to open its class. On the class **Home**, use **Add a document** under **Anchor documents** to attach a PDF, Word, PowerPoint, or Excel file, or a link.',
       'Every session has a **session survey** that opens on the session date. When a superintendent turns it in, after the live session or later after watching the recording, the session counts on their pathway at once, toward the phase badge and the certificate. Open the survey in the class to read everyone’s answers. To require approval instead, set **SURVEY_CREDIT** to FALSE on the Settings tab.',
       'Key dates, participation events, and open and action items are on the **Pathway Plan** tab of the spreadsheet; edit them there and click **Refresh**.'] },
+  { id: 'admin-enroll', roles: ['admin', 'coach'], title: 'Enroll people in individual courses', requires: ['enrollIn', 'dropEnrollment', 'getTeaching'],
+    show: { view: 'roster', target: '#year1Courses', tip: 'The Year 1 courses: open one, then its People tab.' },
+    steps: ['Adding a superintendent or a cohort puts them in the pathway program. Each session then opens for a person only after they **enroll** in it: they enroll from their pathway or from the class page, and the class opens with its Zoom link, anchor documents, recording, and survey.',
+      'Having trouble? An administrator or the course’s instructor can enroll them: open the course (the **Year 1 courses** list under the roster, or **Classes**), go to **People**, choose the person under **Enroll someone**, and click **Enroll**. Staff can enroll people even after registration closes. **Drop** takes someone out.',
+      'For a session offered twice the same day (for example **11:30 or 3:30**), enrolling asks which time. The PD Schedule shows how many enrolled at each time.'] },
+  { id: 'business-people', roles: ['admin'], title: 'Business participants: add a cohort and enroll them in courses', requires: ['addBusinessPeople', 'getBusinessPeople', 'enrollIn'],
+    steps: ['On the **Business** screen, click **Add a cohort** and paste one person per line: **Name, Email, Company, Cohort**. Leave **Email each person a link** checked so they can set a password.',
+      'When a participant signs in, **My courses** lists the courses they are enrolled in and every business course they can enroll in. Enrolling opens the course.',
+      'To enroll someone yourself, open the course, go to **People**, choose them under **Enroll someone**, and click **Enroll**.'] },
   { id: 'admin-coverage', roles: ['admin'], title: 'See which performance indicators the program covers', requires: ['getCourses_'],
     show: { view: 'standards', target: '#coverage', tip: 'Coverage of the 23 performance indicators.' },
     steps: ['Open **Standards Alignment**. Program staff see **Evaluation indicator coverage**: each of the 23 performance indicators, the ALEs and sessions aligned to it, the series badges that include them, and other requirements.',
@@ -12167,6 +12401,7 @@ window.HELP_TOPICS = [
     areaBtn.hidden = !D.viewer.business || (!S.area && !S.supSample);
     areaBtn.innerHTML = icon('grid') + ' <span class="btn-label">' + (S.supSample && !S.area ? 'Superintendent sample' : S.area === 'business' ? 'Business' : 'Education') + ' · Switch</span>';
     if (D.viewer.business && S.area !== 'education') { nav.hidden = true; bar.hidden = true; back.hidden = !S.area || (!S.biz && S.view !== 'help'); return; }
+    if (D.viewer.bizLearner) { nav.hidden = true; bar.hidden = true; back.hidden = !S.biz && S.view !== 'help'; return; }
     if (D.viewer.isBoard) { nav.hidden=true; help.hidden=true; back.hidden=true; bar.hidden=true; return; }
     help.hidden=false;
     var hasSup = !!(D.superintendents || []).length;
@@ -12285,6 +12520,7 @@ window.HELP_TOPICS = [
     renderChrome();
     var D = S.data;
     if (D.viewer.isBoard) { $app.innerHTML=sharedReportHtml(D.boardReport,true); return; }
+    if (D.viewer.bizLearner) { if (S.view === 'help') { renderHelp(); return; } renderBizLearner(); return; }
     if (D.viewer.business && S.area !== 'education') {
       if (!S.area) { if (S.supSample) { renderSupSample(); return; } $app.innerHTML = areaChooserHtml(); return; }
       if (S.view === 'help') { renderHelp(); return; }
@@ -12306,7 +12542,7 @@ window.HELP_TOPICS = [
       $app.innerHTML = viewer().canEdit
         ? '<div class="card notice"><h2>No superintendents yet</h2><p class="muted">The site is ready. Start by adding the people in the program.</p>' +
           '<p><button class="btn btn-primary" data-act="cohort">' + icon('users') + ' Add a cohort</button> <button class="btn btn-ghost" data-act="add">' + icon('plus') + ' Add one superintendent</button></p>' +
-          '<p class="muted small">A cohort is several people at once, pasted from a spreadsheet. After they are added, send their sign-in links from <b>People &amp; sign-in</b>. Courses are under <b>Classes</b>.</p></div>'
+          '<p class="muted small">A cohort is several people at once, pasted from a spreadsheet. Adding them puts them in the pathway program; they then enroll in each course themselves (or you enroll them from the course’s People tab). After they are added, send their sign-in links from <b>People &amp; sign-in</b>.</p></div>' + year1CoursesHtml()
         : '<div class="card notice"><h2>No superintendents yet</h2><p class="muted">Nobody is assigned to you yet. Please contact ' + esc(D.settings.supportEmail || 'your program administrator') + '.</p></div>';
       return;
     }
@@ -12356,8 +12592,9 @@ window.HELP_TOPICS = [
   function monthYear(ymd) { if (!ymd) return ''; var p = ymd.split('-'); return MON[Number(p[1]) - 1] + ' ' + p[0]; }
   function hrs(n) { if (n === null || n === undefined || n === '') return ''; var v = Math.round(Number(n) * 100) / 100; return v + ' hr' + (v === 1 ? '' : 's'); }
   function courseByCode(code) {
-    return S.data.courses.filter(function (c) { return c.code === code; })[0] ||
-      ((S.business && S.business.courses) || []).filter(function (c) { return c.code === code; })[0]; // a business login's business course
+    return (S.data.courses || []).filter(function (c) { return c.code === code; })[0] ||
+      ((S.business && S.business.courses) || []).filter(function (c) { return c.code === code; })[0] || // a business login's business course
+      ((S.data.bizLearner && S.data.bizLearner.courses) || []).filter(function (c) { return c.code === code; })[0]; // a business participant's
   }
   function optionById(id) { return (S.data.options || []).filter(function (o) { return o.id === id; })[0]; }
   function seriesById(id) { return (S.data.series || []).filter(function (o) { return o.id === id; })[0]; }
@@ -12422,7 +12659,7 @@ window.HELP_TOPICS = [
             '<button class="btn btn-ghost" data-act="cohort">' + icon('users') + ' Add a cohort</button><button class="btn btn-primary" data-act="add">' + icon('plus') + ' Add superintendent</button>' : '') + '</div></div>' +
         '<div class="table-wrap"><table class="roster-table"><thead><tr><th>Superintendent</th><th>Phase</th><th>Phase hours</th><th>Required</th><th>Badges</th>' + (showEval ? '<th>Evaluation</th>' : '') + '<th class="col-sync">' + (viewer().canEdit ? 'Last sign-in' : '') + '</th><th></th></tr></thead>' +
         '<tbody>' + body + '</tbody></table></div>' +
-      '</section>';
+      '</section>' + (viewer().canEdit ? year1CoursesHtml() : '');
     document.getElementById('rosterSearch').addEventListener('input', function (e) {
       var q = e.target.value.trim().toLowerCase();
       Array.prototype.forEach.call($app.querySelectorAll('tr[data-search]'), function (tr) { tr.hidden = q && tr.dataset.search.indexOf(q) === -1; });
@@ -13602,6 +13839,7 @@ window.HELP_TOPICS = [
   function enrollState(c, sup) {
     var P = sup.pathway, e = P.events[c.code];
     if (e && e.done) return 'done';
+    if (c.enrollToTake) return !e ? 'closed' : (sup.enrolled || {})[c.code] ? 'enrolled' : 'open';
     if (c.status === 'Required' || (c.option && !isMenuCourse(c)) || c.kind === 'support') return 'auto';
     if (!e || (P.current && e.phase < P.current && !c.option)) return 'closed';
     return (sup.enrolled || {})[c.code] ? 'enrolled' : 'open';
@@ -13611,16 +13849,139 @@ window.HELP_TOPICS = [
     var st = enrollState(c, sup);
     if (!mayEnroll(sup)) return st === 'enrolled' ? '<span class="chip st ok">' + icon('check') + ' Enrolled</span>' : '';
     if (st === 'open') return '<button class="btn btn-primary' + (small ? ' btn-sm' : '') + '" data-act="enroll" data-code="' + esc(c.code) + '">' + icon('plus') + ' Enroll</button>';
-    if (st === 'enrolled') return '<span class="chip st ok">' + icon('check') + ' Enrolled</span><button class="linkish" data-act="drop" data-code="' + esc(c.code) + '">Drop</button>';
+    if (st === 'enrolled') { var et = ((sup.enrolled || {})[c.code] || {}).time; return '<span class="chip st ok">' + icon('check') + ' Enrolled' + (et ? ' · ' + esc(et) : '') + '</span><button class="linkish" data-act="drop" data-code="' + esc(c.code) + '">Drop</button>'; }
     return '';
   }
   function doEnroll(code, drop) {
     var sup = current(), c = courseByCode(code);
     if (viewer().previewing) { toast('Superintendent View: here ' + sup.name + ' ' + (drop ? 'drops' : 'enrolls in') + ' ' + c.title + '.'); return; }
     if (drop && !confirm('Drop ' + c.title + '?')) return;
-    api(drop ? 'dropEnrollment' : 'enrollIn', code, canActFor(sup) ? '' : sup.email).then(function (data) {
-      applyReply(data); toast(drop ? 'Dropped ' + c.title + '.' : 'Enrolled in ' + c.title + '. It’s on your Coming up list.');
-    }, fail);
+    var send = function (time) {
+      return api(drop ? 'dropEnrollment' : 'enrollIn', code, canActFor(sup) ? '' : sup.email, time || '').then(function (data) {
+        applyReply(data); if (window.TQC_COURSE) window.TQC_COURSE.reset();
+        toast(drop ? 'Dropped ' + c.title + '.' : 'Enrolled in ' + c.title + (time ? ' at ' + time : '') + '. It’s on your Coming up list.');
+      }, fail);
+    };
+    if (!drop && c.times && c.times.length) chooseTime(c, send); else send('');
+  }
+
+  /** Sessions offered at two times the same day: pick one, then enroll. */
+  function chooseTime(c, send) {
+    openDlg('<form id="timeForm"><h3>' + esc(c.title) + '</h3><p class="muted small">This session is offered ' + c.times.length + ' times' + (c.sessionDate ? ' on ' + esc(fmtDay(c.sessionDate)) : '') + '. Choose the one you’ll attend.</p>' +
+      c.times.map(function (t, i) { return '<label class="check"><input type="radio" name="time" value="' + esc(t) + '"' + (i === 0 ? ' required' : '') + '> ' + esc(t) + '</label>'; }).join('') +
+      '<p class="form-error" id="timeError"></p><div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="dlg-close">Cancel</button><button class="btn btn-primary" type="submit">Enroll</button></div></form>');
+    var f = document.getElementById('timeForm');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var t = f.querySelector('[name=time]:checked'); if (!t) return;
+      f.querySelector('[type=submit]').disabled = true;
+      closeDlg(); send(t.value);
+    });
+  }
+  window.TQC_chooseTime = chooseTime;
+
+  /** Admins: the Onboarding and Year 1 courses, each opening its class (details, materials, survey, and who is enrolled). */
+  function year1CoursesHtml() {
+    var D = S.data, tiers = D.tiers || [], name = {};
+    tiers.forEach(function (t) { name[t.level] = t.name; });
+    var list = (D.courses || []).filter(function (c) { return (c.phase === 1 || c.phase === 2) && (c.enrollToTake || (c.kind === 'session' && c.status === 'Required')); })
+      .sort(function (a, b) { return a.phase - b.phase || (a.sessionDate ? 0 : 1) - (b.sessionDate ? 0 : 1) || String(a.sessionDate).localeCompare(String(b.sessionDate)) || (a.ale || 99) - (b.ale || 99); });
+    if (!list.length) return '';
+    var count = function (code) {
+      var n = 0, by = {};
+      (D.superintendents || []).forEach(function (s) { var en = (s.enrolled || {})[code]; if (en) { n++; if (en.time) by[en.time] = (by[en.time] || 0) + 1; } });
+      return n + ' enrolled' + (Object.keys(by).length ? ' (' + Object.keys(by).map(function (t) { return by[t] + ' at ' + t; }).join(', ') + ')' : '');
+    };
+    var groups = [1, 2].map(function (ph) {
+      var g = list.filter(function (c) { return c.phase === ph; });
+      if (!g.length) return '';
+      return '<h3 class="y1-phase">' + esc(name[ph] || 'Phase ' + ph) + '</h3><ul class="y1-list">' + g.map(function (c) {
+        var mats = ((D.materials || {})[c.code] || []).length;
+        return '<li class="y1-item"><div class="y1-main"><button class="title-link" type="button" data-act="teach-open" data-code="' + esc(c.code) + '">' + esc(c.title) + '</button>' +
+          '<div class="small muted">' + [c.ale ? 'ALE ' + c.ale : '', c.code, c.format, (c.evalIndicators || []).map(function (x) { return x.id; }).join(', ')].filter(String).map(esc).join(' · ') + '</div>' +
+          '<div class="y1-meta">' + '<span class="chip">' + icon('calendar') + ' ' + esc(c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : 'Date to be set') + '</span>' +
+            '<span class="chip">' + esc([c.modality, c.location].filter(String).join(' · ') || 'Place to be set') + '</span>' +
+            '<span class="chip' + (c.link ? ' st ok' : '') + '">' + (c.link ? 'Zoom link set' : 'No Zoom link yet') + '</span>' +
+            '<span class="chip">' + mats + ' item' + (mats === 1 ? '' : 's') + '</span>' +
+            (c.enrollToTake ? '<span class="chip st info">' + esc(count(c.code)) + '</span>' : '') + '</div></div>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-act="teach-open" data-code="' + esc(c.code) + '">Open</button></li>';
+      }).join('') + '</ul>';
+    }).join('');
+    return '<section class="card section" id="year1Courses"><div class="section-head row"><div><h2>' + icon('book') + ' Year 1 courses</h2>' +
+      '<p>The Onboarding and Year 1 sessions. Open one to see its details, materials, survey, and who is enrolled; enroll someone from its <b>People</b> tab. Superintendents enroll themselves from their pathway or the class page.</p></div>' +
+      '<div class="roster-tools"><button class="btn btn-ghost" type="button" data-act="schedule-open">' + icon('calendar') + ' PD Schedule</button></div></div>' + groups + '</section>';
+  }
+
+  /* ---------------- Business participants ---------------- */
+  /** Business logins: the people in business courses, and adding a cohort. */
+  function bizPeopleHtml() {
+    var P = S.bizPeople;
+    if (!P) return '<section class="card section" id="bizPeople"><p class="muted">Loading business participants…</p></section>';
+    var rows = P.people.map(function (p) {
+      return '<tr><td><b>' + esc(p.name) + '</b><div class="small muted">' + esc(p.email) + '</div></td><td class="small">' + esc(p.company || '—') + '</td><td class="small">' + esc(p.cohort || '—') + '</td>' +
+        '<td class="small">' + (p.courses.length ? p.courses.map(function (c) { return esc(c.title) + (c.time ? ' (' + esc(c.time) + ')' : ''); }).join('<br>') : '<span class="muted">Not enrolled yet</span>') + '</td></tr>';
+    }).join('');
+    return '<section class="card section" id="bizPeople"><div class="section-head row"><div><h2>' + icon('users') + ' Business participants</h2>' +
+      '<p>Adding people puts them in the business program and (optionally) emails each a link to set a password. They then enroll in courses themselves, or you enroll them from a course’s <b>People</b> tab.</p></div>' +
+      '<div class="roster-tools"><button class="btn btn-primary" type="button" data-act="biz-people-add">' + icon('users') + ' Add a cohort</button></div></div>' +
+      (S.bizPeopleNote ? '<p role="status"><b>' + esc(S.bizPeopleNote) + '</b></p>' : '') +
+      (rows ? '<details' + (P.people.length <= 8 ? ' open' : '') + '><summary>' + P.people.length + ' participant' + (P.people.length === 1 ? '' : 's') + '</summary><div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th>Company</th><th>Cohort</th><th>Courses</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>'
+        : '<p class="muted small">No business participants yet.</p>') + '</section>';
+  }
+  function openBizPeopleAdd() {
+    openDlg('<form id="bizAddForm"><h3>Add business participants</h3><p class="muted small">One person per line: <b>Name, Email, Company, Cohort</b> (company and cohort optional). Paste from a spreadsheet; a header row is skipped.</p>' +
+      '<label>People<textarea name="people" rows="7" required placeholder="Pat Lee, pat@example.com, Meridian Group, Spring 2027"></textarea></label>' +
+      '<label>Cohort for lines without one<input name="cohort" maxlength="120" placeholder="Spring 2027"></label>' +
+      '<label class="check"><input type="checkbox" name="invite" checked> Email each person a link to set a password</label>' +
+      '<p class="form-error" id="bizAddError"></p><div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="dlg-close">Cancel</button><button class="btn btn-primary" type="submit">Add</button></div></form>');
+    var f = document.getElementById('bizAddForm');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var people = f.elements.people.value.split(/\n/).map(function (line) {
+        var parts = line.split(/\t|,/).map(function (x) { return x.trim(); });
+        return { name: parts[0] || '', email: parts[1] || '', company: parts[2] || '', cohort: parts[3] || '' };
+      }).filter(function (p) { return p.name || p.email; }).filter(function (p) { return !/^name$/i.test(p.name) || /@/.test(p.email); });
+      var btn = f.querySelector('[type=submit]'); btn.disabled = true;
+      api('addBusinessPeople', people, { cohort: f.elements.cohort.value, invite: f.elements.invite.checked }).then(function (r) {
+        closeDlg(); S.bizPeople = r;
+        S.bizPeopleNote = r.added.length + ' added' + (r.invited ? ', ' + r.invited + ' emailed a sign-in link' : '') + (r.skipped.length ? '; skipped: ' + r.skipped.map(function (x) { return (x.email || x.name) + ' (' + x.reason + ')'; }).join(', ') : '') + '.';
+        renderBusiness();
+      }, function (x) { btn.disabled = false; document.getElementById('bizAddError').textContent = x.message || String(x); });
+    });
+  }
+
+  /** A business participant's page: their courses, and every business course to enroll in. */
+  function renderBizLearner() {
+    if (S.biz) { if (window.TQC_COURSE) window.TQC_COURSE.open(S.biz, ''); return; }
+    var B = S.data.bizLearner, q = (S.bizFilter || '').trim().toLowerCase();
+    var mine = B.courses.filter(function (c) { return c.enrolled; });
+    var shown = B.courses.filter(function (c) { return !c.enrolled && (!q || (c.title + ' ' + c.category).toLowerCase().indexOf(q) > -1); });
+    var cats = {}, order = [];
+    shown.forEach(function (c) { var k = c.category || 'Other courses'; if (!cats[k]) { cats[k] = []; order.push(k); } cats[k].push(c); });
+    order.sort(function (a, b) { return a.localeCompare(b); });
+    var row = function (c, enrolled) {
+      return '<li class="y1-item"><div class="y1-main">' + (enrolled ? '<button class="title-link" type="button" data-act="biz-open" data-code="' + esc(c.code) + '">' + esc(c.title) + '</button>' : '<b>' + esc(c.title) + '</b>') +
+        '<div class="small muted">' + esc([c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : '', c.modality].filter(String).join(' · ')) + '</div></div>' +
+        (enrolled ? '<span class="chip st ok">' + icon('check') + ' Enrolled' + (c.time ? ' · ' + esc(c.time) : '') + '</span><button class="btn btn-ghost btn-sm" type="button" data-act="biz-open" data-code="' + esc(c.code) + '">Open</button>'
+          : '<button class="btn btn-primary btn-sm" type="button" data-act="biz-enroll" data-code="' + esc(c.code) + '">' + icon('plus') + ' Enroll</button>') + '</li>';
+    };
+    $app.innerHTML = '<section class="card section"><div class="section-head"><h2>' + icon('book') + ' My courses</h2>' +
+        '<p>' + esc(S.data.viewer.name || '') + (B.company ? ' · ' + esc(B.company) : '') + (B.cohort ? ' · ' + esc(B.cohort) : '') + '</p></div>' +
+        (mine.length ? '<ul class="y1-list">' + mine.map(function (c) { return row(c, true); }).join('') + '</ul>' : '<p class="muted">You aren’t enrolled in a course yet. Choose one below.</p>') + '</section>' +
+      '<section class="card section"><div class="section-head row"><div><h2>Find a course</h2><p>Enroll to open a course’s materials.</p></div>' +
+        '<div class="roster-tools"><label class="search">' + icon('search') + '<input id="bizFilter" placeholder="Course name or topic" aria-label="Find a course" value="' + esc(S.bizFilter || '') + '"></label></div></div>' +
+        order.map(function (k) { return '<details class="biz-group"' + (q || order.length <= 3 ? ' open' : '') + '><summary><b>' + esc(k) + '</b> <span class="muted">' + cats[k].length + '</span></summary><ul class="y1-list">' + cats[k].map(function (c) { return row(c, false); }).join('') + '</ul></details>'; }).join('') +
+        (shown.length ? '' : '<p class="muted">No courses match.</p>') + '</section>';
+    var box = document.getElementById('bizFilter');
+    if (box) box.addEventListener('input', function () { S.bizFilter = box.value; var at = box.selectionStart; renderBizLearner(); var again = document.getElementById('bizFilter'); if (again) { again.focus(); try { again.setSelectionRange(at, at); } catch (e) { /* ignore */ } } });
+  }
+  function bizEnroll(code) {
+    var c = S.data.bizLearner.courses.filter(function (x) { return x.code === code; })[0];
+    if (!c) return;
+    var send = function (time) {
+      return api('enrollIn', code, '', time || '').then(function (d) { S.data.bizLearner = d.bizLearner; if (window.TQC_COURSE) window.TQC_COURSE.reset(); renderBizLearner(); toast('Enrolled in ' + c.title + '. Open it from My courses.'); }, fail);
+    };
+    if (c.times && c.times.length) chooseTime(c, send); else send('');
   }
 
   function catalogHtml(sup) {
@@ -13950,7 +14311,11 @@ window.HELP_TOPICS = [
   function renderBusiness() {
     if (S.bizSample && !S.biz) { renderPathwaysSample(); return; }
     if (S.biz) { if (window.TQC_COURSE) window.TQC_COURSE.open(S.biz, ''); return; }
-    $app.innerHTML = businessListHtml();
+    $app.innerHTML = bizPeopleHtml() + businessListHtml();
+    if (!S.bizPeople && !S.bizPeopleLoading) {
+      S.bizPeopleLoading = true;
+      api('getBusinessPeople').then(function (r) { S.bizPeopleLoading = false; S.bizPeople = r; if (S.area === 'business' && !S.biz) renderBusiness(); }, function (x) { S.bizPeopleLoading = false; S.bizPeople = { people: [] }; fail(x); });
+    }
     if (!S.business && !S.bizLoading) {
       S.bizLoading = true;
       api('getBusinessCourses').then(function (r) { S.bizLoading = false; S.business = r; if (S.area === 'business' && !S.biz) renderBusiness(); }, function (x) { S.bizLoading = false; fail(x); });
@@ -14417,7 +14782,8 @@ window.HELP_TOPICS = [
           (x.recording ? '<div><a class="small" href="' + esc(x.recording) + '" target="_blank" rel="noopener">' + icon('eye') + ' Recording</a></div>' : '') + '</td>' +
         '<td>' + (x.designer ? '<div class="small"><span class="muted">Designer</span> ' + esc(x.designer) + '</div>' : '') + (x.facilitator ? '<div class="small"><span class="muted">Facilitator</span> ' + esc(x.facilitator) + '</div>' : '') +
           (!x.designer && !x.facilitator ? '<span class="muted">—</span>' : '') + '</td>' +
-        '<td class="small">' + (x.kind !== 'session' ? '<span class="muted">—</span>' : (x.docs.length ? x.docs.length + ' document' + (x.docs.length === 1 ? '' : 's') : '<span class="muted">No documents</span>') + '<br>' +
+        '<td class="small">' + (x.enrollToTake ? '<div><b>' + x.enrolled.total + ' enrolled</b>' + (Object.keys(x.enrolled.byTime).length ? ' (' + Object.keys(x.enrolled.byTime).map(function (t) { return x.enrolled.byTime[t] + ' at ' + esc(t); }).join(', ') + ')' : '') + '</div>' : '') +
+          (x.kind !== 'session' ? '<span class="muted">—</span>' : (x.docs.length ? x.docs.length + ' document' + (x.docs.length === 1 ? '' : 's') : '<span class="muted">No documents</span>') + '<br>' +
           (x.survey ? 'Survey: ' + x.survey.responses + ' response' + (x.survey.responses === 1 ? '' : 's') + (x.survey.opens ? '<div class="muted">opens ' + esc(fmtDay(x.survey.opens)) + '</div>' : '')
             : '<button class="linkish" type="button" data-act="pd-survey" data-code="' + esc(x.code) + '">Add survey</button>')) + '</td>' +
         '<td>' + (x.planStatus ? '<span class="chip st ' + stCls(x.planStatus) + '">' + esc(x.planStatus) + '</span>' : '<span class="muted">—</span>') +
@@ -14721,6 +15087,9 @@ window.HELP_TOPICS = [
       return;
     }
     if (act === 'biz-open') { go({ biz: code, cwTab: 'home', cwItem: '' }); return; }
+    if (act === 'biz-enroll') { bizEnroll(code); return; }
+    if (act === 'biz-people-add') { openBizPeopleAdd(); return; }
+    if (act === 'schedule-open') { go({ view: 'schedule', course: null, teach: null }); return; }
     if (act && act.indexOf('im-') === 0 && window.TQC_IMPORT && window.TQC_IMPORT.handle(act, el)) return;
     if (act === 'catalog') { go({ view: 'catalog', course: null }); return; }
     if (act === 'class-edit') { openClassEditor(code); return; }
@@ -15169,7 +15538,7 @@ window.HELP_TOPICS = [
   window.TQC = { api: api, esc: esc, icon: icon, S: S, go: go, goBack: goBack, toast: toast, fail: fail, load: load, render: render, openDlg: openDlg, closeDlg: closeDlg,
     current: current, viewer: viewer, fmtDay: fmtDay, hrs: hrs, initials: initials, renderDiscussion: renderDiscussion, eventRow: eventRow, summarize: summarize,
     canActFor: canActFor, courseByCode: courseByCode, fmtTag: fmtTag, enrollButton: enrollButton, enrollState: enrollState, store: store, TOKEN_KEY: TOKEN_KEY,
-    openClassEditor: openClassEditor, app: function () { return $app; } };
+    openClassEditor: openClassEditor, applyReply: applyReply, chooseTime: chooseTime, app: function () { return $app; } };
   /** Whose progress a course page shows: blank for your own (or when teaching), otherwise the superintendent on screen. */
   function courseSubject() { var sup = current(); return !sup || canActFor(sup) ? '' : sup.email; }
 
@@ -15336,8 +15705,9 @@ window.HELP_TOPICS = [
         return '<button type="button" class="cw-tab' + (t === n[0] && !S.cwItem ? ' on' : '') + '" data-act="cw-tab" data-tab="' + n[0] + '" aria-current="' + (t === n[0] && !S.cwItem) + '">' + n[1] +
           (n[0] === 'discussions' && unread ? ' <span class="badge-dot" title="' + unread + ' unread">' + unread + '</span>' : '') + '</button>';
       }).join('');
+    if (d.prospect) nav = '<button type="button" class="cw-tab on" data-act="cw-tab" data-tab="home" aria-current="true">Home</button>';
     var body;
-    try { body = S.cwItem ? itemView(S.cwItem) : ({ home: homeView, modules: modulesView, assignments: assignmentsView, discussions: discussionsView, resources: resourcesView, people: peopleView, settings: settingsView }[t] || homeView)(); }
+    try { body = d.prospect ? prospectView() : S.cwItem ? itemView(S.cwItem) : ({ home: homeView, modules: modulesView, assignments: assignmentsView, discussions: discussionsView, resources: resourcesView, people: peopleView, settings: settingsView }[t] || homeView)(); }
     catch (e) { body = '<p class="form-error">' + esc(e.message) + '</p>'; }
     app().innerHTML = '<section class="card cw">' + headHtml() + '<div class="cw-body"><nav class="cw-nav" aria-label="Course">' + nav + '</nav><div class="cw-main">' + body + '</div></div></section>';
     after();
@@ -15415,7 +15785,7 @@ window.HELP_TOPICS = [
             (ed() ? '<span class="item-tools"><button class="linkish" data-act="cw-ann-edit" data-id="' + esc(a.id) + '">Edit</button><button class="linkish" data-act="cw-ann-del" data-id="' + esc(a.id) + '">Remove</button></span>' : '') + '</div><div class="rich">' + a.body + '</div></article>';
         }).join('') + (anns.length > 3 && !CW.allAnns ? '<button class="linkish" data-act="cw-ann-all">Show all ' + anns.length + '</button>' : '') : '<p class="muted small">No announcements yet.</p>') + '</div>' +
       section('Welcome', 'welcome', st.welcome, 'Add a welcome message.') +
-      '<div class="cw-section"><h3>Session</h3>' + session + '</div>' + surveyCallHtml() + anchorDocsHtml() + alignmentHtml(d.code) +
+      '<div class="cw-section"><h3>Session</h3>' + enrolledHtml() + session + '</div>' + surveyCallHtml() + anchorDocsHtml() + alignmentHtml(d.code) +
       section('What you’ll learn', 'objectives', st.objectives, 'Add the course objectives.') +
       section('Syllabus', 'syllabus', st.syllabus, 'Add a syllabus: schedule, expectations, and how credit works.') +
       section('Your instructor', 'instructorInfo', st.instructorInfo, 'Add instructor information and how to reach you.') +
@@ -15423,6 +15793,29 @@ window.HELP_TOPICS = [
       (d.isLearner ? '<div class="cw-section"><label class="check"><input type="checkbox" data-act="cw-notify"' + (d.notifyOff ? '' : ' checked') + '> Email me about this course (announcements, feedback, and due dates)</label></div>' : '');
   }
 
+  /** Not enrolled yet: what the session is, when, and the Enroll button. The links, documents, and survey open after enrolling. */
+  function prospectView() {
+    var d = CW.data, en = d.enroll || {};
+    var c = T.courseByCode(d.code) || {};
+    var when = d.sessionDate ? fmt(d.sessionDate) + (d.sessionTime ? ' · ' + d.sessionTime : '') : 'Date to be announced';
+    return '<div class="cw-section"><h3>Session</h3><div class="class-meta"><div><small>When</small><b>' + esc(when) + '</b></div><div><small>Where</small><b>' + esc([d.modality, d.location].filter(String).join(' · ') || 'To be announced') + '</b></div>' +
+        '<div><small>Instructors</small><b>' + esc(d.instructors.join(', ') || d.provider || 'The Quality Coach') + '</b></div></div></div>' +
+      '<div class="cw-section enroll-card" id="cwEnroll"><h3>' + icon('plus') + ' Enroll in this ' + (c.area === 'Business' ? 'course' : 'session') + '</h3>' +
+        '<p class="small">Enrolling opens the class: the Zoom link, the anchor documents, the recording afterward, and the survey that counts the session on your pathway.</p>' +
+        (en.problem ? '<p class="muted">' + esc(en.problem) + '</p>' :
+          (en.times && en.times.length ? '<fieldset class="quiz-q"><legend>Choose a time</legend>' + en.times.map(function (t, i) { return '<label class="check"><input type="radio" name="cwTime" value="' + esc(t) + '"' + (i === 0 ? ' checked' : '') + '> ' + esc(t) + '</label>'; }).join('') + '</fieldset>' : '') +
+          (en.regCloses ? '<p class="small muted">Enroll by ' + esc(fmt(en.regCloses)) + '.</p>' : '') +
+          '<button class="btn btn-primary" type="button" data-act="cw-enroll">' + icon('plus') + ' Enroll</button>') + '</div>' +
+      alignmentHtml(d.code) + section('What you’ll learn', 'objectives', d.settings.objectives, '');
+  }
+  /** Enrolled: the time chosen, and Drop. */
+  function enrolledHtml() {
+    var d = CW.data;
+    if (!d.isLearner || d.enrolledTime === undefined) return '';
+    var done = d.progress && d.progress.credit;
+    return '<p class="small"><span class="chip st ok">' + icon('check') + ' Enrolled' + (d.enrolledTime ? ' · ' + esc(d.enrolledTime) : '') + '</span>' +
+      (done ? '' : ' <button class="linkish" type="button" data-act="cw-drop">Drop</button>') + '</p>';
+  }
   /** Anchor documents: the course's Resource items (a file or a link), listed on Home. */
   function anchorDocsHtml() {
     var d = CW.data, docs = itemsVisible().filter(function (it) { return it.type === 'Resource'; });
@@ -15781,8 +16174,15 @@ window.HELP_TOPICS = [
     var html = '<h3>Instructors</h3><p>' + esc(d.instructors.join(', ') || 'Not assigned yet') + '</p>';
     if (!d.canEdit) return html + '<p class="muted small">Instructors see your work for this course. Your coaching notes, evaluation, and other courses stay private unless you share them on Sharing &amp; goals.</p>';
     if (!CW.people) { api('getTeaching', d.code).then(function (t) { CW.people = t; if (tab() === 'people') draw(); }, T.fail); return html + '<p class="muted">Loading the roster…</p>'; }
-    return html + '<h3>Taking this course (' + CW.people.participants.length + ')</h3>' + (CW.people.participants.length ? '<div class="table-wrap"><table><thead><tr><th>Name</th><th>District</th><th>Status</th></tr></thead><tbody>' +
-      CW.people.participants.map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td class="sub">' + esc(p.district) + '</td><td><span class="chip' + (p.status === 'Completed' ? ' st ok' : '') + '">' + esc(p.status) + '</span></td></tr>'; }).join('') +
+    var P = CW.people, biz = (T.courseByCode(d.code) || {}).area === 'Business';
+    var enrollBox = P.enrollToTake && !CW.preview ? '<div class="cw-section" id="cwEnrollOthers"><h3>' + icon('plus') + ' Enroll someone</h3>' +
+      (P.eligible.length ? '<div class="enroll-row"><label>Person<select id="cwEnrollWho">' + P.eligible.map(function (x) { return '<option value="' + esc(x.email) + '">' + esc(x.name + (x.detail ? ' · ' + x.detail : '')) + '</option>'; }).join('') + '</select></label>' +
+        (P.times.length ? '<label>Time<select id="cwEnrollTime">' + P.times.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></label>' : '') +
+        '<button class="btn btn-primary btn-sm" type="button" data-act="cw-enroll-other">Enroll</button></div>'
+        : '<p class="muted small">' + (biz ? 'Every business participant is enrolled. Add people on the Business screen.' : 'Everyone with this session on their pathway is enrolled or has finished it.') + '</p>') + '</div>' : '';
+    return html + enrollBox + '<h3>Taking this course (' + P.participants.length + ')</h3>' + (P.participants.length ? '<div class="table-wrap"><table><thead><tr><th>Name</th><th>' + (biz ? 'Company' : 'District') + '</th><th>Status</th>' + (P.enrollToTake ? '<th></th>' : '') + '</tr></thead><tbody>' +
+      P.participants.map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td class="sub">' + esc(p.district) + '</td><td><span class="chip' + (p.status === 'Completed' ? ' st ok' : '') + '">' + esc(p.status) + '</span></td>' +
+        (P.enrollToTake ? '<td>' + (p.enrolled && p.status !== 'Completed' ? '<button class="linkish" type="button" data-act="cw-drop-other" data-email="' + esc(p.email) + '">Drop</button>' : '') + '</td>' : '') + '</tr>'; }).join('') +
       '</tbody></table></div>' : '<p class="muted">No one yet.</p>') + '<p class="muted small">As an instructor you see who is taking this course and the work they turn in here. You don’t see their evaluation, coaching notes, or other courses.</p>';
   }
 
@@ -16158,6 +16558,32 @@ window.HELP_TOPICS = [
         api('saveItem', d.code, Object.assign({}, pi, { published: !pi.published, quizQuestions: pi.questionIds || [] })).then(function (nd) { took(nd); T.toast(pi.published ? 'Unpublished.' : 'Published.'); }, T.fail); return true;
       case 'cw-item-edit': openItemEditor(itemById(id)); return true;
       case 'cw-add-item': openItemEditor(null, el.dataset.mod, el.dataset.type); return true;
+      case 'cw-enroll': {
+        var tm = app().querySelector('[name=cwTime]:checked');
+        el.disabled = true;
+        api('enrollIn', d.code, '', tm ? tm.value : '').then(function (r) {
+          if (r && r.bizLearner) S.data.bizLearner = r.bizLearner; else if (r && (r.partial || r.superintendents)) T.applyReply(r);
+          recentDropCourse(d.code); CW.data = null; CW.version++; fetch(); T.toast('Enrolled. The class is open.');
+        }, function (x) { el.disabled = false; T.fail(x); });
+        return true;
+      }
+      case 'cw-drop':
+        if (!confirm('Drop this ' + ((T.courseByCode(d.code) || {}).area === 'Business' ? 'course' : 'session') + '? You can enroll again later.')) return true;
+        api('dropEnrollment', d.code, '').then(function (r) {
+          if (r && r.bizLearner) S.data.bizLearner = r.bizLearner; else if (r && (r.partial || r.superintendents)) T.applyReply(r);
+          recentDropCourse(d.code); CW.data = null; CW.version++; fetch(); T.toast('Dropped.');
+        }, T.fail);
+        return true;
+      case 'cw-enroll-other': {
+        var who = document.getElementById('cwEnrollWho'), tt = document.getElementById('cwEnrollTime');
+        el.disabled = true;
+        api('enrollIn', d.code, who.value, tt ? tt.value : '').then(function () { CW.people = null; draw(); T.toast('Enrolled.'); }, function (x) { el.disabled = false; T.fail(x); });
+        return true;
+      }
+      case 'cw-drop-other':
+        if (!confirm('Drop this person from the course?')) return true;
+        api('dropEnrollment', d.code, el.dataset.email).then(function () { CW.people = null; draw(); T.toast('Dropped.'); }, T.fail);
+        return true;
       case 'cw-survey-add': el.disabled = true; api('addSessionSurvey', d.code).then(function (nd) { if (nd && nd.sessions) { CW.data = null; fetch(); } else took(nd); T.toast('Session survey added. It opens on the session date.'); }, function (x) { el.disabled = false; T.fail(x); }); return true;
       case 'cw-done': api('markItemDone', d.code, id).then(function (nd) { took(nd); T.toast('Marked done.'); }, T.fail); return true;
       case 'cw-file': download(el.dataset.file); return true;
