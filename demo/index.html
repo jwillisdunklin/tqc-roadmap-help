@@ -595,6 +595,16 @@
   table.data td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
   table.data tr:last-child td { border-bottom: 0; }
   table.data td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* PD Schedule (admins) */
+  .pd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 6px 0 14px; }
+  .pd-stats .stat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface-2); }
+  .pd-stats .stat small { display: block; color: var(--muted); font-size: 12px; }
+  .pd-stats .stat b { font-size: 18px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .pd-table td { font-size: 13.5px; }
+  .pd-table details summary { cursor: pointer; color: var(--muted); }
+  .pd-table details p { margin: 6px 0 0; max-width: 46ch; }
+  .rating-row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
   .nowrap { white-space: nowrap; }
   /* ---------- Pathway: phases, pipeline, events, badges, hours ---------- */
   .ph-0 { --c: #5F6A86; --t: #EEF1F7; --f: #A9B3CB; }
@@ -1953,6 +1963,8 @@ var SHEETS = {
   COURSE_FILES: 'Course Files',
   RECOGNITION: 'Recognition',
   FEEDBACK: 'Feedback',
+  SURVEY: 'Survey Responses',
+  PLAN: 'Pathway Plan',
   LOG: 'Sync Log'
 };
 
@@ -1966,14 +1978,15 @@ var HEADERS = {
   HOURS: ['Entry ID', 'Email', 'Date', 'Category', 'Phase', 'Hours', 'Description', 'Status', 'Logged By', 'Decided By', 'Decided On', 'ALEs'],
   SUBS: ['Request ID', 'Email', 'Course Code', 'Evidence', 'Status', 'Requested On', 'Decided By', 'Decided On', 'Note'],
   COURSES: ['Code', 'Link', 'Course Title', 'Phase', 'Status', 'Format', 'Hours', 'Window', 'Option', 'Series', 'Kind', 'Category',
-    'Standard #', 'DESE Competencies', 'Level', 'Indicator', 'Evidence', 'Modality', 'Provider', 'Minutes', 'Active', 'Session Date', 'Session Time', 'Instructor Emails', 'ALE', 'Eval Indicators', 'Count Required', 'Area', 'Source Code'],
+    'Standard #', 'DESE Competencies', 'Level', 'Indicator', 'Evidence', 'Modality', 'Provider', 'Minutes', 'Active', 'Session Date', 'Session Time', 'Instructor Emails', 'ALE', 'Eval Indicators', 'Count Required', 'Area', 'Source Code',
+    'Recording Link', 'Location', 'Designer', 'Facilitator', 'Registration Opens', 'Registration Closes', 'Plan Status', 'Planning Notes'],
   SUPTS: ['Name', 'Email', 'District', 'Title', 'Start Date', 'Year 1 Starts', 'Coach', 'Mentor', 'Current Level', 'Courses Completed', 'Active',
     'Evaluation System', 'Local Evaluation Name', 'Evaluation File', 'Certificate Awarded', 'Coach Email', 'Mentor Email'],
   PROGRESS: ['Email', 'Course Code', 'Status', 'Completion %', 'Completed On', 'Source', 'Updated', 'Note'],
   ALIGN: ['System', 'Superintendent Email', 'Standard #', 'Evaluation Area', 'Notes'],
   ACCOUNTS: ['Email', 'Name', 'Role', 'Active', 'Created', 'Last Sign-in', 'Password Hash', 'Salt', 'Setup Code Hash', 'Setup Expires', 'Sessions Valid After', 'Setup Kind'],
   MATERIALS: ['Code', 'Type', 'Title', 'Details', 'Link', 'Due (days after session)', 'Active', 'Material ID', 'Module ID', 'Position', 'Published', 'Available From',
-    'Available Until', 'Due Date', 'Requirement', 'Min Score', 'Body', 'Points', 'Grading', 'Rubric ID', 'Quiz Questions', 'Attempts Allowed', 'Submission Types', 'File ID', 'File Name'],
+    'Available Until', 'Due Date', 'Requirement', 'Min Score', 'Body', 'Points', 'Grading', 'Rubric ID', 'Quiz Questions', 'Attempts Allowed', 'Submission Types', 'File ID', 'File Name', 'Survey Questions'],
   COURSE_SETTINGS: ['Code', 'Published', 'Welcome', 'Syllabus', 'Objectives', 'Instructor Info', 'Grading', 'Notify Announcements', 'Notify Feedback', 'Notify Due', 'Updated', 'Updated By'],
   MODULES: ['Module ID', 'Code', 'Title', 'Position', 'Published', 'Unlock At', 'Prerequisites', 'Sequential', 'Active'],
   ITEM_PROGRESS: ['Email', 'Code', 'Item ID', 'Viewed On', 'Done On'],
@@ -1993,6 +2006,8 @@ var HEADERS = {
   GOALS: ['Email', 'Standard #', 'Goal', 'Measures', 'Evaluation Area', 'Updated', 'Updated By'],
   RECOGNITION: ['Email', 'Notify Board', 'Also Notify', 'Board Notified On', 'Conference Recognition', 'Recognized On', 'Updated', 'Updated By'],
   FEEDBACK: ['Feedback ID', 'Email', 'Role', 'Submitted', 'Rating', 'Working Well', 'Change', 'May Contact'],
+  SURVEY: ['Response ID', 'Email', 'Code', 'Item ID', 'Attended', 'Answers', 'Submitted'],
+  PLAN: ['Section', 'Item', 'Detail', 'Date', 'Owner', 'Status', 'Notes'],
   LOG: ['Timestamp', 'Run By', 'Superintendent', 'Result', 'Detail']
 };
 
@@ -2634,7 +2649,10 @@ function getCoursesFresh_() {
         status: String(c.Status || 'Required'), window: String(c.Window || ''), option: String(c.Option || ''), series: String(c.Series || ''),
         kind: String(c.Kind || 'session'), category: String(c.Category || ''), modality: String(c.Modality || ''), provider: String(c.Provider || ''),
         sessionDate: ymd_(c['Session Date']), sessionTime: String(c['Session Time'] || ''), instructors: emailList_(c['Instructor Emails']),
-        area: /^business$/i.test(String(c.Area || '').trim()) ? 'Business' : '', sourceCode: String(c['Source Code'] || '')
+        area: /^business$/i.test(String(c.Area || '').trim()) ? 'Business' : '', sourceCode: String(c['Source Code'] || ''),
+        // The session recording (Zoom cloud recording, YouTube, Drive…) and the place, for people who take the course.
+        // Planning fields (designer, facilitator, registration, plan status, notes) stay on the sheet: admins read them in getPdSchedule.
+        recording: /^https:\/\/\S+$/i.test(String(c['Recording Link'] || '').trim()) ? String(c['Recording Link']).trim() : '', location: String(c.Location || '')
       };
     });
 }
@@ -4199,7 +4217,7 @@ function pathwayUpToDate_() {
   return flags.SHARING_MODEL === '2026-11-people' && flags[PATHWAY_MODEL_PROP] === '2026-10' && flags.COURSE_FORMATS === '2026-10' && flags.OPTION_PHASES === '2026-11' && flags.CERT_COLUMN === '2026-11' &&
     flags.ACCESS_MODEL === '2026-11' && flags[STANDALONE_PROP] === '2026-11' &&
     flags[CLASS_PAGES_PROP] === '2026-11' && flags[ENROLLMENT_PROP] === '2026-11' && flags[TEACHING_PROP] === '2026-11' && flags[COURSES_V2_PROP] === '2026-11' && flags[CATALOG_PROP] === '2026-11-11' &&
-    flags[ALE_PROP] === '2026-11-12' && flags.SITE_NAME === '2026-11';
+    flags[ALE_PROP] === '2026-11-12' && flags.SITE_NAME === '2026-11' && flags[PD_SCHEDULE_PROP] === PD_SCHEDULE_VERSION;
 }
 
 /** Runs any one-time update that is due (before sign-in too: the sign-in page needs the Accounts tab). */
@@ -4215,7 +4233,7 @@ function ensurePathwayModel_() {
   if (props.getProperty(PATHWAY_MODEL_PROP) === '2026-10' && props.getProperty('COURSE_FORMATS') === '2026-10' && props.getProperty('OPTION_PHASES') === '2026-11' && props.getProperty('CERT_COLUMN') === '2026-11' &&
     props.getProperty('ACCESS_MODEL') === '2026-11' && props.getProperty(STANDALONE_PROP) === '2026-11' &&
     props.getProperty(CLASS_PAGES_PROP) === '2026-11' && props.getProperty(ENROLLMENT_PROP) === '2026-11' && props.getProperty(TEACHING_PROP) === '2026-11' && props.getProperty(COURSES_V2_PROP) === '2026-11' && props.getProperty(CATALOG_PROP) === '2026-11-11' &&
-    props.getProperty(ALE_PROP) === '2026-11-12' && props.getProperty('SITE_NAME') === '2026-11') return [];
+    props.getProperty(ALE_PROP) === '2026-11-12' && props.getProperty('SITE_NAME') === '2026-11' && props.getProperty(PD_SCHEDULE_PROP) === PD_SCHEDULE_VERSION) return [];
   var done = [];
   withLock_(function () {
     if (props.getProperty(PATHWAY_MODEL_PROP) === '2026-10') return;
@@ -4267,7 +4285,7 @@ function ensurePathwayModel_() {
     props.setProperty(PATHWAY_MODEL_PROP, '2026-10');
   });
   resetRequestMemo_(); // tabs may have been renamed, archived, or added
-  done = done.concat(moveToStandalone_()).concat(moveToClassPages_()).concat(moveToEnrollment_()).concat(moveToTeaching_()).concat(moveToCoursesV2_()).concat(moveToCatalog1111_()).concat(moveToAle1112_());
+  done = done.concat(moveToStandalone_()).concat(moveToClassPages_()).concat(moveToEnrollment_()).concat(moveToTeaching_()).concat(moveToCoursesV2_()).concat(moveToCatalog1111_()).concat(moveToAle1112_()).concat(moveToPdSchedule1201_());
   renameSite_();
   if (done.length) log_('Pathway update', '', 'Moved to the New/Early Career Superintendent Pathway', done.join('; '));
   if (props.getProperty('COURSE_FORMATS') !== '2026-10') {
@@ -4588,6 +4606,11 @@ var DUMMY_SALT_ = 'no-such-account'; // unknown emails still pay for a full hash
 function appFunctions_() {
   return {
     getAppData: getAppData,
+    submitSurvey: submitSurvey,
+    getSurveyResults: getSurveyResults,
+    getPdSchedule: getPdSchedule,
+    savePdSession: savePdSession,
+    addSessionSurvey: addSessionSurvey,
     setManualCredit: setManualCredit,
     addSuperintendent: addSuperintendent,
     setEvaluationSystem: setEvaluationSystem,
@@ -5867,7 +5890,7 @@ function menuAddAccount() {
 var GO_LIVE_PEOPLE_TABS = {
   SUPTS: ['Email'], PROGRESS: ['Email'], SELECTIONS: ['Email'], HOURS: ['Email'], SUBS: ['Email'], SUBMISSIONS: ['Email'], ENROLL: ['Email'],
   CONNECTIONS: ['Email', 'Viewer Email'], SHARING: ['Email', 'Viewer Email'], GOALS: ['Email'], ITEM_PROGRESS: ['Email'], NOTIFY_PREFS: ['Email'],
-  DISC_READS: ['Email'], QUIZ_ATTEMPTS: ['Email'], DISCUSSIONS: ['Email'], RECOGNITION: ['Email'], FEEDBACK: ['Email'], ALIGN: ['Superintendent Email'],
+  DISC_READS: ['Email'], QUIZ_ATTEMPTS: ['Email'], SURVEY: ['Email'], DISCUSSIONS: ['Email'], RECOGNITION: ['Email'], FEEDBACK: ['Email'], ALIGN: ['Superintendent Email'],
   ACCOUNTS: ['Email'], ANNOUNCEMENTS: ['Posted By']
 };
 
@@ -6122,6 +6145,7 @@ var FLYER_FEATURES = [
     { title: 'One pathway, one place', text: 'The 19 Authentic Learning Experiences (ALEs), each tied to the DESE Superintendent Performance Indicators, plus required events, yearly regional meetings and a conference, the Years 2 and 3 path, and hours toward each phase badge, from the point of hire through Year 3.', requires: ['pathwayStatus_'] },
     { title: 'Sessions that count', text: 'Join each SuperSprint, Leadership 90, and L90+ from the pathway, mark it complete with a short reflection, and watch it count toward your phase badge once it is confirmed.', requires: ['reportCompletion', 'decideCompletion'] },
     { title: 'Courses that work like courses', text: 'Each course has a Home page, modules by week or topic, assignments, quizzes, discussions, resources, and announcements. Progress bars show what is left, and finishing every requirement sends the course for pathway credit. A Coming up list keeps sessions and due work in view.', requires: ['getCourse', 'progressFor_', 'submitWork', 'submitQuiz', 'scheduleFor_'] },
+    { title: 'Join, watch later, and get credit', text: 'Each session’s class page has the Zoom link, the anchor documents, and the recording afterward. A short survey after the session, live or after watching the recording, counts it on your pathway right away.', requires: ['submitSurvey', 'getPdSchedule'] },
     { title: 'Enroll yourself', text: 'Browse the course catalog to sign up for standalone sessions and other open offerings, and choose your Years 2 and 3 path: the core ALEs plus standalone sessions, or the Superintendent Leadership Academy. Everything you enroll in lands on your Coming up list.', requires: ['enrollIn', 'dropEnrollment'] },
     { title: 'A public catalog and PD calendar', text: 'Every session with its date, time, and whether it is virtual or in person, plus the Academy, published well ahead so superintendents can plan. MASA can apply its own logo and colors.', requires: ['catalogPage_', 'brandSettings_'] },
     { title: 'Explore by role', text: 'Try a view-only sample as a mentor/coach, board president, superintendent, or site administrator. Direct tabs open phases, badges, hours, evaluation, and standards alignment. The board preview is sample-only; boards have no live login.', requires: ['signInDemo'] },
@@ -6426,6 +6450,8 @@ function scheduleFor_(email, P, courses, enrolled) {
     byCode[c.code] = c;
     if (c.sessionDate) out[c.code] = { date: c.sessionDate, time: c.sessionTime || '', sample: false };
   });
+  // Someone who already finished a session doesn't have it coming up (they may have watched the recording early).
+  if (P && P.events) Object.keys(out).forEach(function (code) { if (P.events[code] && P.events[code].done) delete out[code]; });
   if (!isSampleEmail_(email) || !P || !P.current) return out;
   var today = todayYmd_();
   var first = addDaysYmd_(today, 3);
@@ -6982,6 +7008,8 @@ function updateClass(code, fields) {
   if (date && !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error('Choose a valid session date.');
   var link = String(fields.link || '').trim();
   if (link && !/^https:\/\/\S+$/i.test(link)) throw new Error('The join link must start with https://');
+  var recording = fields.recording === undefined ? null : String(fields.recording || '').trim();
+  if (recording && !/^https:\/\/\S+$/i.test(recording)) throw new Error('The recording link must start with https://');
   var title = String(fields.title || '').trim();
   if (!title) throw new Error('Enter the class title.');
   var instructors = null;
@@ -6999,6 +7027,7 @@ function updateClass(code, fields) {
     r['Session Date'] = date ? toSheetDate_(date) : '';
     r['Session Time'] = String(fields.sessionTime || '').trim().slice(0, 60);
     r.Link = link;
+    if (recording !== null) r['Recording Link'] = recording;
     r.Provider = String(fields.provider || '').trim().slice(0, 120);
     r.Modality = String(fields.modality || '').trim().slice(0, 120);
     r.Indicator = String(fields.indicator || '').trim().slice(0, 600);
@@ -7260,9 +7289,11 @@ function seedSampleDiscussionRows_() {
  * nothing is counted twice). When every completion requirement is met AND the course has at least one requirement that
  * shows real work (submit, minimum quiz score, or contribute to a discussion), a pending completion is recorded for an
  * administrator to approve (or counted at once when COMPLETION_APPROVAL is off). Viewing a page or video never counts alone.
+ * Session surveys (Schedule.js): turning in a course's published session survey counts the course at once, with no
+ * approval and whatever else the course asks, unless SURVEY_CREDIT is FALSE on Settings (then it is one more requirement).
  */
 
-var COURSE_ITEM_TYPES = ['Page', 'Resource', 'Video', 'Slides', 'Discussion', 'Assignment', 'Quiz'];
+var COURSE_ITEM_TYPES = ['Page', 'Resource', 'Video', 'Slides', 'Discussion', 'Assignment', 'Quiz', 'Survey'];
 var REQUIREMENTS = { '': 'None', view: 'View it', mark_done: 'Mark it done', contribute: 'Post in the discussion', submit: 'Turn it in', min_score: 'Score at least' };
 var SUBSTANTIVE_REQUIREMENTS = ['submit', 'min_score', 'contribute'];
 var COURSE_FILE_TYPES = /^(audio\/(mpeg|mp3|mp4|x-m4a)|application\/pdf|application\/msword|application\/vnd\.openxmlformats-officedocument\.(wordprocessingml\.document|presentationml\.presentation|spreadsheetml\.sheet)|application\/vnd\.ms-powerpoint|application\/vnd\.ms-excel|text\/plain|image\/(png|jpeg|gif))$/;
@@ -7349,11 +7380,12 @@ function itemFromRow_(r) {
     rubricId: String(r['Rubric ID'] || ''), quizQuestions: String(r['Quiz Questions'] || '').split(/[,\s]+/).filter(String),
     attempts: Number(r['Attempts Allowed']) || 1, submissionTypes: String(r['Submission Types'] || (type === 'Assignment' ? 'text,link,file' : '')).split(/[,\s]+/).filter(String),
     fileId: String(r['File ID'] || ''), fileName: String(r['File Name'] || ''),
+    surveyQuestions: type === 'Survey' ? surveyQuestionsOf_(r['Survey Questions']) : undefined,
     embed: type === 'Video' ? videoEmbed_(link) : type === 'Slides' ? slidesEmbed_(link) : null
   };
 }
 
-function defaultRequirement_(type) { return type === 'Assignment' ? 'submit' : type === 'Quiz' ? 'submit' : type === 'Discussion' ? 'contribute' : ''; }
+function defaultRequirement_(type) { return type === 'Assignment' || type === 'Quiz' || type === 'Survey' ? 'submit' : type === 'Discussion' ? 'contribute' : ''; }
 
 /** Is this item visible to learners today? */
 function itemOpen_(item, modsById, settings, today) {
@@ -7400,7 +7432,7 @@ function getCourse(code, subjectEmail) {
   });
   var info = {
     code: c.code, title: c.title, format: c.format, hours: c.hours, standard: c.standard, competencies: c.competencies, phase: c.phase,
-    sessionDate: c.sessionDate, sessionTime: c.sessionTime, link: c.link, provider: c.provider, modality: c.modality, indicator: c.indicator, evidence: c.evidence,
+    sessionDate: c.sessionDate, sessionTime: c.sessionTime, link: c.link, recording: c.recording, location: c.location, provider: c.provider, modality: c.modality, indicator: c.indicator, evidence: c.evidence,
     instructors: instructorNames_(c), settings: settings,
     canEdit: a.edit, isLearner: a.learner, isObserver: a.observer, isVisitor: a.visitor, subject: a.subject, subjectName: a.subject ? nameIndex_()[a.subject] || a.subject : '',
     modules: mods.filter(function (m) { return seeAll || m.published; }).map(function (m) {
@@ -7410,7 +7442,7 @@ function getCourse(code, subjectEmail) {
     items: outItems,
     announcements: announcementsOf_(c.code, seeAll),
     unread: a.subject || a.edit ? unreadCounts_(c.code, a.viewer.email, a.viewer.isDemoLogin) : {},
-    progress: progress ? { done: progress.done, total: progress.total, complete: progress.complete, countsForCredit: progress.countsForCredit, credit: progress.credit } : null,
+    progress: progress ? { done: progress.done, total: progress.total, complete: progress.complete, countsForCredit: progress.countsForCredit, credit: progress.credit, surveyCredit: progress.surveyCredit } : null,
     submissions: a.subject && a.notes ? courseSubmissionsFor_(a.subject, c.code) : [],
     quizAttempts: a.subject && a.notes ? quizAttemptsFor_(a.subject, c.code, false) : [],
     notifyOff: a.learner ? notifyOff_(a.viewer.email, c.code) : false,
@@ -7419,7 +7451,7 @@ function getCourse(code, subjectEmail) {
   if (!settings.published && !seeAll) {
     info.items = []; info.modules = []; info.announcements = []; info.closedCourse = true;
   }
-  if (seeAll) { info.instructorEmails = a.viewer.isAdmin ? c.instructors : []; info.questionBank = questionsOf_(c.code); info.rubrics = rubricsOf_(c.code); }
+  if (seeAll) { info.instructorEmails = a.viewer.isAdmin ? c.instructors : []; info.questionBank = questionsOf_(c.code); info.rubrics = rubricsOf_(c.code); info.surveyCounts = surveyCounts_(c.code); }
   return info;
 }
 
@@ -7447,12 +7479,13 @@ function progressFor_(email, code, items, mods, settings) {
   courseSubmissionsFor_(email, code).forEach(function (s) { (subs[s.itemId] = subs[s.itemId] || []).push(s); });
   var quiz = {};
   quizAttemptsFor_(email, code, false).forEach(function (q) { if (!quiz[q.itemId] || (q.score || 0) > (quiz[q.itemId].score || 0)) quiz[q.itemId] = q; });
+  var surveyed = surveyResponsesFor_(email, code);
   var posted = {};
   readTable_(SHEETS.DISCUSSIONS).forEach(function (p) { if (norm_(p.Email) === email && String(p.Code) === String(code) && String(p.Status) !== 'Hidden') posted[String(p['Board ID'])] = true; });
   var out = { items: {}, modules: {}, done: 0, total: 0, complete: false, countsForCredit: false };
   var byMod = {};
   mods.forEach(function (m) { byMod[m.id] = m; });
-  var substantive = false;
+  var substantive = false, hasSurvey = false, surveyDone = false;
   items.forEach(function (it) {
     if (!itemOpen_(it, byMod, settings, today) && !(it.published && settings.published)) return;
     var req = it.requirement, met = false, detail = '';
@@ -7460,14 +7493,16 @@ function progressFor_(email, code, items, mods, settings) {
     if (req === 'view') met = !!seen[it.id] || !!marked[it.id];
     else if (req === 'mark_done') met = !!marked[it.id];
     else if (req === 'contribute') met = !!posted[it.id];
-    else if (req === 'submit') met = it.type === 'Quiz' ? !!quiz[it.id] : !!s && s.status !== 'Needs revision';
+    else if (req === 'submit') met = it.type === 'Quiz' ? !!quiz[it.id] : it.type === 'Survey' ? !!surveyed[it.id] : !!s && s.status !== 'Needs revision';
     else if (req === 'min_score') {
       var sc = it.type === 'Quiz' ? (quiz[it.id] && quiz[it.id].status === 'Graded' ? quiz[it.id].scorePct : null) : (s && s.score !== '' && it.points ? Math.round(s.score / it.points * 100) : null);
       met = sc !== null && sc >= (it.minScore || 0);
       detail = sc === null ? '' : sc + '%';
     }
     if (req && SUBSTANTIVE_REQUIREMENTS.indexOf(req) > -1) substantive = true;
+    if (it.type === 'Survey' && it.published && req) { hasSurvey = true; if (surveyed[it.id]) surveyDone = true; }
     out.items[it.id] = { requirement: req, done: req ? met : !!marked[it.id], required: !!req, viewed: !!seen[it.id], marked: !!marked[it.id], detail: detail,
+      survey: it.type === 'Survey' && surveyed[it.id] ? { submitted: surveyed[it.id].submitted, attended: surveyed[it.id].attended } : null,
       submission: s ? { status: s.status, score: s.score } : null, quiz: quiz[it.id] ? { status: quiz[it.id].status, scorePct: quiz[it.id].scorePct } : null };
   });
   // Modules: progress, prerequisites, unlock dates, and sequential order.
@@ -7498,6 +7533,9 @@ function progressFor_(email, code, items, mods, settings) {
   out.complete = out.total > 0 && out.done === out.total;
   out.countsForCredit = substantive;
   out.credit = out.complete && substantive;
+  // A session survey counts the course on its own (no approval), unless SURVEY_CREDIT is FALSE on Settings.
+  out.surveyCredit = hasSurvey && surveyCreditOn_();
+  if (out.surveyCredit) { out.countsForCredit = true; out.credit = surveyDone; }
   return out;
 }
 
@@ -7508,19 +7546,19 @@ function checkCourseCredit_(email, code) {
   if (!p.credit) return false;
   var P = pathwayStatus_(email);
   var e = P.events[code];
-  if (!e || e.done || e.reported === 'Pending') return false;
-  var approval = isTrue_(getSettings_().COMPLETION_APPROVAL, true);
+  if (!e || e.done || (e.reported === 'Pending' && !p.surveyCredit)) return false;
+  var approval = p.surveyCredit ? false : isTrue_(getSettings_().COMPLETION_APPROVAL, true);
   withLock_(function () {
     var rows = readTable_(SHEETS.PROGRESS).filter(function (r) {
       return !(norm_(r.Email) === email && String(r['Course Code']) === String(code) && String(r.Source).indexOf('Self-reported') === 0);
     });
     rows.push({ 'Email': email, 'Course Code': code, 'Status': approval ? 'Pending' : 'Completed', 'Completion %': approval ? 0 : 100,
-      'Completed On': toSheetDate_(todayYmd_()), 'Source': 'Self-reported (course requirements met)', 'Updated': new Date(),
-      'Note': 'All course requirements completed in the course workspace.' });
+      'Completed On': toSheetDate_(todayYmd_()), 'Source': p.surveyCredit ? 'Self-reported (session survey)' : 'Self-reported (course requirements met)', 'Updated': new Date(),
+      'Note': p.surveyCredit ? 'Session survey turned in; credit given automatically.' : 'All course requirements completed in the course workspace.' });
     writeTable_(SHEETS.PROGRESS, HEADERS.PROGRESS, rows);
     if (!approval) updateSummaryColumns_([email]);
   });
-  log_(email, email, approval ? 'Course requirements met (pending)' : 'Course requirements met', code);
+  log_(email, email, p.surveyCredit ? 'Session survey turned in (credit given)' : approval ? 'Course requirements met (pending)' : 'Course requirements met', code);
   return true;
 }
 
@@ -7576,7 +7614,7 @@ function courseProgressReply_(a) {
     if (mp) modules[m.id] = { locked: mp.locked, lockReason: mp.lockReason, done: mp.done, total: mp.total, complete: mp.complete };
   });
   return { code: a.code, partial: true, states: p.items, modules: modules,
-    progress: { done: p.done, total: p.total, complete: p.complete, countsForCredit: p.countsForCredit, credit: p.credit } };
+    progress: { done: p.done, total: p.total, complete: p.complete, countsForCredit: p.countsForCredit, credit: p.credit, surveyCredit: p.surveyCredit } };
 }
 
 function markItemDone(code, itemId) {
@@ -7729,7 +7767,7 @@ function saveItem(code, item) {
 function saveItem_(a, item) {
   item = item || {};
   var type = COURSE_ITEM_TYPES.filter(function (x) { return x.toLowerCase() === String(item.type || '').toLowerCase(); })[0];
-  if (!type) throw new Error('Choose what to add: a page, resource, video, slide show, discussion, assignment, or quiz.');
+  if (!type) throw new Error('Choose what to add: a page, resource, video, slide show, discussion, assignment, quiz, or survey.');
   var title = String(item.title || '').trim().slice(0, 200);
   if (!title) throw new Error('Enter a title.');
   var link = String(item.link || '').trim();
@@ -7742,7 +7780,8 @@ function saveItem_(a, item) {
   if (item.availableFrom && item.availableUntil && item.availableUntil < item.availableFrom) throw new Error('“Available until” is before “Available from”.');
   var req = REQUIREMENTS.hasOwnProperty(String(item.requirement || '')) ? String(item.requirement || '') : defaultRequirement_(type);
   if (req === 'contribute' && type !== 'Discussion') throw new Error('“Post in the discussion” works only for discussions.');
-  if (req === 'submit' && ['Assignment', 'Quiz'].indexOf(type) === -1) throw new Error('“Turn it in” works only for assignments and quizzes.');
+  if (req === 'submit' && ['Assignment', 'Quiz', 'Survey'].indexOf(type) === -1) throw new Error('“Turn it in” works only for assignments, quizzes, and surveys.');
+  var surveyQs = type === 'Survey' ? cleanSurveyQuestions_(item.surveyQuestions) : null;
   if (req === 'min_score' && ['Assignment', 'Quiz'].indexOf(type) === -1) throw new Error('A minimum score works only for assignments and quizzes.');
   var grading = ['none', 'complete', 'points'].indexOf(String(item.grading)) > -1 ? String(item.grading) : (type === 'Assignment' ? 'complete' : type === 'Quiz' ? 'points' : 'none');
   var points = Math.max(0, Math.min(1000, Number(item.points) || 0));
@@ -7774,7 +7813,8 @@ function saveItem_(a, item) {
     r.Type = type; r.Title = title; r['Module ID'] = moduleId;
     r.Details = String(item.details || '').trim().slice(0, 2000);
     r.Body = sanitizeHtml_(item.body || '', 60000);
-    r.Link = type === 'Discussion' || type === 'Page' || type === 'Quiz' ? '' : link;
+    r.Link = type === 'Discussion' || type === 'Page' || type === 'Quiz' || type === 'Survey' ? '' : link;
+    r['Survey Questions'] = surveyQs ? JSON.stringify(surveyQs) : '';
     r.Published = item.published === undefined ? true : !!item.published;
     r['Available From'] = item.availableFrom ? toSheetDate_(item.availableFrom) : '';
     r['Available Until'] = item.availableUntil ? toSheetDate_(item.availableUntil) : '';
@@ -10704,6 +10744,372 @@ function menuPointToNewSite() {
 }
 
 </script>
+<script>/* Schedule.js */
+/**
+ * Schedule.js — the Pathway 2 PD schedule (admins) and session surveys (everyone taking a session).
+ *
+ * PD schedule: the Onboarding and Year 1 sessions from "TQC_MASA Pathway 2 PD Schedule Planning" (team planning meeting,
+ * December 1, 2026). Each session is a course on the Courses tab; the schedule adds, per course:
+ *   Session Date / Session Time / Link (the Zoom join link) / Modality   shown to everyone taking the session
+ *   Recording Link / Location                                              shown to everyone taking the session
+ *   Designer / Facilitator / Registration Opens / Registration Closes / Plan Status / Planning Notes   admins only
+ * The Pathway Plan tab holds the rest of the workbook: key dates, participation events, open items, and action items.
+ * Admins read it all on the PD Schedule tab (getPdSchedule) and change a session's details there (savePdSession).
+ *
+ * Anchor documents are course items of type Resource (a file or a link), added in the course workspace.
+ *
+ * Session survey: a course item of type Survey. It opens on the session date, so people take it after the live session
+ * that day, or later after watching the recording. Turning it in counts the session on the person's pathway at once
+ * (Progress row Completed, so it feeds phase badges and the certificate), with no approval. SURVEY_CREDIT FALSE on the
+ * Settings tab turns that off (the survey is then one more course requirement and credit follows COMPLETION_APPROVAL).
+ * Answers are on the Survey Responses tab; a course's instructors and admins see them (getSurveyResults).
+ */
+
+var SURVEY_QUESTION_TYPES = { rating: 'Rating (1 to 5)', text: 'Written answer' };
+var SURVEY_ATTENDED = ['Live', 'Recording'];
+var SURVEY_DEFAULT_QUESTIONS = [
+  { type: 'rating', prompt: 'How useful was this session for your work as a superintendent?', required: true },
+  { type: 'rating', prompt: 'How ready are you to use what you learned in your district?', required: true },
+  { type: 'text', prompt: 'What is one thing you will do in your district because of this session?', required: true },
+  { type: 'text', prompt: 'What would make this session better?', required: false }
+];
+var PLAN_STATUSES = ['Not started', 'In progress', 'Confirmed'];
+
+/* ------------------------------------------------------------------ */
+/* Survey questions                                                    */
+/* ------------------------------------------------------------------ */
+
+/** The questions saved on a Survey item (JSON), or the default set. */
+function surveyQuestionsOf_(v) {
+  var list = parseJson_(v, null);
+  if (!list || !list.length) list = SURVEY_DEFAULT_QUESTIONS;
+  return list.map(function (q, i) {
+    return { id: 's' + (i + 1), type: SURVEY_QUESTION_TYPES[q.type] ? q.type : 'text', prompt: String(q.prompt || '').slice(0, 300), required: q.required !== false };
+  }).filter(function (q) { return q.prompt; });
+}
+
+/** Instructor input: [{ type, prompt, required }] (1 to 15). Blank keeps the default questions. */
+function cleanSurveyQuestions_(list) {
+  list = [].concat(list || []).filter(function (q) { return q && String(q.prompt || '').trim(); });
+  if (!list.length) return SURVEY_DEFAULT_QUESTIONS.map(function (q) { return Object.assign({}, q); });
+  if (list.length > 15) throw new Error('Up to 15 survey questions.');
+  return list.map(function (q) {
+    var type = SURVEY_QUESTION_TYPES[q.type] ? q.type : 'text';
+    return { type: type, prompt: String(q.prompt).trim().slice(0, 300), required: q.required !== false };
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* Survey responses and credit                                         */
+/* ------------------------------------------------------------------ */
+
+function surveySettingOn_(key, dflt) { return isTrue_(getSettings_()[key], dflt); }
+function surveyCreditOn_() { return surveySettingOn_('SURVEY_CREDIT', true); }
+
+/** { itemId: { submitted, attended } } for one person in one course. */
+function surveyResponsesFor_(email, code) {
+  email = norm_(email);
+  var out = {};
+  if (!tabByName_(SHEETS.SURVEY)) return out;
+  readTable_(SHEETS.SURVEY).forEach(function (r) {
+    if (norm_(r.Email) === email && String(r.Code) === String(code)) out[String(r['Item ID'])] = { submitted: fmtDateTime_(r.Submitted), attended: String(r.Attended || '') };
+  });
+  return out;
+}
+
+/** { itemId: number of responses } for a course (instructors and admins). */
+function surveyCounts_(code) {
+  var out = {};
+  if (!tabByName_(SHEETS.SURVEY)) return out;
+  readTable_(SHEETS.SURVEY).forEach(function (r) { if (String(r.Code) === String(code)) out[String(r['Item ID'])] = (out[String(r['Item ID'])] || 0) + 1; });
+  return out;
+}
+
+/**
+ * Learner: turn in a session survey. answers { questionId: value }, attended 'Live' | 'Recording'. One response per
+ * person; it counts the session on their pathway at once (see the header).
+ */
+function submitSurvey(code, itemId, answers, attended) {
+  var l = learnerItem_(code, itemId);
+  if (l.item.type !== 'Survey') throw new Error('That isn’t a survey.');
+  if (l.item.availableUntil && todayYmd_() > l.item.availableUntil) throw new Error('This survey closed on ' + l.item.availableUntil + '.');
+  if (SURVEY_ATTENDED.indexOf(String(attended)) === -1) throw new Error('Say whether you joined the live session or watched the recording.');
+  answers = answers || {};
+  var clean = {};
+  l.item.surveyQuestions.forEach(function (q) {
+    var v = answers[q.id];
+    if (q.type === 'rating') { v = Number(v); v = v >= 1 && v <= 5 ? Math.round(v) : ''; }
+    else v = String(v === undefined || v === null ? '' : v).trim().slice(0, 2000);
+    if (q.required && v === '') throw new Error('Answer: ' + q.prompt);
+    clean[q.id] = v;
+  });
+  var email = l.a.viewer.email;
+  withLock_(function () {
+    var rows = tabByName_(SHEETS.SURVEY) ? readTable_(SHEETS.SURVEY) : [];
+    if (rows.some(function (r) { return norm_(r.Email) === email && String(r.Code) === l.a.code && String(r['Item ID']) === l.item.id; })) throw new Error('You already turned in this survey.');
+    rows.push({ 'Response ID': Utilities.getUuid(), 'Email': email, 'Code': l.a.code, 'Item ID': l.item.id, 'Attended': attended,
+      'Answers': JSON.stringify(clean), 'Submitted': new Date() });
+    writeTable_(SHEETS.SURVEY, HEADERS.SURVEY, rows);
+  });
+  log_(email, l.a.code, 'Session survey turned in', l.item.title + ' · ' + attended);
+  var credited = checkCourseCredit_(email, l.a.code);
+  var out = getCourse(code, '');
+  out.surveyResult = { credited: credited || !!(out.progress && out.progress.surveyCredit && out.progress.credit) };
+  return out;
+}
+
+/** Instructor or admin: everyone's answers to one survey, with averages for the ratings. */
+function getSurveyResults(code, itemId) {
+  var a = assertCourseEdit_(code);
+  var item = itemsOf_(a.code).filter(function (it) { return it.id === String(itemId) && it.type === 'Survey'; })[0];
+  if (!item) throw new Error('That survey isn’t in this course.');
+  var names = nameIndex_();
+  var rows = tabByName_(SHEETS.SURVEY) ? readTable_(SHEETS.SURVEY).filter(function (r) { return String(r.Code) === a.code && String(r['Item ID']) === item.id; }) : [];
+  if (liveSite_()) rows = rows.filter(function (r) { return !isSampleEmail_(r.Email); });
+  var responses = rows.map(function (r) {
+    return { name: names[norm_(r.Email)] || norm_(r.Email), attended: String(r.Attended || ''), submitted: fmtDateTime_(r.Submitted), answers: parseJson_(r.Answers, {}) };
+  });
+  var questions = item.surveyQuestions.map(function (q) {
+    var vals = responses.map(function (r) { return r.answers[q.id]; }).filter(function (v) { return v !== '' && v !== undefined && v !== null; });
+    var o = { id: q.id, type: q.type, prompt: q.prompt, answered: vals.length };
+    if (q.type === 'rating') {
+      o.counts = [1, 2, 3, 4, 5].map(function (n) { return vals.filter(function (v) { return Number(v) === n; }).length; });
+      o.average = vals.length ? Math.round(vals.reduce(function (s, v) { return s + Number(v); }, 0) / vals.length * 10) / 10 : null;
+    }
+    return o;
+  });
+  return { code: a.code, itemId: item.id, title: item.title, total: responses.length,
+    live: responses.filter(function (r) { return r.attended === 'Live'; }).length, recording: responses.filter(function (r) { return r.attended === 'Recording'; }).length,
+    questions: questions, responses: responses };
+}
+
+/** Whether the site is live (sample people hidden from real users). */
+function liveSite_() { return !!scriptProps_().LIVE_SINCE; }
+
+/**
+ * Adds a session survey to a course once (opens on the session date). Returns true when it added one.
+ * Inside withLock_ or not; writes Course Materials directly.
+ */
+function ensureSessionSurvey_(code) {
+  var c = allCourses_().filter(function (x) { return x.code === String(code); })[0];
+  if (!c) return false;
+  var rows = readTable_(SHEETS.MATERIALS);
+  if (rows.some(function (r) { return String(r.Code) === c.code && /^survey$/i.test(String(r.Type)) && isTrue_(r.Active, true); })) return false;
+  var mods = modulesOf_(c.code);
+  rows.push({ 'Material ID': Utilities.getUuid().slice(0, 8), 'Code': c.code, 'Active': true, 'Position': rows.filter(function (x) { return String(x.Code) === c.code; }).length + 1,
+    'Type': 'Survey', 'Title': 'Session survey',
+    'Details': 'Take this after the live session, or after you watch the recording. When you turn it in, this session counts on your pathway.',
+    'Module ID': mods.length ? mods[mods.length - 1].id : '', 'Published': true, 'Available From': c.sessionDate ? toSheetDate_(c.sessionDate) : '',
+    'Requirement': 'submit', 'Grading': 'none', 'Survey Questions': JSON.stringify(SURVEY_DEFAULT_QUESTIONS) });
+  writeTable_(SHEETS.MATERIALS, HEADERS.MATERIALS, rows);
+  return true;
+}
+
+/* ------------------------------------------------------------------ */
+/* PD schedule (admins)                                                */
+/* ------------------------------------------------------------------ */
+
+/** Admin: the Onboarding and Year 1 sessions with their schedule and planning details, and the Pathway Plan. */
+function getPdSchedule() {
+  assertAdmin_();
+  var raw = {};
+  readTable_(SHEETS.COURSES).forEach(function (r) { raw[String(r.Code)] = r; });
+  var tiers = getTiers_(), phaseName = {};
+  tiers.forEach(function (t) { phaseName[t.level] = t.name; });
+  var mats = {};
+  readTable_(SHEETS.MATERIALS).forEach(function (r) {
+    if (!isTrue_(r.Active, true) || !String(r.Title || '').trim()) return;
+    var m = mats[String(r.Code)] = mats[String(r.Code)] || { docs: [], surveys: [] };
+    if (/^resource$/i.test(String(r.Type))) m.docs.push(String(r.Title)); // anchor documents (a file, a link, or notes)
+    if (/^survey$/i.test(String(r.Type))) m.surveys.push({ id: String(r['Material ID']), published: isTrue_(r.Published, true), opens: ymd_(r['Available From']) });
+  });
+  var counts = {};
+  if (tabByName_(SHEETS.SURVEY)) readTable_(SHEETS.SURVEY).forEach(function (r) { var k = String(r.Code) + '#' + String(r['Item ID']); counts[k] = (counts[k] || 0) + 1; });
+  var sessions = getCourses_().filter(function (c) {
+    var r = raw[c.code] || {};
+    var planned = ['Designer', 'Facilitator', 'Planning Notes', 'Plan Status'].some(function (k) { return String(r[k] || '').trim(); });
+    return (c.phase === 1 || c.phase === 2) && (planned || (c.status === 'Required' && c.kind === 'session'));
+  }).map(function (c) {
+    var r = raw[c.code] || {}, m = mats[c.code] || { docs: [], surveys: [] }, sv = m.surveys[0];
+    return { code: c.code, title: c.title, ale: c.ale, phase: c.phase, stage: phaseName[c.phase] || ('Phase ' + c.phase), format: c.format, kind: c.kind,
+      indicators: (c.evalIndicators || []).map(function (x) { return x.id; }), sessionDate: c.sessionDate, sessionTime: c.sessionTime, link: c.link, recording: c.recording,
+      modality: c.modality, location: c.location, designer: String(r.Designer || ''), facilitator: String(r.Facilitator || ''),
+      regOpens: ymd_(r['Registration Opens']), regCloses: ymd_(r['Registration Closes']), planStatus: String(r['Plan Status'] || ''), planningNotes: String(r['Planning Notes'] || ''),
+      instructors: c.instructors, docs: m.docs, survey: sv ? { id: sv.id, published: sv.published, opens: sv.opens, responses: counts[c.code + '#' + sv.id] || 0 } : null };
+  }).sort(function (a, b) {
+    return a.phase - b.phase || (a.sessionDate ? 0 : 1) - (b.sessionDate ? 0 : 1) || String(a.sessionDate).localeCompare(String(b.sessionDate)) || (a.ale || 99) - (b.ale || 99);
+  });
+  var plan = tabByName_(SHEETS.PLAN) ? readTable_(SHEETS.PLAN).map(function (r) {
+    return { section: String(r.Section || ''), item: String(r.Item || ''), detail: String(r.Detail || ''), date: ymd_(r.Date) || String(r.Date || ''), owner: String(r.Owner || ''),
+      status: String(r.Status || ''), notes: String(r.Notes || '') };
+  }) : [];
+  return { sessions: sessions, plan: plan, statuses: PLAN_STATUSES, surveyCredit: surveyCreditOn_(), today: todayYmd_() };
+}
+
+/** Admin: change one session's schedule and planning details. Returns the refreshed schedule. */
+function savePdSession(code, f) {
+  var v = assertAdmin_();
+  var c = courseByCode_(code);
+  f = f || {};
+  var dateOk = function (k, label) { var d = String(f[k] || '').trim(); if (d && !/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error('Choose a valid ' + label + '.'); return d; };
+  var linkOk = function (k, label) { var u = String(f[k] || '').trim(); if (u && !/^https:\/\/\S+$/i.test(u)) throw new Error('The ' + label + ' must start with https://'); return u; };
+  var date = dateOk('sessionDate', 'session date'), opens = dateOk('regOpens', 'registration open date'), closes = dateOk('regCloses', 'registration close date');
+  if (opens && closes && closes < opens) throw new Error('Registration closes before it opens.');
+  var link = linkOk('link', 'Zoom link'), recording = linkOk('recording', 'recording link');
+  var status = String(f.planStatus || '').trim();
+  if (status && PLAN_STATUSES.indexOf(status) === -1) throw new Error('Choose a plan status.');
+  var cut = function (k, n) { return String(f[k] || '').trim().slice(0, n); };
+  var dateChanged = false;
+  withLock_(function () {
+    var rows = readTable_(SHEETS.COURSES);
+    var r = rows.filter(function (x) { return String(x.Code) === c.code; })[0];
+    if (!r) throw new Error('Unknown course: ' + code);
+    dateChanged = ymd_(r['Session Date']) !== date;
+    r['Session Date'] = date ? toSheetDate_(date) : '';
+    r['Session Time'] = cut('sessionTime', 60);
+    r.Link = link; r['Recording Link'] = recording;
+    r.Modality = cut('modality', 120); r.Location = cut('location', 200);
+    r.Designer = cut('designer', 120); r.Facilitator = cut('facilitator', 120);
+    r['Registration Opens'] = opens ? toSheetDate_(opens) : ''; r['Registration Closes'] = closes ? toSheetDate_(closes) : '';
+    r['Plan Status'] = status; r['Planning Notes'] = cut('planningNotes', 2000);
+    writeTable_(SHEETS.COURSES, HEADERS.COURSES, rows);
+    // The session survey opens on the session date: move it with the date (only surveys still unanswered).
+    if (dateChanged) {
+      var answered = surveyCounts_(c.code), mats = readTable_(SHEETS.MATERIALS), hit = false;
+      mats.forEach(function (m) {
+        if (String(m.Code) === c.code && /^survey$/i.test(String(m.Type)) && !answered[String(m['Material ID'])]) { m['Available From'] = date ? toSheetDate_(date) : ''; hit = true; }
+      });
+      if (hit) writeTable_(SHEETS.MATERIALS, HEADERS.MATERIALS, mats);
+    }
+  });
+  resetRequestMemo_();
+  log_(v.email, c.code, 'PD schedule changed', [date, status].filter(String).join(' · '));
+  return getPdSchedule();
+}
+
+/** Admin or instructor: add the session survey to a course (from the PD Schedule tab). */
+function addSessionSurvey(code) {
+  var a = assertCourseEdit_(code);
+  var added = false;
+  withLock_(function () { added = ensureSessionSurvey_(a.code); });
+  resetRequestMemo_();
+  if (added) log_(a.viewer.email, a.code, 'Session survey added', '');
+  return a.viewer.isAdmin ? getPdSchedule() : getCourse(a.code, '');
+}
+
+/* ------------------------------------------------------------------ */
+/* The December 1, 2026 planning workbook (one-time update)            */
+/* ------------------------------------------------------------------ */
+
+/**
+ * From "TQC_MASA Pathway 2 PD Schedule Planning", PD Schedule tab, Onboarding and Year 1 rows. Keyed by course code;
+ * the ALE number is the workbook's. Blank fields are left out.
+ */
+var PD_SCHEDULE_1201 = [
+  { code: 'BRD 101', ale: 1, date: '2027-05-04', time: '11:30 or 3:30 (two sessions: attend either one)', designer: 'Lori', facilitator: 'Clint', notes: 'Session type: Supersprint. Offered twice that day (11:30 and 3:30).' },
+  { code: 'BRD 102', ale: 2, date: '2027-05-11', time: '11:30 or 3:30 (two sessions: attend either one)', facilitator: 'Clint', notes: 'Session type: Supersprint. Offered twice that day (11:30 and 3:30).' },
+  { code: 'BRD 104', ale: 3, date: '2027-08-04', time: '3:00-4:30', facilitator: 'Clint', notes: 'Session type: L90.' },
+  { code: 'BRD 103', ale: 4, designer: 'Lori', facilitator: 'Clint', notes: 'Session type: L90. Date not set yet.' },
+  { code: 'MGT 101', ale: 5, date: '2027-07-13', notes: 'Session type: L90.' },
+  { code: 'REL 101', ale: 8, date: '2027-06-01', notes: 'Session type: Supersprint.' },
+  { code: 'ASM 102', ale: 19, date: '2027-06-15', designer: 'TQC', modality: 'In person', location: 'Welcome reception day, July',
+    notes: 'Session type: L90+ (2.5 hrs). MASA welcome email on hire; MASA follow-up email with the DISC and EQ link and deadline (TQC writes the instructions); TQC assembles results, designs and delivers individual reports digitally; three breakout groups of 20. Assessment due before the debrief. ' +
+      'Makeup (ALE 19M): by August 1, 2027; makeup session or LMS option; procedure and format still to be designed (designer TQC).' },
+  { code: 'FIN 100', date: '2027-06-15', modality: 'TBD', location: 'Welcome reception day, onboarding, or Year 1',
+    notes: 'Working language plus a question set for superintendents with or without a bookkeeper, CFO, or finance expert. Timing not final.' },
+  { code: 'VIS 101', ale: 6, date: '2027-05-18', notes: 'Session type: L90.' },
+  { code: 'INS 205', ale: 7, notes: 'Session type: L90. We recommend moving this to Year 2.' },
+  { code: 'VIS 102', ale: 13, notes: 'Session type: L90. We recommend moving this to Year 2.' },
+  { code: 'CNF 101', ale: 15, date: '2027-02-08', notes: 'Session type: Supersprint. Dates in the workbook notes: February 9, 2027 and February 8, 2028.' },
+  { code: 'FIN 101', notes: 'Session type: Academy. Baseline financial understanding and support.' },
+  { code: 'MEN 101', notes: 'Align mentor work to the ALEs.' },
+  { code: 'COA 101', designer: 'TQC', facilitator: 'None; coaches may attend ALE sessions alongside the superintendents they coach',
+    notes: 'Lori VanLeer trains coaches on how to use ALE sessions and anchor documents during coaching sessions, summer 2027.' }
+];
+
+/** The workbook's Start Here, Participation Events, and Open Items and Actions tabs, as Pathway Plan rows. */
+var PATHWAY_PLAN_1201 = [
+  ['Key date', 'First cohort', 'About 60 newly hired superintendents hired this spring; pilot cohort for the AI-developed LMS', 'Spring 2027', 'MASA / TQC', '', ''],
+  ['Key date', 'Pathway launch', 'Big-picture pathway structure launched at the Spring Conference, plus a session for newly hired and Year 1 superintendents (in person; begin pathway progression toward badging at the Conference)', 'Spring Conference 2027', 'MASA / TQC', 'Not started', ''],
+  ['Key date', 'Welcome reception and ALE 19 debrief', 'In person, 2.5 hours, all 60 superintendents, three breakout groups of 20', 'July 2027', 'TQC', '', ''],
+  ['Key date', 'Makeup deadline', 'Superintendents who miss the welcome reception or assessment deadline', '2027-08-01', 'TQC', '', ''],
+  ['Key date', 'Year 1', 'ALE 6, 7, 13, 15, Finance Academy, mentor and coach support', '2027-2028', '', '', ''],
+  ['Key date', 'Years 2 and 3', 'ALE 9, 10, 11, 12, 14, 16, 17, 18, standalone sessions or Superintendent’s Academy', '2028-2029 and 2029-2030', '', '', ''],
+  ['Key date', 'TQC dates to MASA', 'TQC shares its 2027 dates for the PD calendar', '2026-12-15', 'TQC', '', ''],
+  ['Key date', 'Team reconvenes', 'December meeting to confirm the work is on track', 'TBD', 'MASA / TQC', '', ''],
+  ['Participation', 'Regional meetings', '4 or more per year', '', '', '', ''],
+  ['Participation', 'MASA Spring Conference', 'Counts toward 1 or more conferences per year', '', '', '', 'Pathway launch and new superintendent session'],
+  ['Participation', 'MASA Fall Conference', 'Counts toward 1 or more conferences per year', '', '', '', ''],
+  ['Participation', 'AASA Conference', 'Counts toward 1 or more conferences per year', '', '', '', ''],
+  ['Participation', 'Women in Leadership Summit', 'Counts toward 1 or more conferences per year', '', '', '', ''],
+  ['Participation', 'Tight Times Tuesdays', 'Required participation percentage not yet set', '', '', '', ''],
+  ['Open item', 'Timing of School Finance 101: welcome reception day, elsewhere in onboarding, or Year 1', '', '', '', 'Open', ''],
+  ['Open item', 'Format of the ALE 19 behavioral style and DISC/EQ debrief makeup session', '', '', 'TQC', 'Open', ''],
+  ['Open item', 'Communication cadence and automations with MASA for welcome and assessment emails', '', '', 'MASA / TQC', 'Open', ''],
+  ['Open item', 'Required participation percentage for Tight Times Tuesdays', '', '', 'MASA', 'Open', ''],
+  ['Open item', 'December reconvene date', '', '', 'MASA / TQC', 'Open', ''],
+  ['Action item', 'Share TQC’s 2027 session dates with MASA for the PD calendar', '', '2026-12-15', 'TQC', 'Open', ''],
+  ['Action item', 'Mock up course catalog modeled on the State of Illinois PD calendar for Chelsea to brand', '', '2026-11-30', 'TQC', 'Open', ''],
+  ['Action item', 'Map badges to standards', '', '', 'TQC', 'Open', ''],
+  ['Action item', 'Design or offer standalone sessions to match Academy hours', '', '', 'MASA', 'Open', ''],
+  ['Action item', 'Confirm designer and facilitator assignments for every session', '', '', 'TQC', 'Open', ''],
+  ['Action item', 'Set registration windows and LMS enrollment for the spring pilot cohort', '', '', 'TQC / MASA', 'Open', ''],
+  ['Action item', 'Train coaches on using ALE sessions and anchor documents during coaching (summer 2027)', '', '', 'Lori VanLeer', 'Open', '']
+];
+
+var PD_SCHEDULE_PROP = 'PD_SCHEDULE';
+var PD_SCHEDULE_VERSION = '2026-12-01';
+
+/**
+ * Once: fills the workbook's schedule into the Courses tab (only blank cells, so nothing an admin already entered is
+ * replaced), adds the Pathway Plan and Survey Responses tabs, the SURVEY_CREDIT setting, and a session survey to each
+ * scheduled session.
+ */
+function moveToPdSchedule1201_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty(PD_SCHEDULE_PROP) === PD_SCHEDULE_VERSION) return [];
+  var done = [];
+  withLock_(function () {
+    if (props.getProperty(PD_SCHEDULE_PROP) === PD_SCHEDULE_VERSION) return;
+    var ss = ss_();
+    if (!ss.getSheetByName(SHEETS.COURSES)) return;
+    var rows = readTable_(SHEETS.COURSES), byCode = {}, filled = 0;
+    rows.forEach(function (r) { byCode[String(r.Code)] = r; });
+    var setBlank = function (r, col, v) { if (v !== undefined && v !== '' && String(r[col] === undefined ? '' : r[col]).trim() === '') { r[col] = v; return 1; } return 0; };
+    PD_SCHEDULE_1201.forEach(function (s) {
+      var r = byCode[s.code];
+      if (!r) return;
+      var n = setBlank(r, 'Session Date', s.date ? toSheetDate_(s.date) : '') + setBlank(r, 'Session Time', s.time) + setBlank(r, 'Designer', s.designer) +
+        setBlank(r, 'Facilitator', s.facilitator) + setBlank(r, 'Location', s.location) + setBlank(r, 'Planning Notes', s.notes) + setBlank(r, 'Plan Status', 'Not started');
+      if (s.modality && /^(|to be confirmed)$/i.test(String(r.Modality || '').trim())) { r.Modality = s.modality; n++; }
+      if (n) filled++;
+    });
+    writeTable_(SHEETS.COURSES, HEADERS.COURSES, rows); // also adds the new columns
+    if (filled) done.push('PD schedule details for ' + filled + ' sessions');
+    if (!ss.getSheetByName(SHEETS.PLAN) || !readTable_(SHEETS.PLAN).length) {
+      writeTable_(SHEETS.PLAN, HEADERS.PLAN, PATHWAY_PLAN_1201.map(function (a) {
+        var o = arrToObj_(HEADERS.PLAN)(a);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(String(o.Date))) o.Date = toSheetDate_(o.Date);
+        return o;
+      }));
+      done.push('Pathway Plan tab');
+    }
+    if (!ss.getSheetByName(SHEETS.SURVEY)) { writeTable_(SHEETS.SURVEY, HEADERS.SURVEY, []); done.push('Survey Responses tab'); }
+    ensureSettingRow_('SURVEY_CREDIT', true, 'TRUE: turning in a session’s survey counts the session on the person’s pathway at once, with no approval. FALSE: the survey is one more course requirement.');
+    resetRequestMemo_();
+    var added = 0;
+    PD_SCHEDULE_1201.forEach(function (s) {
+      var c = allCourses_().filter(function (x) { return x.code === s.code; })[0];
+      if (c && c.kind === 'session' && ensureSessionSurvey_(s.code)) added++;
+    });
+    if (added) done.push('session surveys on ' + added + ' sessions');
+    props.setProperty(PD_SCHEDULE_PROP, PD_SCHEDULE_VERSION);
+  });
+  resetRequestMemo_();
+  return done;
+}
+
+</script>
 <script>/* isolated sample setup */
 /* Local/browser-only sample database. Never uploaded by clasp; all edits vanish when this page reloads. */
 function sandboxSetup_() {
@@ -10908,6 +11314,7 @@ function sandboxSignIn_(role) {
             <div class="nav-sub" id="navSub-program" data-group="program" role="group" aria-label="Program">
               <button class="tab" data-view="roster" type="button"></button>
               <button class="tab" data-view="teaching" type="button" hidden></button>
+              <button class="tab" data-view="schedule" type="button" hidden></button>
               <button class="tab" data-view="people" type="button" hidden></button>
               <button class="tab" data-view="import" type="button" hidden></button>
             </div>
@@ -11118,6 +11525,10 @@ window.HELP_TOPICS = [
     steps: ['Click the **Calendar** tab. Use **‹ ›** to change months and **Today** to come back.',
       'Colors: sessions, coaching, assignments due, offerings you can still enroll in, and completed classes.',
       'Click any item to open the class. A busy day shows 3 items and **+N more**; click it to see the rest.'] },
+  { id: 'session-survey', roles: ['sup'], title: 'Get credit for a session: take the survey', requires: ['submitSurvey'],
+    steps: ['Open the session from your pathway. The class **Home** has the **Join on Zoom** link, the **anchor documents**, and, after the session, a **Watch the recording** link.',
+      'On the day of the session, **After the session** shows **Take the survey**. Say whether you joined live or watched the recording, answer the questions, and click **Turn in the survey**.',
+      'That’s it: the session counts on your pathway right away, toward your phase badge and the MASA/TQC Pathway Certificate of Completion. Missed the live session? Watch the recording any time and take the survey then.'] },
   { id: 'course-learner', video: 'course-learner', roles: ['sup'], title: 'Take a course: Home, Modules, and your progress', requires: ['getCourse', 'progressFor_'],
     show: { view: 'roadmap', course: 'upcoming', target: '.cw-nav', tip: 'Home, Modules, Assignments, Discussions, Resources, People.' },
     steps: ['Click any class title (on My Pathway, Coming up, the Calendar, or the Course Catalog). The course opens with **Home**, **Modules**, **Assignments**, **Discussions**, **Resources**, and **People** on the left.',
@@ -11320,6 +11731,13 @@ window.HELP_TOPICS = [
     show: { view: 'roster', target: '[data-act="engagement"]', tip: 'Open the engagement report.' },
     steps: ['On the roster, click **Engagement report**: last sign-in, sign-ins in the last 30 days, events done, course pages opened, work turned in, posts, hours entries, and last activity for each superintendent. Counts only, never anyone’s work or notes.',
       'Below it is the feedback people sent from the **Feedback** button at the top. Click **Download CSV** to bring the report into a spreadsheet for the post-pilot review.'] },
+  { id: 'admin-schedule', roles: ['admin'], title: 'PD Schedule: sessions, Zoom links, anchor documents, and surveys', requires: ['getPdSchedule', 'savePdSession', 'addSessionSurvey', 'getSurveyResults'],
+    show: { view: 'schedule', target: '#pdSchedule', tip: 'The Onboarding and Year 1 sessions and the plan.' },
+    steps: ['Open **Program › PD Schedule**. Each Onboarding and Year 1 session shows its ALE, date and time, Zoom link, place, designer and facilitator, registration window, plan status, anchor documents, and survey responses. **Needs** lists what a session is still missing.',
+      'Click **Edit** on a session to set the date and time, paste the **Zoom link**, add the **recording link** after the session, and update the designer, facilitator, registration dates, plan status, and planning notes. The date, time, place, and links show on the class page; the planning fields are for program staff only.',
+      'Click a session’s title to open its class. On the class **Home**, use **Add a document** under **Anchor documents** to attach a PDF, Word, PowerPoint, or Excel file, or a link.',
+      'Every session has a **session survey** that opens on the session date. When a superintendent turns it in, after the live session or later after watching the recording, the session counts on their pathway at once, toward the phase badge and the certificate. Open the survey in the class to read everyone’s answers. To require approval instead, set **SURVEY_CREDIT** to FALSE on the Settings tab.',
+      'Key dates, participation events, and open and action items are on the **Pathway Plan** tab of the spreadsheet; edit them there and click **Refresh**.'] },
   { id: 'admin-coverage', roles: ['admin'], title: 'See which performance indicators the program covers', requires: ['getCourses_'],
     show: { view: 'standards', target: '#coverage', tip: 'Coverage of the 23 performance indicators.' },
     steps: ['Open **Standards Alignment**. Program staff see **Evaluation indicator coverage**: each of the 23 performance indicators, the ALEs and sessions aligned to it, the series badges that include them, and other requirements.',
@@ -11777,8 +12195,11 @@ window.HELP_TOPICS = [
       var imp = tab('import');
       imp.hidden = !(V.canEdit && !V.visitor && !D.viewer.isSandbox && window.TQC_IMPORT);
       imp.innerHTML = icon('upload') + ' Import courses';
+      var pd = tab('schedule');
+      pd.hidden = !(V.canEdit && !V.visitor && !D.viewer.isSandbox);
+      pd.innerHTML = icon('calendar') + ' PD Schedule';
       Array.prototype.forEach.call(nav.querySelectorAll('.tab'), function (b) {
-        if (['roster', 'people', 'teaching', 'import'].indexOf(b.dataset.view) < 0) b.hidden = allowed.indexOf(b.dataset.view) < 0;
+        if (['roster', 'people', 'teaching', 'import', 'schedule'].indexOf(b.dataset.view) < 0) b.hidden = allowed.indexOf(b.dataset.view) < 0;
         var on = b.dataset.view === S.view || (S.view === 'engagement' && b.dataset.view === 'roster');
         b.classList.toggle('active', on);
         if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
@@ -11791,7 +12212,7 @@ window.HELP_TOPICS = [
       picker.innerHTML = D.superintendents.map(function (s) {
         return '<option value="' + esc(s.email) + '"' + (s.email === S.email ? ' selected' : '') + '>' + esc(s.name) + ' — ' + esc(s.district) + '</option>';
       }).join('');
-      var perPerson = ['roster', 'people', 'help', 'teaching', 'engagement', 'import'].indexOf(S.view) < 0;
+      var perPerson = ['roster', 'people', 'help', 'teaching', 'engagement', 'import', 'schedule'].indexOf(S.view) < 0;
       picker.parentNode.hidden = !(V.isAdmin || V.canBrowse) || !perPerson || !hasSup;
       var pv = document.getElementById('previewBtn');
       pv.hidden = !V.isAdmin || !perPerson || !hasSup || !(D.viewer.isAdmin || D.viewer.isVisitor);
@@ -11805,9 +12226,9 @@ window.HELP_TOPICS = [
   /* Admins have about a dozen tabs, so they get groups: Program, Learner view, Calendar, and Catalog. The group of the
      open tab shows its tabs (a second row on wide screens, inline in the scrolling strip on phones). Everyone else keeps
      one row of tabs. Group buttons are disclosure buttons (aria-expanded); the open tab has aria-current="page". */
-  var NAV_GROUPS = { program: ['roster', 'teaching', 'people', 'import', 'engagement'], learner: ['roadmap', 'phases', 'badges', 'hours', 'evaluation', 'standards', 'sharing'], calendar: ['calendar'], catalog: ['catalog'] };
+  var NAV_GROUPS = { program: ['roster', 'teaching', 'schedule', 'people', 'import', 'engagement'], learner: ['roadmap', 'phases', 'badges', 'hours', 'evaluation', 'standards', 'sharing'], calendar: ['calendar'], catalog: ['catalog'] };
   var NAV_LABELS = { program: ['grid', 'Program'], learner: ['map', 'Learner view'] };
-  var NAV_FLAT = ['roster', 'roadmap', 'calendar', 'catalog', 'phases', 'badges', 'hours', 'evaluation', 'standards', 'sharing', 'teaching', 'people', 'import'];
+  var NAV_FLAT = ['roster', 'roadmap', 'calendar', 'catalog', 'phases', 'badges', 'hours', 'evaluation', 'standards', 'sharing', 'teaching', 'schedule', 'people', 'import'];
   function navGroupOf(view) { return Object.keys(NAV_GROUPS).filter(function (g) { return NAV_GROUPS[g].indexOf(view) > -1; })[0] || ''; }
   function renderNavGroups(nav, V, D) {
     var grouped = !V.previewing && (V.canEdit || ((D.viewer.isVisitor || D.viewer.isSandbox) && D.viewer.demoRole === 'admin'));
@@ -11876,6 +12297,7 @@ window.HELP_TOPICS = [
     }
     if (S.view === 'people' && viewer().canEdit) { renderPeople(); return; }
     if (S.view === 'engagement' && viewer().canEdit) { renderEngagement(); return; }
+    if (S.view === 'schedule' && viewer().canEdit && !viewer().visitor && !D.viewer.isSandbox) { renderSchedule(); return; }
     if (S.view === 'import' && viewer().canEdit && !viewer().visitor && !D.viewer.isSandbox && window.TQC_IMPORT) { window.TQC_IMPORT.render(); return; }
     if (S.view === 'teaching' && (D.teaching || []).length) { renderTeaching(); return; }
     if (!D.superintendents.length) {
@@ -13343,6 +13765,7 @@ window.HELP_TOPICS = [
       f('title', 'Title', c.title, 'text', ' required maxlength="200"') +
       '<div class="two">' + f('sessionDate', 'Session date', c.sessionDate, 'date') + f('sessionTime', 'Session time', c.sessionTime, 'text', ' placeholder="3:30–4:00 PM" maxlength="60"') + '</div>' +
       f('link', 'Join link (Zoom, Meet, Teams…)', c.link, 'url', ' placeholder="https://"') +
+      f('recording', 'Recording link (for people who watch later)', c.recording, 'url', ' placeholder="https://"') +
       '<div class="two">' + f('provider', 'Led by', c.provider, 'text', ' maxlength="120"') + f('modality', 'Where', c.modality, 'text', ' maxlength="120"') + '</div>' +
       '<label>What participants will be able to do<textarea name="indicator" rows="2" maxlength="600">' + esc(c.indicator || '') + '</textarea></label>' +
       f('evidence', 'Evidence of growth', c.evidence, 'text', ' maxlength="300"') +
@@ -13353,7 +13776,7 @@ window.HELP_TOPICS = [
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var fields = {};
-      ['title', 'sessionDate', 'sessionTime', 'link', 'provider', 'modality', 'indicator', 'evidence'].forEach(function (k) { fields[k] = form.elements[k].value; });
+      ['title', 'sessionDate', 'sessionTime', 'link', 'recording', 'provider', 'modality', 'indicator', 'evidence'].forEach(function (k) { fields[k] = form.elements[k].value; });
       if (admin) fields.instructors = form.elements.instructors.value;
       var btn = form.querySelector('[type=submit]'); btn.disabled = true;
       api('updateClass', code, fields).then(function (data) {
@@ -13680,6 +14103,7 @@ window.HELP_TOPICS = [
       : e.done ? 'Met' + (e.completedOn ? ' ' + e.completedOn : '') : (c.window || 'Date to be announced');
     var join = c.link ? '<a class="btn btn-gold" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + icon('external') + ' ' + (c.kind === 'session' ? 'Join the session' : 'Event page') + '</a>'
       : e.done ? '' : '<button class="btn btn-gold" type="button" disabled title="Your coach posts the link here before the session">' + icon('external') + ' Join link posted before the session</button>';
+    if (c.recording) join += ' <a class="btn btn-ghost" href="' + esc(c.recording) + '" target="_blank" rel="noopener">' + icon('eye') + ' Watch the recording</a>';
     var head = '<section class="card section class-head"><button class="linkish back" data-act="course-back">' + icon('chevron') + ' Back</button>' +
       '<div class="ev-tags"><span class="chip chip-mono">' + esc(c.code) + '</span>' + fmtTag(c) +
         (c.standard ? '<span class="chip chip-dese">Standard ' + c.standard + '</span>' : '') +
@@ -13949,6 +14373,118 @@ window.HELP_TOPICS = [
   }
 
   /* Admins: the pilot engagement report (counts only) and participant feedback, with a CSV copy. */
+  /* ---------------- PD Schedule (admins) ----------------
+     The Onboarding and Year 1 sessions from the planning workbook: date and time, Zoom link, recording, where, designer and
+     facilitator, registration window, plan status, anchor documents, and the session survey, plus the Pathway Plan tab
+     (key dates, participation events, open items, action items). Schedule.js getPdSchedule / savePdSession. */
+  function renderSchedule() {
+    if (!S.pd) {
+      $app.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading the PD schedule…</p></div>';
+      api('getPdSchedule').then(function (r) { S.pd = r; if (S.view === 'schedule') renderSchedule(); }, fail);
+      return;
+    }
+    var R = S.pd, stages = [];
+    R.sessions.forEach(function (x) { if (stages.indexOf(x.stage) < 0) stages.push(x.stage); });
+    var stage = stages.indexOf(S.pdStage) > -1 ? S.pdStage : 'all';
+    var list = R.sessions.filter(function (x) { return stage === 'all' || x.stage === stage; });
+    var stCls = function (st) { return st === 'Confirmed' ? 'ok' : st === 'In progress' ? 'warn' : ''; };
+    var need = function (x) {
+      var miss = [];
+      if (x.kind === 'session') {
+        if (!x.sessionDate) miss.push('date');
+        if (!x.link && !/in person/i.test(x.modality)) miss.push('Zoom link');
+        if (!x.survey) miss.push('survey');
+        if (!x.docs.length) miss.push('anchor documents');
+        if (!x.facilitator) miss.push('facilitator');
+      }
+      return miss;
+    };
+    var counts = { sessions: R.sessions.filter(function (x) { return x.kind === 'session'; }).length,
+      dated: R.sessions.filter(function (x) { return x.kind === 'session' && x.sessionDate; }).length,
+      zoom: R.sessions.filter(function (x) { return x.kind === 'session' && x.link; }).length,
+      confirmed: R.sessions.filter(function (x) { return x.planStatus === 'Confirmed'; }).length,
+      responses: R.sessions.reduce(function (n, x) { return n + (x.survey ? x.survey.responses : 0); }, 0) };
+    var rows = list.map(function (x) {
+      var miss = need(x);
+      return '<tr><td class="num">' + (x.ale ? 'ALE ' + x.ale : '—') + '</td>' +
+        '<td><button class="title-link" type="button" data-act="teach-open" data-code="' + esc(x.code) + '">' + esc(x.title) + '</button>' +
+          '<div class="small muted">' + esc(x.code) + ' · ' + esc(x.format || x.kind) + (x.indicators.length ? ' · ' + esc(x.indicators.join(', ')) : '') + '</div>' +
+          (x.planningNotes ? '<details class="small"><summary>Planning notes</summary><p>' + esc(x.planningNotes) + '</p></details>' : '') + '</td>' +
+        '<td class="nowrap">' + (x.sessionDate ? '<b>' + esc(fmtDay(x.sessionDate)) + '</b>' : '<span class="muted">Not set</span>') + (x.sessionTime ? '<div class="small">' + esc(x.sessionTime) + '</div>' : '') +
+          (x.regOpens || x.regCloses ? '<div class="small muted">Register ' + esc([x.regOpens ? fmtDay(x.regOpens) : '', x.regCloses ? fmtDay(x.regCloses) : ''].filter(String).join(' to ')) + '</div>' : '') + '</td>' +
+        '<td>' + esc(x.modality || '—') + (x.location ? '<div class="small muted">' + esc(x.location) + '</div>' : '') +
+          (x.link ? '<div><a class="small" href="' + esc(x.link) + '" target="_blank" rel="noopener">' + icon('external') + ' Zoom</a></div>' : '') +
+          (x.recording ? '<div><a class="small" href="' + esc(x.recording) + '" target="_blank" rel="noopener">' + icon('eye') + ' Recording</a></div>' : '') + '</td>' +
+        '<td>' + (x.designer ? '<div class="small"><span class="muted">Designer</span> ' + esc(x.designer) + '</div>' : '') + (x.facilitator ? '<div class="small"><span class="muted">Facilitator</span> ' + esc(x.facilitator) + '</div>' : '') +
+          (!x.designer && !x.facilitator ? '<span class="muted">—</span>' : '') + '</td>' +
+        '<td class="small">' + (x.kind !== 'session' ? '<span class="muted">—</span>' : (x.docs.length ? x.docs.length + ' document' + (x.docs.length === 1 ? '' : 's') : '<span class="muted">No documents</span>') + '<br>' +
+          (x.survey ? 'Survey: ' + x.survey.responses + ' response' + (x.survey.responses === 1 ? '' : 's') + (x.survey.opens ? '<div class="muted">opens ' + esc(fmtDay(x.survey.opens)) + '</div>' : '')
+            : '<button class="linkish" type="button" data-act="pd-survey" data-code="' + esc(x.code) + '">Add survey</button>')) + '</td>' +
+        '<td>' + (x.planStatus ? '<span class="chip st ' + stCls(x.planStatus) + '">' + esc(x.planStatus) + '</span>' : '<span class="muted">—</span>') +
+          (miss.length ? '<div class="small muted">Needs ' + esc(miss.join(', ')) + '</div>' : '') + '</td>' +
+        '<td><button class="btn btn-ghost btn-sm" type="button" data-act="pd-edit" data-code="' + esc(x.code) + '">Edit</button></td></tr>';
+    }).join('');
+    var planSection = function (name, title, ico, cols) {
+      var items = R.plan.filter(function (p) { return p.section === name; });
+      if (!items.length) return '';
+      return '<section class="card section"><div class="section-head"><h2>' + icon(ico) + ' ' + esc(title) + '</h2></div><div class="table-wrap"><table class="data"><thead><tr>' +
+        cols.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') + '</tr></thead><tbody>' + items.map(function (p) {
+          return '<tr>' + cols.map(function (c) {
+            var v = p[c[0]];
+            if (c[0] === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(v)) v = fmtDay(v);
+            if (c[0] === 'status' && v) return '<td><span class="chip st ' + (/done|confirmed/i.test(v) ? 'ok' : /open|not started/i.test(v) ? 'warn' : '') + '">' + esc(v) + '</span></td>';
+            return '<td' + (c[0] === 'item' ? '' : ' class="small"') + '>' + (c[0] === 'item' ? '<b>' + esc(v) + '</b>' : esc(v || '—')) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div></section>';
+    };
+    $app.innerHTML = '<section class="card section" id="pdSchedule"><div class="section-head row"><div><h2>' + icon('calendar') + ' PD Schedule</h2>' +
+        '<p>Pathway 2 sessions for Onboarding and Year 1, from the December 1, 2026 planning workbook. Click a session to open its class: add anchor documents and see survey answers there. ' +
+        (R.surveyCredit ? 'Turning in a session’s survey counts the session on the person’s pathway at once, toward phase badges and the certificate.' : 'Session surveys are one more course requirement (SURVEY_CREDIT is FALSE on the Settings tab).') + '</p></div>' +
+        '<div class="roster-tools"><button class="btn btn-ghost" type="button" data-act="pd-refresh">' + icon('refresh') + ' Refresh</button></div></div>' +
+      '<div class="stat-row pd-stats">' + [['Sessions', counts.sessions], ['With a date', counts.dated + ' of ' + counts.sessions], ['With a Zoom link', counts.zoom + ' of ' + counts.sessions], ['Confirmed', counts.confirmed], ['Survey responses', counts.responses]].map(function (t) {
+        return '<div class="stat"><small>' + esc(t[0]) + '</small><b>' + esc(t[1]) + '</b></div>'; }).join('') + '</div>' +
+      '<div class="seg" role="group" aria-label="Show">' + ['all'].concat(stages).map(function (st) {
+        return '<button type="button" class="btn btn-sm ' + (st === stage ? 'btn-primary' : 'btn-ghost') + '" data-act="pd-stage" data-stage="' + esc(st) + '" aria-pressed="' + (st === stage) + '">' + esc(st === 'all' ? 'All' : st) + '</button>';
+      }).join(' ') + '</div>' +
+      '<div class="table-wrap"><table class="data pd-table"><thead><tr><th>ALE</th><th>Session</th><th>When</th><th>Where</th><th>Who</th><th>Documents and survey</th><th>Plan status</th><th></th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="8" class="muted">No sessions.</td></tr>') + '</tbody></table></div></section>' +
+      planSection('Key date', 'Key dates', 'calendar', [['item', 'Anchor'], ['detail', 'What the notes say'], ['date', 'Date'], ['owner', 'Owner']]) +
+      planSection('Participation', 'Participation events (each year)', 'users', [['item', 'Event'], ['detail', 'Requirement'], ['notes', 'Notes']]) +
+      planSection('Open item', 'Open items to confirm', 'target', [['item', 'Item'], ['owner', 'Owner'], ['status', 'Status'], ['notes', 'Notes']]) +
+      planSection('Action item', 'Action items', 'check', [['item', 'Action'], ['owner', 'Owner'], ['date', 'Due'], ['status', 'Status']]) +
+      '<p class="muted small">Key dates, participation events, and open and action items are on the <b>Pathway Plan</b> tab of the spreadsheet: edit them there and click Refresh.</p>';
+  }
+  function openPdEditor(code) {
+    var x = (S.pd && S.pd.sessions || []).filter(function (s) { return s.code === code; })[0];
+    if (!x) return;
+    var f = function (name, label, value, type, extra) { return '<label>' + label + '<input name="' + name + '" type="' + (type || 'text') + '" value="' + esc(value || '') + '"' + (extra || '') + '></label>'; };
+    openDlg('<form id="pdForm"><h3>' + esc(x.title) + '</h3><p class="muted small">' + esc(x.code) + (x.ale ? ' · ALE ' + x.ale : '') + '. Date, time, place, and links show on the class page for everyone taking it; designer, facilitator, registration, status, and notes are for program staff.</p>' +
+      '<div class="two">' + f('sessionDate', 'Session date', x.sessionDate, 'date') + f('sessionTime', 'Time', x.sessionTime, 'text', ' maxlength="60" placeholder="3:30–5:00 PM, or 11:30 or 3:30 for two sessions"') + '</div>' +
+      f('link', 'Zoom link', x.link, 'url', ' placeholder="https://zoom.us/j/…"') +
+      f('recording', 'Recording link (after the session)', x.recording, 'url', ' placeholder="https://"') +
+      '<div class="two">' + f('modality', 'Modality', x.modality, 'text', ' maxlength="120" list="pdModalities"') + f('location', 'Location', x.location, 'text', ' maxlength="200"') + '</div>' +
+      '<datalist id="pdModalities"><option value="Virtual live"><option value="In person"><option value="Hybrid"><option value="LMS self paced"><option value="TBD"></datalist>' +
+      '<div class="two">' + f('designer', 'Designer', x.designer, 'text', ' maxlength="120"') + f('facilitator', 'Facilitator', x.facilitator, 'text', ' maxlength="120"') + '</div>' +
+      '<div class="two">' + f('regOpens', 'Registration opens', x.regOpens, 'date') + f('regCloses', 'Registration closes', x.regCloses, 'date') + '</div>' +
+      '<label>Plan status<select name="planStatus"><option value="">—</option>' + S.pd.statuses.map(function (st) { return '<option' + (st === x.planStatus ? ' selected' : '') + '>' + esc(st) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Planning notes (management work)<textarea name="planningNotes" rows="4" maxlength="2000">' + esc(x.planningNotes) + '</textarea></label>' +
+      (x.survey && !x.survey.responses ? '<p class="muted small">The session survey opens on the session date, so it moves with the date.</p>' : '') +
+      '<p class="form-error" id="pdError"></p><div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="dlg-close">Cancel</button><button class="btn btn-primary" type="submit">Save</button></div></form>');
+    var form = document.getElementById('pdForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var out = {};
+      ['sessionDate', 'sessionTime', 'link', 'recording', 'modality', 'location', 'designer', 'facilitator', 'regOpens', 'regCloses', 'planStatus', 'planningNotes'].forEach(function (k) { out[k] = form.elements[k].value; });
+      var btn = form.querySelector('[type=submit]'); btn.disabled = true;
+      api('savePdSession', code, out).then(function (r) {
+        S.pd = r; closeDlg();
+        var c = courseByCode(code); // the class page, calendar, and catalog use these right away
+        if (c) { c.sessionDate = out.sessionDate; c.sessionTime = out.sessionTime; c.link = out.link; c.recording = out.recording; c.modality = out.modality; c.location = out.location; }
+        if (window.TQC_COURSE) window.TQC_COURSE.reset();
+        renderSchedule(); toast('Session saved.');
+      }, function (x2) { btn.disabled = false; document.getElementById('pdError').textContent = x2.message || String(x2); });
+    });
+  }
   function renderEngagement() {
     if (!S.engagement) {
       $app.innerHTML = '<div class="loading"><div class="spinner"></div><p>Building the engagement report…</p></div>';
@@ -14111,7 +14647,7 @@ window.HELP_TOPICS = [
       return { id: x.id, name: s.name, badge: s.badge, standard: s.standard, done: x.done, total: total, complete: total > 0 && x.done === total };
     });
     if (P.schedule) courses.forEach(function (c) {
-      if (c.sessionDate && !P.schedule[c.code]) P.schedule[c.code] = { date: c.sessionDate, time: c.sessionTime || '', sample: false };
+      if (c.sessionDate && !P.schedule[c.code] && !(P.events && P.events[c.code] && P.events[c.code].done)) P.schedule[c.code] = { date: c.sessionDate, time: c.sessionTime || '', sample: false };
     });
     return sup;
   }
@@ -14233,6 +14769,10 @@ window.HELP_TOPICS = [
     else if (act === 'cohort') { openCohort(); }
     else if (act === 'engagement') { S.engagement = null; go({ view: 'engagement', course: null }); }
     else if (act === 'eng-refresh') { S.engagement = null; renderEngagement(); }
+    else if (act === 'pd-refresh') { S.pd = null; renderSchedule(); }
+    else if (act === 'pd-edit') { openPdEditor(code); }
+    else if (act === 'pd-survey') { el.disabled = true; api('addSessionSurvey', code).then(function (r) { S.pd = r; renderSchedule(); toast('Session survey added. It opens on the session date.'); }, function (x) { el.disabled = false; fail(x); }); }
+    else if (act === 'pd-stage') { S.pdStage = el.dataset.stage; renderSchedule(); }
     else if (act === 'eng-csv') { if (S.engCsv) downloadCsv('engagement-report-' + S.data.today + '.csv', S.engCsv()); }
     else if (act && act.indexOf('acct-') === 0) { closeMenus(); peopleAction(el); }
     else if (act === 'print-report') { S.data.standards.forEach(function (s) { S.closed[s.num] = false; }); render(); Array.prototype.forEach.call(document.querySelectorAll('details.ev-more'), function (d) { d.open = true; }); setTimeout(function () { window.print(); }, 50); }
@@ -14708,7 +15248,7 @@ window.HELP_TOPICS = [
   'use strict';
   var T = window.TQC, esc = T.esc, icon = T.icon, api = T.api, S = T.S;
   var CW = { key: '', code: '', subject: '', data: null, preview: false, review: null, people: null, quiz: null, templates: null };
-  var TYPE = { Page: ['file', 'Page'], Resource: ['link', 'Resource'], Video: ['eye', 'Video'], Slides: ['grid', 'Slide show'], Discussion: ['users', 'Discussion'], Assignment: ['upload', 'Assignment'], Quiz: ['check', 'Quiz'] };
+  var TYPE = { Page: ['file', 'Page'], Resource: ['link', 'Resource'], Video: ['eye', 'Video'], Slides: ['grid', 'Slide show'], Discussion: ['users', 'Discussion'], Assignment: ['upload', 'Assignment'], Quiz: ['check', 'Quiz'], Survey: ['megaphone', 'Session survey'] };
   var REQ = { '': 'No requirement', view: 'View it', mark_done: 'Mark it done', contribute: 'Post in the discussion', submit: 'Turn it in', min_score: 'Score at least' };
   var QTYPE = { mc: 'Multiple choice', tf: 'True / false', short: 'Short answer', essay: 'Essay (you grade it)' };
   var app = function () { return T.app(); };
@@ -14831,7 +15371,7 @@ window.HELP_TOPICS = [
         (CW.preview ? '<span class="muted small">You’re seeing what someone taking the course sees: published content that’s available today' + (pub ? '.' : ' (once you publish the course).') + '</span>' :
           '<span class="cw-tools-end">' + publishControl() + '</span>') + '</div>' : '') +
       (p && p.total ? '<div class="cw-progress"><div class="bar"><div class="fill" style="width:' + Math.min(100, Math.round(p.done / p.total * 100)) + '%"></div></div><span class="small">' +
-        p.done + ' of ' + p.total + ' requirements complete' + (p.credit ? ' · <b>All done.</b> Sent to your program administrator for pathway credit.' : p.countsForCredit ? '' : '') + '</span></div>' : '') +
+        p.done + ' of ' + p.total + ' requirements complete' + (p.credit ? (p.surveyCredit ? ' · <b>Survey turned in.</b> This session counts on your pathway.' : ' · <b>All done.</b> Sent to your program administrator for pathway credit.') : p.countsForCredit ? '' : '') + '</span></div>' : '') +
       '</div>';
   }
 
@@ -14859,8 +15399,9 @@ window.HELP_TOPICS = [
     if (d.closedCourse) return '<div class="empty-state"><h3>This course isn’t open yet</h3><p class="muted">Your instructor is still building it. Check back soon.</p></div>';
     var anns = d.announcements || [];
     var session = '<div class="class-meta"><div><small>When</small><b>' + esc(d.sessionDate ? fmt(d.sessionDate) + (d.sessionTime ? ' · ' + d.sessionTime : '') : 'Date to be announced') + '</b></div>' +
-      '<div><small>Where</small><b>' + esc(d.modality || 'To be announced') + '</b></div><div><small>Instructors</small><b>' + esc(d.instructors.join(', ') || d.provider || 'The Quality Coach') + '</b></div>' +
-      '<div><small>Join</small><b>' + (d.link ? '<a href="' + esc(d.link) + '" target="_blank" rel="noopener">' + icon('external') + ' Join the session</a>' : 'Link posted before the session') + '</b></div></div>';
+      '<div><small>Where</small><b>' + esc([d.modality, d.location].filter(String).join(' · ') || 'To be announced') + '</b></div><div><small>Instructors</small><b>' + esc(d.instructors.join(', ') || d.provider || 'The Quality Coach') + '</b></div>' +
+      '<div><small>Join</small><b>' + (d.link ? '<a href="' + esc(d.link) + '" target="_blank" rel="noopener">' + icon('external') + ' Join on Zoom</a>' : 'Link posted before the session') + '</b></div>' +
+      '<div><small>Recording</small><b>' + (d.recording ? '<a href="' + esc(d.recording) + '" target="_blank" rel="noopener">' + icon('eye') + ' Watch the recording</a>' : 'Posted after the session') + '</b></div></div>';
     var mine = '';
     var sup = T.current && S.data && (S.data.superintendents || []).length ? T.current() : null;
     if (d.isLearner && sup && sup.pathway.events[d.code] && T.courseByCode(d.code)) {
@@ -14874,12 +15415,42 @@ window.HELP_TOPICS = [
             (ed() ? '<span class="item-tools"><button class="linkish" data-act="cw-ann-edit" data-id="' + esc(a.id) + '">Edit</button><button class="linkish" data-act="cw-ann-del" data-id="' + esc(a.id) + '">Remove</button></span>' : '') + '</div><div class="rich">' + a.body + '</div></article>';
         }).join('') + (anns.length > 3 && !CW.allAnns ? '<button class="linkish" data-act="cw-ann-all">Show all ' + anns.length + '</button>' : '') : '<p class="muted small">No announcements yet.</p>') + '</div>' +
       section('Welcome', 'welcome', st.welcome, 'Add a welcome message.') +
-      '<div class="cw-section"><h3>Session</h3>' + session + '</div>' + alignmentHtml(d.code) +
+      '<div class="cw-section"><h3>Session</h3>' + session + '</div>' + surveyCallHtml() + anchorDocsHtml() + alignmentHtml(d.code) +
       section('What you’ll learn', 'objectives', st.objectives, 'Add the course objectives.') +
       section('Syllabus', 'syllabus', st.syllabus, 'Add a syllabus: schedule, expectations, and how credit works.') +
       section('Your instructor', 'instructorInfo', st.instructorInfo, 'Add instructor information and how to reach you.') +
       mine +
       (d.isLearner ? '<div class="cw-section"><label class="check"><input type="checkbox" data-act="cw-notify"' + (d.notifyOff ? '' : ' checked') + '> Email me about this course (announcements, feedback, and due dates)</label></div>' : '');
+  }
+
+  /** Anchor documents: the course's Resource items (a file or a link), listed on Home. */
+  function anchorDocsHtml() {
+    var d = CW.data, docs = itemsVisible().filter(function (it) { return it.type === 'Resource'; });
+    if (!docs.length && !ed()) return '';
+    return '<div class="cw-section" id="cwAnchorDocs"><div class="cw-sec-head"><h3>' + icon('file') + ' Anchor documents</h3>' +
+      (ed() ? '<button class="btn btn-ghost btn-sm" type="button" data-act="cw-add-item" data-type="Resource">' + icon('plus') + ' Add a document</button>' : '') + '</div>' +
+      (docs.length ? '<ul class="mod-items">' + docs.map(function (it) {
+        return '<li class="mod-item"><span class="mod-ic" aria-hidden="true">' + icon('file') + '</span><div class="mod-main"><button class="title-link" type="button" data-act="cw-open" data-id="' + esc(it.id) + '">' + esc(it.title) + '</button>' +
+          (it.details ? '<div class="small muted">' + esc(it.details) + '</div>' : '') + '</div>' +
+          (it.fileId ? '<button class="btn btn-ghost btn-sm" type="button" data-act="cw-file" data-file="' + esc(it.fileId) + '">' + icon('file') + ' Download</button>' : it.link ? '<a class="btn btn-ghost btn-sm" href="' + esc(it.link) + '" target="_blank" rel="noopener">' + icon('external') + ' Open</a>' : '') + '</li>';
+      }).join('') + '</ul>' : '<p class="muted small">Attach the handouts and anchor documents for this session: a PDF, Word, PowerPoint, or Excel file, or a link. People taking the session see them here.</p>') + '</div>';
+  }
+  /** After the session: the survey that counts the session on the person's pathway. */
+  function surveyCallHtml() {
+    var d = CW.data, sv = d.items.filter(function (it) { return it.type === 'Survey' && (ed() || it.open || it.published); })[0];
+    if (!sv) return ed() ? '<div class="cw-section"><h3>' + icon('megaphone') + ' Session survey</h3><p class="muted small">No survey yet. Add one so people get credit when they finish the session.</p>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-act="cw-survey-add">' + icon('plus') + ' Add the session survey</button></div>' : '';
+    var s = sv.state || {};
+    var credit = d.progress && d.progress.surveyCredit;
+    var body;
+    if (ed()) body = '<p class="small">' + ((d.surveyCounts || {})[sv.id] || 0) + ' responses so far. ' + (sv.availableFrom ? 'Opens ' + esc(fmt(sv.availableFrom)) + ' (the session date).' : 'Open now.') + '</p>' +
+      '<button class="btn btn-ghost btn-sm" type="button" data-act="cw-open" data-id="' + esc(sv.id) + '">See the questions and answers</button>';
+    else if (s.done) body = '<p class="chip st ok">' + icon('check') + ' Turned in' + (s.survey && s.survey.attended ? ' · ' + (s.survey.attended === 'Live' ? 'joined live' : 'watched the recording') : '') + '</p>' +
+      (credit ? '<p class="small muted">This session counts on your pathway.</p>' : '');
+    else if (!sv.open) body = '<p class="small muted">Opens ' + esc(fmt(sv.availableFrom)) + ', the day of the session. Take it after the live session or after you watch the recording.</p>';
+    else body = '<p class="small">Take it after the live session, or after you watch the recording.' + (credit ? ' <b>When you turn it in, this session counts on your pathway</b> toward your phase badge and certificate.' : '') + '</p>' +
+      (d.isLearner ? '<button class="btn btn-primary btn-sm" type="button" data-act="cw-open" data-id="' + esc(sv.id) + '">' + icon('megaphone') + ' Take the survey</button>' : '');
+    return '<div class="cw-section" id="cwSurveyCall"><h3>' + icon('megaphone') + ' After the session</h3>' + body + '</div>';
   }
 
   /* ---------------- Modules ---------------- */
@@ -14951,6 +15522,7 @@ window.HELP_TOPICS = [
       '<div class="disc" data-code="' + esc(d.code) + '" data-board="' + esc(it.id) + '"><p class="muted small">Loading the discussion…</p></div>';
     else if (it.type === 'Assignment') body = assignmentView(it);
     else if (it.type === 'Quiz') body = quizView(it);
+    else if (it.type === 'Survey') body = surveyView(it);
     var nav = '<div class="item-nav">' + (idx > 0 ? '<button class="btn btn-ghost btn-sm" data-act="cw-open" data-id="' + esc(list[idx - 1].id) + '">‹ Previous</button>' : '<span></span>') +
       (idx > -1 && idx < list.length - 1 ? '<button class="btn btn-ghost btn-sm" data-act="cw-open" data-id="' + esc(list[idx + 1].id) + '">Next ›</button>' : '') + '</div>';
     return '<div class="item-view"><p class="crumbs small"><button class="linkish" data-act="cw-tab" data-tab="modules">Modules</button> › ' + esc(mod ? mod.title : '') + '</p>' +
@@ -15066,6 +15638,36 @@ window.HELP_TOPICS = [
     var res = CW.quizResult && CW.quizResult.itemId === it.id ? '<div class="fb-box"><p><b>Score: ' + CW.quizResult.score + ' / ' + CW.quizResult.points + '</b>' + (CW.quizResult.needsGrading ? ' so far. Your instructor grades the essay answers.' : '') + '</p></div>' : '';
     return info + res + (past ? '<h4>Your attempts</h4><ul>' + past + '</ul>' : '') +
       (d.isLearner ? (qa.length < it.attempts ? '<p><button class="btn btn-primary" data-act="cw-quiz-start" data-id="' + esc(it.id) + '">' + (qa.length ? 'Try again' : 'Start the quiz') + '</button></p>' : '<p class="small muted">You’ve used all your attempts.</p>') : '');
+  }
+
+  /** A session survey: the form for people taking the session; the questions and everyone's answers for instructors. */
+  function surveyView(it) {
+    var d = CW.data, s = it.state || {}, qs = it.surveyQuestions || [];
+    var info = (it.details ? '<p>' + esc(it.details) + '</p>' : '');
+    if (ed()) {
+      var R = CW.survey && CW.survey.itemId === it.id ? CW.survey : null;
+      if (!R) { CW.survey = { itemId: it.id, loading: true }; api('getSurveyResults', d.code, it.id).then(function (r) { CW.survey = r; draw(); }, function (x) { CW.survey = null; T.fail(x); }); }
+      var res = !R || R.loading ? '<p class="muted small">Loading answers…</p>' : '<h4>Answers (' + R.total + ')</h4>' + (R.total ? '<p class="small">' + R.live + ' joined live · ' + R.recording + ' watched the recording</p>' +
+        R.questions.map(function (q) {
+          var list = R.responses.filter(function (r) { return r.answers[q.id] !== '' && r.answers[q.id] !== undefined; });
+          return '<div class="sub-box"><b>' + esc(q.prompt) + '</b>' + (q.type === 'rating'
+            ? '<p class="small">' + (q.average !== null ? 'Average <b>' + q.average + '</b> of 5 · ' : '') + q.counts.map(function (n, i) { return (i + 1) + ': ' + n; }).join(' · ') + '</p>'
+            : (list.length ? '<ul class="small">' + list.map(function (r) { return '<li>' + esc(r.answers[q.id]) + ' <span class="muted">— ' + esc(r.name) + '</span></li>'; }).join('') + '</ul>' : '<p class="small muted">No answers yet.</p>')) + '</div>';
+        }).join('') : '<p class="muted small">Nobody has turned it in yet.</p>');
+      return info + '<p class="small muted">' + (it.availableFrom ? 'Opens ' + esc(fmt(it.availableFrom)) + '. ' : '') + 'Turning it in counts the session on the person’s pathway.</p>' +
+        '<ol>' + qs.map(function (q) { return '<li>' + esc(q.prompt) + ' <span class="muted small">(' + (q.type === 'rating' ? '1 to 5' : 'written') + (q.required ? '' : ', optional') + ')</span></li>'; }).join('') + '</ol>' + res;
+    }
+    if (s.done) return info + '<div class="fb-box"><p><b>' + icon('check') + ' Thank you. Your survey is turned in.</b>' + (d.progress && d.progress.surveyCredit ? ' This session counts on your pathway.' : '') + '</p></div>';
+    if (!d.isLearner) return info + '<ol>' + qs.map(function (q) { return '<li>' + esc(q.prompt) + '</li>'; }).join('') + '</ol>';
+    return info + '<form class="survey-form" data-id="' + esc(it.id) + '">' +
+      '<fieldset class="quiz-q"><legend>How did you take this session?</legend><label class="check"><input type="radio" name="attended" value="Live" required> I joined the live session</label>' +
+        '<label class="check"><input type="radio" name="attended" value="Recording"> I watched the recording</label></fieldset>' +
+      qs.map(function (q, i) {
+        var name = 'sv_' + q.id;
+        var inp = q.type === 'rating' ? '<div class="rating-row">' + [1, 2, 3, 4, 5].map(function (n) { return '<label class="check"><input type="radio" name="' + name + '" value="' + n + '"' + (q.required && n === 1 ? ' required' : '') + '> ' + n + '</label>'; }).join('') + '<span class="muted small">1 = not at all · 5 = very</span></div>'
+          : '<textarea name="' + name + '" rows="3" maxlength="2000" aria-label="Your answer"' + (q.required ? ' required' : '') + '></textarea>';
+        return '<fieldset class="quiz-q"><legend>' + (i + 1) + '. ' + esc(q.prompt) + (q.required ? '' : ' <span class="muted small">(optional)</span>') + '</legend>' + inp + '</fieldset>';
+      }).join('') + '<p class="form-error"></p><button class="btn btn-primary" type="submit">Turn in the survey</button></form>';
   }
 
   /* ---------------- Assignments (and the review dashboard) ---------------- */
@@ -15268,6 +15870,9 @@ window.HELP_TOPICS = [
       '<label>Short description<input name="details" maxlength="2000" value="' + esc(it.details || '') + '"></label>' +
       '<div data-for="Quiz"><fieldset class="quiz-pick"><legend>Questions from the question bank</legend>' + (bankHtml || '<p class="muted small">Add questions on Settings › Quiz question bank first.</p>') + '</fieldset>' +
         '<label>Attempts allowed<input name="attempts" type="number" min="1" max="10" value="' + esc(it.attempts || 1) + '"></label></div>' +
+      '<div data-for="Survey"><label>Questions, one per line. Start a line with <b>Rate:</b> for a 1 to 5 rating; end it with <b>(optional)</b> if people may skip it. Everyone is also asked whether they joined live or watched the recording.' +
+        '<textarea name="surveyQs" rows="6">' + esc((it.surveyQuestions || []).map(function (q) { return (q.type === 'rating' ? 'Rate: ' : '') + q.prompt + (q.required ? '' : ' (optional)'); }).join('\n')) + '</textarea></label>' +
+        '<p class="small muted">Leave it blank for the standard questions. Turning the survey in counts the session on the person’s pathway (Settings tab, SURVEY_CREDIT).</p></div>' +
       '<div data-for="Assignment"><fieldset><legend>People can turn in</legend>' + ['text', 'link', 'file'].map(function (t) { return '<label class="check"><input type="checkbox" name="st" value="' + t + '"' + ((it.submissionTypes || []).indexOf(t) > -1 ? ' checked' : '') + '> ' + { text: 'A written response', link: 'A link', file: 'A file upload' }[t] + '</label>'; }).join('') + '</fieldset></div>' +
       '<div data-for="Assignment Discussion"><div class="two"><label>Grading<select name="grading">' + opt('complete', 'Complete / incomplete', it.grading) + opt('points', 'Points', it.grading) + opt('none', 'Not graded', it.grading) + '</select></label>' +
         '<label>Points<input name="points" type="number" min="0" max="1000" value="' + esc(it.points || '') + '"></label></div>' +
@@ -15279,7 +15884,7 @@ window.HELP_TOPICS = [
       '<p class="form-error" id="itemError"></p><div class="dialog-actions">' + (item ? '<button class="btn btn-ghost" type="button" id="itemRemove">Remove</button>' : '') + '<button class="btn btn-ghost" type="button" data-act="dlg-close">Cancel</button><button class="btn btn-primary" type="submit">' + (item ? 'Save' : 'Add') + '</button></div></form>');
     var f = document.getElementById('itemForm');
     bindRte(f);
-    var reqs = { Page: ['', 'view', 'mark_done'], Resource: ['', 'view', 'mark_done'], Video: ['', 'view', 'mark_done'], Slides: ['', 'view', 'mark_done'], Discussion: ['contribute', '', 'view'], Assignment: ['submit', 'min_score', ''], Quiz: ['submit', 'min_score', ''] };
+    var reqs = { Page: ['', 'view', 'mark_done'], Resource: ['', 'view', 'mark_done'], Video: ['', 'view', 'mark_done'], Slides: ['', 'view', 'mark_done'], Discussion: ['contribute', '', 'view'], Assignment: ['submit', 'min_score', ''], Quiz: ['submit', 'min_score', ''], Survey: ['submit'] };
     var sync = function () {
       var t = f.elements.type.value;
       Array.prototype.forEach.call(f.querySelectorAll('[data-for]'), function (el) { el.hidden = el.dataset.for.split(' ').indexOf(t) === -1; });
@@ -15320,6 +15925,10 @@ window.HELP_TOPICS = [
         requirement: f.elements.requirement.value, minScore: f.elements.minScore.value, grading: f.elements.grading.value, points: f.elements.points.value, rubricId: f.elements.rubricId.value,
         attempts: f.elements.attempts.value, fileId: f.elements.fileId.value, fileName: f.elements.fileName.value,
         quizQuestions: Array.prototype.map.call(f.querySelectorAll('[name=qq]:checked'), function (x) { return x.value; }),
+        surveyQuestions: t === 'Survey' ? f.elements.surveyQs.value.split(/\n/).map(function (line) {
+          line = line.trim(); var rate = /^rate:\s*/i.test(line), opt = /\(optional\)\s*$/i.test(line);
+          return { type: rate ? 'rating' : 'text', prompt: line.replace(/^rate:\s*/i, '').replace(/\s*\(optional\)\s*$/i, ''), required: !opt };
+        }).filter(function (q) { return q.prompt; }) : undefined,
         submissionTypes: Array.prototype.map.call(f.querySelectorAll('[name=st]:checked'), function (x) { return x.value; }) };
       api('saveItem', CW.code, out).then(function (d) { T.closeDlg(); took(d); T.toast(item ? 'Saved.' : 'Added.'); }, function (x) { btn.disabled = false; document.getElementById('itemError').textContent = x.message || String(x); });
     });
@@ -15470,6 +16079,21 @@ window.HELP_TOPICS = [
         CW.quizResult = Object.assign({ itemId: qf.dataset.id }, nd.quizResult); CW.quiz = null; took(nd); T.toast('Quiz submitted.');
       }, function (x) { btn.disabled = false; qf.querySelector('.form-error').textContent = x.message || String(x); });
     });
+    var svf = root.querySelector('form.survey-form');
+    if (svf) svf.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var it = itemById(svf.dataset.id), answers = {}, att = svf.querySelector('[name="attended"]:checked');
+      (it.surveyQuestions || []).forEach(function (q) {
+        var name = 'sv_' + q.id;
+        if (q.type === 'rating') { var c = svf.querySelector('[name="' + name + '"]:checked'); answers[q.id] = c ? c.value : ''; }
+        else answers[q.id] = svf.elements[name] ? svf.elements[name].value : '';
+      });
+      var btn = svf.querySelector('[type=submit]'); btn.disabled = true;
+      api('submitSurvey', d.code, svf.dataset.id, answers, att ? att.value : '').then(function (nd) {
+        took(nd); T.toast(nd.surveyResult && nd.surveyResult.credited ? 'Thank you. This session now counts on your pathway.' : 'Thank you. Your survey is turned in.');
+        if (nd.surveyResult && nd.surveyResult.credited) api('getAppData').then(T.load, function () {}); // the pathway, badges, and hours show the credit
+      }, function (x) { btn.disabled = false; svf.querySelector('.form-error').textContent = x.message || String(x); });
+    });
     var sf = root.querySelector('#cwSetForm');
     if (sf) sf.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -15534,6 +16158,7 @@ window.HELP_TOPICS = [
         api('saveItem', d.code, Object.assign({}, pi, { published: !pi.published, quizQuestions: pi.questionIds || [] })).then(function (nd) { took(nd); T.toast(pi.published ? 'Unpublished.' : 'Published.'); }, T.fail); return true;
       case 'cw-item-edit': openItemEditor(itemById(id)); return true;
       case 'cw-add-item': openItemEditor(null, el.dataset.mod, el.dataset.type); return true;
+      case 'cw-survey-add': el.disabled = true; api('addSessionSurvey', d.code).then(function (nd) { if (nd && nd.sessions) { CW.data = null; fetch(); } else took(nd); T.toast('Session survey added. It opens on the session date.'); }, function (x) { el.disabled = false; T.fail(x); }); return true;
       case 'cw-done': api('markItemDone', d.code, id).then(function (nd) { took(nd); T.toast('Marked done.'); }, T.fail); return true;
       case 'cw-file': download(el.dataset.file); return true;
       case 'cw-audio': playAudio(el.dataset.file, el); return true;
