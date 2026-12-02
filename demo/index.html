@@ -630,6 +630,7 @@
   .y1-summary { cursor: pointer; padding: 4px 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
   .phone-fold > summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
   .cal-add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .view-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
   .nowrap { white-space: nowrap; }
   /* ---------- Pathway: phases, pipeline, events, badges, hours ---------- */
   .ph-0 { --c: #5F6A86; --t: #EEF1F7; --f: #A9B3CB; }
@@ -1321,6 +1322,9 @@ window.PUBLIC_DEMO = true; window.PUBLIC_DEMO_LIVE_URL = "https://script.google.
     if (typeof v !== 'string') return v;
     if (v.charAt(0) === "'") return v.slice(1);
     if (v.charAt(0) === '=') return { formula: v };
+    // Like Sheets, a bare clock time becomes a time-of-day value (the 1899-12-30 date).
+    var t = v.match(/^\s*(\d{1,2}):(\d{2})\s*$/);
+    if (t && +t[1] < 24) return new Date(1899, 11, 30, +t[1], +t[2]);
     return v;
   }
   function Range(sheet, r, c, nr, nc) { this.s = sheet; this.r = r; this.c = c; this.nr = nr; this.nc = nc; }
@@ -1565,17 +1569,17 @@ var SEED = {
   // phase (saved on the first), required to be finished by the last.
   phases: [
     { level: 1, name: 'Onboarding', starts: '2027-03-01', ends: '2027-08-31', hours: '', electedMin: 0, choice: '',
-      window: 'Point of hire (before July 1) through the summer welcome reception', badge: 'Onboarding Completion Badge',
-      description: 'ALEs 1, 2, 3, 5, 6, and 8 (board relations, the DESE portal, communicating the vision, and listening tours), the DISC and EQ assessment, and the in-person Leveraging Your Behavioral Style debrief (ALE 19, an L90+ of 2.5 hours) on the summer welcome reception day. School Finance 101 is part of onboarding until its timing is set.' },
+      window: 'Point of hire (before July 1) through August 2027 (last onboarding session August 4)', badge: 'Onboarding Completion Badge',
+      description: 'Authentic Learning Experiences (ALEs) 1, 2, 3, 5, 6, and 8 (board relations, the DESE portal, communicating the vision, and listening tours), the DISC and EQ assessment, and the in-person Leveraging Your Behavioral Style debrief (ALE 19, an L90+ of 2.5 hours) on the summer welcome reception day. School Finance 101 is part of onboarding until its timing is set.' },
     { level: 2, name: 'Year 1', starts: '2027-09-01', ends: '2028-07-30', hours: '', electedMin: 0, choice: '',
       window: 'September 1 to July 30', badge: 'Year 1 Completion Badge',
-      description: 'The New Superintendent Finance Academy (27.5 hours), ALEs 4, 12, and 15 (conflict with the board, leading your team, and onboarding new board members), a peer superintendent mentor (10 hours), and a coach (15 to 20 hours) who may stay with you through Year 3. Every year: 4 or more regional meetings and at least one conference.' },
+      description: 'The New Finance Academy (27.5 hours), Authentic Learning Experiences (ALEs) 4, 12, and 15 (conflict with the board, leading your team, and onboarding new board members), a peer superintendent mentor (10 hours), and a coach (15 to 20 hours) who may stay with you through Year 3. Every year: 4 or more regional meetings and at least one conference.' },
     { level: 3, name: 'Year 2', starts: '2028-09-01', ends: '2029-07-30', hours: '', electedMin: 0, choice: 'span',
       window: 'September 1 to July 30', badge: 'Year 2 Completion Badge',
-      description: 'Choose your path for Years 2 and 3: the Core Learning Path (ALEs 7, 9, 10, 11, 13, 14, 16, 17, and 18 plus standalone sessions to match the Academy’s 33 hours) or the Superintendent Leadership Academy, which builds the ALE content in. Coaching continues at 15 hours, with regional meetings and a conference.' },
+      description: 'Choose your path for Years 2 and 3: the Core Learning Path (Authentic Learning Experiences (ALEs) 7, 9, 10, 11, 13, 14, 16, 17, and 18 plus standalone sessions to match the Academy’s 33 hours) or the Superintendent Leadership Academy, which builds the ALE content in. Coaching continues at 15 to 20 hours, with regional meetings and a conference.' },
     { level: 4, name: 'Year 3', starts: '2029-09-01', ends: '2030-07-30', hours: '', electedMin: 0, choice: 'span',
       window: 'September 1 to July 30', badge: 'Year 3 Completion Badge',
-      description: 'Finish the path you chose in Year 2. Coaching continues at 15 hours, with regional meetings and a conference. Finishing Year 3 earns the Year 3 Completion Badge and the MASA/TQC Pathway Certificate of Completion.' }
+      description: 'Finish the path you chose in Year 2. Coaching continues at 15 to 20 hours, with regional meetings and a conference. Finishing Year 3 earns the Year 3 Completion Badge and the MASA/TQC Pathway Certificate of Completion.' }
   ],
 
   // Years 2 and 3 paths. hoursRequired = hours the path's finished sessions must reach (blank = every session in it).
@@ -1613,21 +1617,21 @@ var SEED = {
   //       assessment, credited by an admin) | support (counts from logged hours: coaching, mentoring, meetings, conferences).
   courses: [
     // Onboarding: point of hire through the summer welcome reception.
-    { code: 'BRD 101', ale: 1, phase: 1, standard: 4, competencies: 'LC 24', eval: '4d', title: 'School Board Relations 101', format: 'SuperSprint', status: 'Required', window: 'Point of hire to July 1', series: 'BOARD', kind: 'session', modality: 'Virtual',
+    { code: 'BRD 101', ale: 1, phase: 1, standard: 4, competencies: 'LC 24', eval: '4d', title: 'School Board Relations 101', format: 'SuperSprint', status: 'Required', window: 'May 2027', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Builds a positive, professional relationship with the school board', evidence: 'Plan for formal and informal board communication' },
-    { code: 'BRD 102', ale: 2, phase: 1, standard: 4, competencies: 'LC 24, 11', eval: '4d, 3a', title: 'Ensuring a Successful First Board of Education Meeting', format: 'SuperSprint', status: 'Required', window: 'Point of hire to July 1', series: 'BOARD', kind: 'session', modality: 'Virtual',
+    { code: 'BRD 102', ale: 2, phase: 1, standard: 4, competencies: 'LC 24, 11', eval: '4d, 3a', title: 'Ensuring a Successful First Board of Education Meeting', format: 'SuperSprint', status: 'Required', window: 'May 2027', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Prepares and leads a successful first board of education meeting', evidence: 'First-meeting agenda and preparation checklist' },
-    { code: 'BRD 104', ale: 3, phase: 1, standard: 4, competencies: 'LC 24, 1', eval: '4d, 1a', title: 'Planning a Board of Education Workshop', format: 'Leadership 90', status: 'Required', window: 'Point of hire to July 1', series: 'BOARD', kind: 'session', modality: 'Virtual',
+    { code: 'BRD 104', ale: 3, phase: 1, standard: 4, competencies: 'LC 24, 1', eval: '4d, 1a', title: 'Planning a Board of Education Workshop', format: 'Leadership 90', status: 'Required', window: 'August 2027', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Plans a board workshop that builds a high-functioning governance team', evidence: 'Board workshop plan and norms' },
-    { code: 'BRD 103', ale: 4, phase: 2, standard: 4, competencies: 'LC 24, 25', eval: '4d, 5d', title: 'Navigating Difficult Conversations and Conflict with the Board', format: 'Leadership 90', status: 'Required', window: 'Year 1', series: 'BOARD', kind: 'session', modality: 'Virtual',
+    { code: 'BRD 103', ale: 4, phase: 2, standard: 4, competencies: 'LC 24, 25', eval: '4d, 5d', title: 'Navigating Difficult Conversations and Conflict with the Board', format: 'Leadership 90', status: 'Required', window: 'September 2027', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Navigates difficult conversations and conflict with the board professionally', evidence: 'A conflict-navigation plan for one real scenario' },
-    { code: 'MGT 101', ale: 5, phase: 1, standard: 3, competencies: 'LC 15', eval: '3b', title: 'DESE Portal', format: 'Leadership 90', status: 'Required', window: 'June', series: 'MGTOPS', kind: 'session', modality: 'In person at MASA',
+    { code: 'MGT 101', ale: 5, phase: 1, standard: 3, competencies: 'LC 15', eval: '3b', title: 'DESE Portal', format: 'Leadership 90', status: 'Required', window: 'July 2027', series: 'MGTOPS', kind: 'session', modality: 'In person at MASA',
       indicator: 'Meets DESE submission requirements and deadlines through the portal', evidence: 'A first-year DESE submission calendar' },
-    { code: 'REL 101', ale: 8, phase: 1, standard: 4, competencies: 'LC 22, 2, 20', eval: '4e, 1b, 4b', title: 'Active Listening for Superintendents: Listening Tours', format: 'SuperSprint', status: 'Required', window: 'Point of hire to July 1', series: 'RELATE', kind: 'session', modality: 'Virtual',
+    { code: 'REL 101', ale: 8, phase: 1, standard: 4, competencies: 'LC 22, 2, 20', eval: '4e, 1b, 4b', title: 'Active Listening for Superintendents: Listening Tours', format: 'SuperSprint', status: 'Required', window: 'June 2027', series: 'RELATE', kind: 'session', modality: 'Virtual',
       indicator: 'Plans listening tours with staff, students, families, and the community, including student listening sessions that build relationships with students', evidence: 'Listening-tour plan and summary of themes' },
     { code: 'ASM 101', phase: 1, standard: 5, competencies: 'LC 28', eval: '5b', title: 'DISC and EQ Assessment', format: 'Assessment', hours: '', status: 'Required', window: 'Before the welcome reception (makeup deadline August 1)', series: 'GROWTH', kind: 'external', modality: 'Online',
       indicator: 'Completes the DISC and EQ assessment before the welcome reception debrief; TQC prepares the individual report', evidence: 'Completed assessment report' },
-    { code: 'ASM 102', ale: 19, phase: 1, standard: 5, competencies: 'LC 28, 21', eval: '5b, 4c', title: 'Leveraging and Adapting Your Behavioral Style: Post DISC Assessment Session', format: 'L90+', hours: 2.5, status: 'Required', window: 'Summer welcome reception day (July); makeup by August 1', series: 'GROWTH', kind: 'session', modality: 'In person (three breakout groups); online makeup',
+    { code: 'ASM 102', ale: 19, phase: 1, standard: 5, competencies: 'LC 28, 21', eval: '5b, 4c', title: 'Leveraging and Adapting Your Behavioral Style: Post DISC Assessment Session', format: 'L90+', hours: 2.5, status: 'Required', window: 'June 15, 2027 (welcome reception); make-up by August 1, 2027', series: 'GROWTH', kind: 'session', modality: 'In person (three breakout groups); online makeup',
       indicator: 'Uses DISC and EQ results to leverage strengths and adapt behavioral style with staff and the board', evidence: 'Your individual report and growth-plan notes from the group debrief' },
     { code: 'EVT 101', phase: 1, standard: 5, competencies: 'LC 27', eval: '5a', title: 'Summer Welcome Reception for New Superintendents', format: 'Event', hours: '', status: 'Required', window: 'July', series: 'GROWTH', kind: 'external', modality: 'In person', provider: 'MASA',
       indicator: 'Builds a professional network with colleagues and MASA leadership', evidence: 'Attendance' },
@@ -1635,19 +1639,19 @@ var SEED = {
       indicator: 'Builds working finance language and a set of questions to guide conversations with a bookkeeper or CFO, or your own discovery', evidence: 'Your finance questions for the year' },
 
     // Year 1: the New Superintendent Finance Academy, three ALEs, mentor, coach, and participation.
-    { code: 'FIN 101', phase: 2, standard: 3, competencies: 'LC 16, 17', eval: '3c', title: 'New Superintendent Finance Academy (setting the tax rate built in)', format: 'Academy', hours: 27.5, status: 'Required', window: 'August to June', kind: 'external', modality: 'In person at MASA', provider: 'MASA',
+    { code: 'FIN 101', phase: 2, standard: 3, competencies: 'LC 16, 17', eval: '3c', title: 'New Finance Academy', format: 'Academy', hours: 27.5, status: 'Required', window: 'August to June', kind: 'external', modality: 'In person at MASA', provider: 'MASA',
       indicator: 'Manages fiscal resources, including setting the tax rate, to support district goals', evidence: 'Academy completion (attendance rate)' },
-    { code: 'VIS 101', ale: 6, phase: 1, standard: 1, competencies: 'LC 2', eval: '1b', title: 'Communication for Success: Driving Vision', format: 'Leadership 90', status: 'Required', window: 'Point of hire to July 1', series: 'VISION', kind: 'session', modality: 'Virtual',
+    { code: 'VIS 101', ale: 6, phase: 1, standard: 1, competencies: 'LC 2', eval: '1b', title: 'Communication for Success: Driving Vision', format: 'Leadership 90', status: 'Required', window: 'May 2027', series: 'VISION', kind: 'session', modality: 'Virtual',
       indicator: 'Communicates the vision, mission, and goals to every stakeholder group', evidence: 'A communication plan for the district vision' },
-    { code: 'INS 205', ale: 7, option: 'CORE', standard: 1, competencies: 'LC 3, 8', eval: '1c, 2d', title: 'APR: Understanding Yours (State’s Accountability System)', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', series: 'VISION', kind: 'session', modality: 'Virtual or in person at MASA',
+    { code: 'INS 205', ale: 7, option: 'CORE', standard: 1, competencies: 'LC 3, 8', eval: '1c, 2d', title: 'APR: Understanding Yours (State’s Accountability System)', format: 'Leadership 90', status: 'Choice', window: 'July 2027 (open to Year 2 superintendents in 2027-28)', series: 'VISION', kind: 'session', modality: 'Virtual or in person at MASA',
       indicator: 'Uses the APR and other district data to evaluate progress on the vision and goals', evidence: 'APR review and improvement targets' },
-    { code: 'VIS 102', ale: 13, option: 'CORE', standard: 1, competencies: 'LC 1, 32', eval: '1a, 5c', title: 'Strategic Planning: Why, What, and How', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', series: 'VISION', kind: 'session', modality: 'Virtual',
+    { code: 'VIS 102', ale: 13, option: 'CORE', standard: 1, competencies: 'LC 1, 32', eval: '1a, 5c', title: 'Strategic Planning: Why, What, and How', format: 'Leadership 90', status: 'Choice', window: 'July 2027', series: 'VISION', kind: 'session', modality: 'Virtual',
       indicator: 'Develops a strategic plan with measurable goals and leads improvement through it', evidence: 'Strategic plan outline with leading and lagging indicators' },
-    { code: 'CNF 101', ale: 15, phase: 2, standard: 4, competencies: 'LC 24', eval: '4d', title: 'Onboarding New Board Members', format: 'SuperSprint', status: 'Required', window: 'Spring (after board elections)', series: 'BOARD', kind: 'session', modality: 'Virtual',
+    { code: 'CNF 101', ale: 15, phase: 2, standard: 4, competencies: 'LC 24', eval: '4d', title: 'Onboarding New Board Members', format: 'SuperSprint', status: 'Required', window: 'February 2027 and February 2028', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Plans how to onboard newly elected board members', evidence: 'Board member onboarding plan' },
-    { code: 'MEN 101', phase: 2, standard: 5, competencies: 'LC 27, 29', title: 'Mentoring: Active Peer Superintendent', format: 'Mentoring', hours: 10, status: 'Required', window: 'All year', kind: 'support', category: 'Mentoring', modality: 'One-on-one',
+    { code: 'MEN 101', phase: 2, standard: 5, competencies: 'LC 27, 29', title: 'Mentor support (10 hours)', format: 'Mentoring', hours: 10, status: 'Required', window: 'All year', kind: 'support', category: 'Mentoring', modality: 'One-on-one',
       indicator: 'Meets regularly with an assigned peer superintendent mentor (10 hours), connecting the work to the ALEs', evidence: 'Logged mentoring hours' },
-    { code: 'COA 101', phase: 2, standard: 5, competencies: 'LC 28, 29', title: 'Coaching (Year 1)', format: 'Coaching', hours: 15, status: 'Required', window: 'All year', kind: 'support', category: 'Coaching', modality: 'One-on-one',
+    { code: 'COA 101', phase: 2, standard: 5, competencies: 'LC 28, 29', title: 'Coach support (15 to 20 hours)', format: 'Coaching', hours: 15, hoursRange: '15 to 20', status: 'Required', window: 'All year', kind: 'support', category: 'Coaching', modality: 'One-on-one',
       indicator: 'Works with a coach on the growth plan (15 to 20 hours), connecting the work to the ALEs; the coach may continue through Year 3', evidence: 'Logged coaching hours' },
     { code: 'REG 101', phase: 2, standard: 5, competencies: 'LC 27', eval: '5a', title: 'Regional Meetings (Year 1)', format: 'Meeting', hours: '', count: 4, status: 'Required', window: 'All year', kind: 'support', category: 'Regional Meetings', modality: 'In person',
       indicator: 'Attends 4 or more regional meetings this year', evidence: 'Logged regional meetings' },
@@ -1663,21 +1667,21 @@ var SEED = {
       indicator: 'Anticipates how pending legislation affects the district', evidence: 'Notes for a board legislative update' },
 
     // Years 2 and 3: the Core Learning Path. The nine ALEs (Choice: part of the path) any time across both years.
-    { code: 'INS 201', ale: 9, option: 'CORE', standard: 2, competencies: 'LC 4, 9', eval: '2a, 2e', title: 'Instructional Leaders: Academic Council', format: 'SuperSprint', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'INSTR', modality: 'Virtual',
+    { code: 'INS 201', ale: 9, option: 'CORE', standard: 2, competencies: 'LC 4, 9', eval: '2a, 2e', title: 'Instructional Leaders: Academic Council', format: 'SuperSprint', status: 'Choice', window: 'October 2027', kind: 'session', series: 'INSTR', modality: 'Virtual',
       indicator: 'Leads an academic council that aligns curriculum and builds a culture of professional learning', evidence: 'Academic council charter and agenda' },
-    { code: 'INS 203', ale: 10, instructors: 'demo.coach@example.org', option: 'CORE', standard: 2, competencies: 'LC 5, 7, 8', eval: '2b, 2c, 2d', title: 'Instructional Leaders: Cycles', format: 'SuperSprint', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'INSTR', modality: 'Virtual',
+    { code: 'INS 203', ale: 10, instructors: 'demo.coach@example.org', option: 'CORE', standard: 2, competencies: 'LC 5, 7, 8', eval: '2b, 2c, 2d', title: 'Instructional Leaders: Cycles', format: 'SuperSprint', status: 'Choice', window: 'October 2027', kind: 'session', series: 'INSTR', modality: 'Virtual',
       indicator: 'Sets cycles for reviewing curriculum, instructional practice, and student data from formative, benchmark, and summative assessments', evidence: 'A multi-year curriculum review cycle' },
-    { code: 'INS 202', ale: 11, option: 'CORE', standard: 3, competencies: 'LC 11, 16, 17', eval: '3a, 3c', title: 'Alignment for Efficiency and Accountability', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
+    { code: 'INS 202', ale: 11, option: 'CORE', standard: 3, competencies: 'LC 11, 16, 17', eval: '3a, 3c', title: 'Alignment for Efficiency and Accountability', format: 'Leadership 90', status: 'Choice', window: 'September 2027', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
       indicator: 'Aligns policies, procedures, and resources to district goals for efficiency and accountability', evidence: 'An alignment map of reports, committees, and budget lines to district goals' },
-    { code: 'INS 204', ale: 12, phase: 2, standard: 4, competencies: 'LC 21, 32', eval: '4c, 5c', title: 'Leading Your Team', format: 'Leadership 90', status: 'Required', window: 'Year 1', kind: 'session', series: 'RELATE', modality: 'Virtual',
+    { code: 'INS 204', ale: 12, phase: 2, standard: 4, competencies: 'LC 21, 32', eval: '4c, 5c', title: 'Leading Your Team', format: 'Leadership 90', status: 'Required', window: 'September 2027', kind: 'session', series: 'RELATE', modality: 'Virtual',
       indicator: 'Builds positive relationships with the leadership team and leads it through change', evidence: 'Leadership team norms and meeting structure' },
-    { code: 'MGT 201', ale: 14, option: 'CORE', standard: 3, competencies: 'LC 12, 6', eval: '3d, 3e', title: 'Onboarding, Orienting, and Retaining', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
+    { code: 'MGT 201', ale: 14, option: 'CORE', standard: 3, competencies: 'LC 12, 6', eval: '3d, 3e', title: 'Onboarding, Orienting, and Retaining', format: 'Leadership 90', status: 'Choice', window: 'December 2027', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
       indicator: 'Builds systems to recruit, onboard, orient, evaluate (with the state-approved educator evaluation system), and retain effective staff', evidence: 'Staff onboarding and retention plan' },
-    { code: 'MGT 202', ale: 16, option: 'CORE', standard: 3, competencies: 'LC 10, 19', eval: '3f, 4a', title: 'Maintaining Facilities', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
+    { code: 'MGT 202', ale: 16, option: 'CORE', standard: 3, competencies: 'LC 10, 19', eval: '3f, 4a', title: 'Maintaining Facilities', format: 'Leadership 90', status: 'Choice', window: 'January 2028', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
       indicator: 'Oversees the planning and management of safe, healthy facilities and grounds that support the well-being of each student', evidence: 'Facility needs assessment' },
-    { code: 'MGT 203', ale: 17, option: 'CORE', standard: 1, competencies: 'LC 1, 16, 17', eval: '1a, 3c', title: 'Introduction to Short and Long Range Planning', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
+    { code: 'MGT 203', ale: 17, option: 'CORE', standard: 1, competencies: 'LC 1, 16, 17', eval: '1a, 3c', title: 'Introduction to Short and Long Range Planning', format: 'Leadership 90', status: 'Choice', window: 'January 2028', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
       indicator: 'Plans fiscal and non-fiscal resources for the short and long term toward measurable goals', evidence: 'Five-year forecast and capital plan' },
-    { code: 'MGT 204', ale: 18, option: 'CORE', standard: 4, competencies: 'LC 22, 2', eval: '4e, 1b', title: 'Growing Awareness and Support: Focus Groups', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'RELATE', modality: 'Virtual',
+    { code: 'MGT 204', ale: 18, option: 'CORE', standard: 4, competencies: 'LC 22, 2', eval: '4e, 1b', title: 'Growing Awareness and Support with Stakeholders', format: 'Leadership 90', status: 'Choice', window: 'January 2028', kind: 'session', series: 'RELATE', modality: 'Virtual',
       indicator: 'Facilitates focus groups that build understanding and support in the community', evidence: 'Focus group protocol and summary' },
     // Standalone sessions (Elected: choose from the menu until the path reaches 33 hours). Samples until the team designs them.
     { code: 'OPN 201', option: 'CORE', standard: 5, competencies: 'LC 26, 28, 31', title: 'Leadership Book Study (cohort)', format: 'Book study', hours: 6, status: 'Elected', window: 'Winter', kind: 'external', modality: 'Virtual cohort', provider: 'The Quality Coach (sample standalone session)',
@@ -1691,16 +1695,16 @@ var SEED = {
     { code: 'OPN 302', option: 'CORE', standard: 5, competencies: 'LC 27, 29', title: 'Mentoring the Next New Superintendent', format: 'SuperSprint', status: 'Elected', window: 'Spring', kind: 'session', modality: 'Virtual', provider: 'The Quality Coach (sample standalone session)',
       indicator: 'Prepares to mentor a newly hired superintendent (a bridge toward Pathway 3)', evidence: 'Mentoring plan' },
     // The Academy path: one 33-hour event that counts for the nine ALEs (their indicators are listed with it).
-    { code: 'ACA 201', option: 'SLU', standard: 5, competencies: 'LC 26, 27, 31', eval: '1a, 1b, 1c, 2a, 2b, 2c, 2d, 2e, 3a, 3c, 3d, 3e, 3f, 4a, 4e, 5c', title: 'Superintendent Leadership Academy (Saint Louis University)', format: 'Academy', hours: 33, status: 'Choice', window: 'Years 2 and 3', kind: 'external', modality: 'Cohort', provider: 'Saint Louis University',
+    { code: 'ACA 201', option: 'SLU', standard: 5, competencies: 'LC 26, 27, 31', eval: '1a, 1b, 1c, 2a, 2b, 2c, 2d, 2e, 3a, 3c, 3d, 3e, 3f, 4a, 4e, 5c', title: 'Superintendent\'s Academy (alternate completion option)', format: 'Academy', hours: 33, status: 'Choice', window: 'Years 2 and 3', kind: 'external', modality: 'Cohort', provider: 'Saint Louis University',
       indicator: 'Completes the cohort leadership academy, with ALEs 7, 9, 10, 11, 13, 14, 16, 17, and 18 built in', evidence: 'Academy completion' },
     // Coaching and participation in Years 2 and 3.
-    { code: 'COA 201', phase: 3, standard: 5, competencies: 'LC 28, 29', title: 'Coaching (Year 2)', format: 'Coaching', hours: 15, status: 'Required', window: 'All year', kind: 'support', category: 'Coaching', modality: 'One-on-one',
+    { code: 'COA 201', phase: 3, standard: 5, competencies: 'LC 28, 29', title: 'Coaching (Year 2)', format: 'Coaching', hours: 15, hoursRange: '15 to 20', status: 'Required', window: 'All year', kind: 'support', category: 'Coaching', modality: 'One-on-one',
       indicator: 'Continues work with a coach (15 to 20 hours), connecting it to the ALEs', evidence: 'Logged coaching hours' },
     { code: 'REG 201', phase: 3, standard: 5, competencies: 'LC 27', eval: '5a', title: 'Regional Meetings (Year 2)', format: 'Meeting', hours: '', count: 4, status: 'Required', window: 'All year', kind: 'support', category: 'Regional Meetings', modality: 'In person',
       indicator: 'Attends 4 or more regional meetings this year', evidence: 'Logged regional meetings' },
     { code: 'CNF 202', phase: 3, standard: 5, competencies: 'LC 26, 27', eval: '5a', title: 'Conference (Year 2)', format: 'Conference', hours: '', count: 1, status: 'Required', window: 'Annual', kind: 'support', category: 'Conferences', modality: 'In person',
       indicator: 'Attends at least one conference this year: the Spring Conference, Fall Conference, AASA Conference, or Women in Leadership Summit', evidence: 'Logged conference' },
-    { code: 'COA 301', phase: 4, standard: 5, competencies: 'LC 28, 29', title: 'Coaching (Year 3)', format: 'Coaching', hours: 15, status: 'Required', window: 'All year', kind: 'support', category: 'Coaching', modality: 'One-on-one',
+    { code: 'COA 301', phase: 4, standard: 5, competencies: 'LC 28, 29', title: 'Coaching (Year 3)', format: 'Coaching', hours: 15, hoursRange: '15 to 20', status: 'Required', window: 'All year', kind: 'support', category: 'Coaching', modality: 'One-on-one',
       indicator: 'Continues work with a coach (15 to 20 hours), connecting it to the ALEs', evidence: 'Logged coaching hours' },
     { code: 'REG 301', phase: 4, standard: 5, competencies: 'LC 27', eval: '5a', title: 'Regional Meetings (Year 3)', format: 'Meeting', hours: '', count: 4, status: 'Required', window: 'All year', kind: 'support', category: 'Regional Meetings', modality: 'In person',
       indicator: 'Attends 4 or more regional meetings this year', evidence: 'Logged regional meetings' },
@@ -2011,9 +2015,9 @@ var HEADERS = {
   SUBS: ['Request ID', 'Email', 'Course Code', 'Evidence', 'Status', 'Requested On', 'Decided By', 'Decided On', 'Note'],
   COURSES: ['Code', 'Link', 'Course Title', 'Phase', 'Status', 'Format', 'Hours', 'Window', 'Option', 'Series', 'Kind', 'Category',
     'Standard #', 'DESE Competencies', 'Level', 'Indicator', 'Evidence', 'Modality', 'Provider', 'Minutes', 'Active', 'Session Date', 'Session Time', 'Instructor Emails', 'ALE', 'Eval Indicators', 'Count Required', 'Area', 'Source Code',
-    'Recording Link', 'Location', 'Designer', 'Facilitator', 'Registration Opens', 'Registration Closes', 'Plan Status', 'Planning Notes', 'Enroll To Take', 'Roadmap Workshops', 'Seat Limit', 'Design Status'],
+    'Recording Link', 'Location', 'Designer', 'Facilitator', 'Registration Opens', 'Registration Closes', 'Plan Status', 'Planning Notes', 'Enroll To Take', 'Roadmap Workshops', 'Seat Limit', 'Design Status', 'Hours Range'],
   SUPTS: ['Name', 'Email', 'District', 'Title', 'Start Date', 'Year 1 Starts', 'Coach', 'Mentor', 'Current Level', 'Courses Completed', 'Active',
-    'Evaluation System', 'Local Evaluation Name', 'Evaluation File', 'Certificate Awarded', 'Coach Email', 'Mentor Email'],
+    'Evaluation System', 'Local Evaluation Name', 'Evaluation File', 'Certificate Awarded', 'Coach Email', 'Mentor Email', 'Participation'],
   PROGRESS: ['Email', 'Course Code', 'Status', 'Completion %', 'Completed On', 'Source', 'Updated', 'Note'],
   ALIGN: ['System', 'Superintendent Email', 'Standard #', 'Evaluation Area', 'Notes'],
   ACCOUNTS: ['Email', 'Name', 'Role', 'Active', 'Created', 'Last Sign-in', 'Password Hash', 'Salt', 'Setup Code Hash', 'Setup Expires', 'Sessions Valid After', 'Setup Kind', 'Calendar Key'],
@@ -2194,7 +2198,7 @@ function buildAppData_() {
 
   return {
     viewer: { email: viewer.email, isAdmin: viewer.isAdmin, isVisitor: isVisitor, name: (me && me.Name) || viewer.name || '', isDemoLogin: !!(SESSION_ && SESSION_.demoFor), business: businessViewer_(viewer),
-      isSandbox: !!viewer.sandboxRole, demoRole: viewer.sandboxRole || (isVisitor ? (viewer.demoRole || 'admin') : ''),
+      isSandbox: !!viewer.sandboxRole, demoRole: viewer.sandboxRole || (isVisitor ? (viewer.demoRole || 'admin') : ''), dualView: dualViewState_(),
       canBrowse: viewer.isAdmin || (isVisitor ? viewer.demoRole !== 'sup' : supts.some(function (s) { return vis.rel[norm_(s.Email)] !== 'self'; })) },
     settings: publicSettings_(settings),
     tiers: getTiers_(),
@@ -2450,7 +2454,7 @@ function addSuperintendent(form) {
       'Start Date': /^\d{4}-\d{2}-\d{2}$/.test(String(form.startDate || '')) ? toSheetDate_(form.startDate) : '', 'Coach': form.coach || '',
       'Year 1 Starts': /^\d{4}-\d{2}-\d{2}$/.test(String(form.year1 || '')) ? toSheetDate_(form.year1) : '', 'Mentor': form.mentor || '',
       'Coach Email': validEmail_(form.coachEmail), 'Mentor Email': validEmail_(form.mentorEmail),
-      'Current Level': '', 'Courses Completed': '', 'Active': true
+      'Current Level': '', 'Courses Completed': '', 'Active': true, 'Participation': /sessions/i.test(String(form.participation || '')) ? 'Sessions only' : 'Pathway'
     });
     writeTable_(SHEETS.SUPTS, HEADERS.SUPTS, rows);
     updateSummaryColumns_([email]);
@@ -2694,14 +2698,15 @@ function getCoursesFresh_() {
         phase: Number(c.Phase) || 0, hours: c.Hours === '' || c.Hours === null || c.Hours === undefined ? null : Number(c.Hours),
         status: String(c.Status || 'Required'), window: String(c.Window || ''), option: String(c.Option || ''), series: String(c.Series || ''),
         kind: String(c.Kind || 'session'), category: String(c.Category || ''), modality: String(c.Modality || ''), provider: String(c.Provider || ''),
-        sessionDate: ymd_(c['Session Date']), sessionTime: String(c['Session Time'] || ''), instructors: emailList_(c['Instructor Emails']),
+        sessionDate: ymd_(c['Session Date']), sessionTime: clockText_(c['Session Time']), instructors: emailList_(c['Instructor Emails']),
         area: /^business$/i.test(String(c.Area || '').trim()) ? 'Business' : '', sourceCode: String(c['Source Code'] || ''),
         // The session recording (Zoom cloud recording, YouTube, Drive…) and the place, for people who take the course.
         // Planning fields (designer, facilitator, registration, plan status, notes) stay on the sheet: admins read them in getPdSchedule.
         recording: /^https:\/\/\S+$/i.test(String(c['Recording Link'] || '').trim()) ? String(c['Recording Link']).trim() : '', location: String(c.Location || ''),
         // Enroll To Take: people open the class (Zoom link, documents, survey) only after enrolling (Schedule.js).
         enrollToTake: isTrue_(c['Enroll To Take'], false), regOpens: ymd_(c['Registration Opens']), regCloses: ymd_(c['Registration Closes']),
-        times: sessionTimes_(c['Session Time']), seatLimit: Number(c['Seat Limit']) || 0,
+        times: sessionTimes_(clockText_(c['Session Time'])), seatLimit: Number(c['Seat Limit']) || 0, hoursRange: String(c['Hours Range'] || '').trim(),
+        where: whereOf_(c.Modality, c.Location).text, whereNote: whereOf_(c.Modality, c.Location).note,
         // Business courses: the Leadership Roadmap workshops a finished course counts toward (Roadmap Workshops, or by title).
         workshops: /^business$/i.test(String(c.Area || '').trim()) ? courseWorkshops_(c['Roadmap Workshops'], c['Course Title']) : []
       };
@@ -3150,7 +3155,16 @@ function cellValue_(v) {
  * app or the sign-in page can run as a spreadsheet formula (for example one that sends data to another site).
  */
 function safeCell_(v) {
-  return typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+  // A bare clock time ("11:30", "3:30 PM") would become a time-of-day number in Sheets: keep it as the text typed.
+  return typeof v === 'string' && (/^[=+\-@\t\r]/.test(v) || /^\s*\d{1,2}:\d{2}(:\d{2})?\s*([ap]\.?m\.?)?\s*$/i.test(v)) ? "'" + v : v;
+}
+/** A time cell back as text: Sheets may have stored "11:30" as a fraction of a day (read here as 0.48). */
+function clockText_(v) {
+  if (typeof v === 'number' && v > 0 && v < 1) {
+    var mins = Math.round(v * 1440 / 15) * 15, h = Math.floor(mins / 60) % 24, m = mins % 60;
+    return (h % 12 || 12) + ':' + (m < 10 ? '0' : '') + m;
+  }
+  return String(v === undefined || v === null ? '' : v);
 }
 
 /** True when a value about to be written already matches what the sheet holds. */
@@ -3601,9 +3615,17 @@ function getSeriesFresh_() {
 function year1Index_() {
   var def = ymd_(getSettings_().PATHWAY_YEAR1_START) || '2027-09-01';
   var out = { _default: def };
-  readTable_(SHEETS.SUPTS).forEach(function (s) { if (s.Email) out[norm_(s.Email)] = ymd_(s['Year 1 Starts']) || def; });
+  // Also carries who takes sessions only (Participation "Sessions only"): not on the pathway, picking the sessions they want.
+  out._sessionsOnly = {};
+  readTable_(SHEETS.SUPTS).forEach(function (s) {
+    if (!s.Email) return;
+    out[norm_(s.Email)] = ymd_(s['Year 1 Starts']) || def;
+    if (isSessionsOnly_(s)) out._sessionsOnly[norm_(s.Email)] = true;
+  });
   return out;
 }
+/** A Superintendents row whose Participation is "Sessions only" (blank or "Pathway": on the pathway). */
+function isSessionsOnly_(s) { return /sessions?\s*only/i.test(String((s && s.Participation) || '')); }
 function shiftYears_(ymd, years) {
   if (!ymd || !years) return ymd;
   var p = ymd.split('-');
@@ -3827,7 +3849,16 @@ function pathwayStatus_(email, ctx) {
   });
   var byCategory = {};
   logs.forEach(function (h) { byCategory[h.category] = round2_((byCategory[h.category] || 0) + h.hours); });
+  // Sessions only: every enroll-to-take session (any year) is open to them, beside whatever their phases list.
+  var sessionsOnly = !!(ctx.year1 && ctx.year1._sessionsOnly && ctx.year1._sessionsOnly[email]);
+  if (sessionsOnly) ctx.courses.forEach(function (c) {
+    if (events[c.code] || !c.enrollToTake || c.area === 'Business') return;
+    var p = prog[c.code] || {};
+    events[c.code] = { phase: c.phase || spanFirst || 3, done: !!p.completed, reported: p.pending ? 'Pending' : p.declined ? 'Declined' : '', percent: p.completed ? 100 : p.percent || 0,
+      loggedHours: null, loggedCount: null, source: p.source || '', manual: !!p.manual, completedOn: p.completedOn || '', sub: '', extra: true };
+  });
   return {
+    sessionsOnly: sessionsOnly,
     pipeline: pipeline, year1: year1, current: current, currentName: current ? (outPhases.filter(function (p) { return p.level === current; })[0] || {}).name : 'Before Onboarding',
     phases: outPhases, completedPhases: completedRun, complete: allComplete,
     hoursTotal: round2_(outPhases.reduce(function (a, p) { return a + p.hours.earned; }, 0)),
@@ -4198,7 +4229,7 @@ function courseRows_() {
       'Hours': hours, 'Window': c.window || '', 'Option': c.option || '', 'Series': c.series || '', 'Kind': c.kind, 'Category': c.category || '',
       'Standard #': c.standard, 'DESE Competencies': c.competencies, 'Level': c.phase || 3, 'Indicator': c.indicator, 'Evidence': c.evidence,
       'Modality': c.modality || '', 'Provider': c.provider || '', 'Minutes': hours !== '' ? Math.round(hours * 60) : '', 'Active': true,
-      'Instructor Emails': c.instructors || '', 'ALE': c.ale || '', 'Eval Indicators': c.eval || '', 'Count Required': c.count || '' };
+      'Instructor Emails': c.instructors || '', 'ALE': c.ale || '', 'Eval Indicators': c.eval || '', 'Count Required': c.count || '', 'Hours Range': c.hoursRange || '' };
     return HEADERS.COURSES.map(function (h) { return row[h] === undefined ? '' : row[h]; });
   });
 }
@@ -4274,7 +4305,7 @@ function pathwayUpToDate_() {
   return flags.SHARING_MODEL === '2026-11-people' && flags[PATHWAY_MODEL_PROP] === '2026-10' && flags.COURSE_FORMATS === '2026-10' && flags.OPTION_PHASES === '2026-11' && flags.CERT_COLUMN === '2026-11' &&
     flags.ACCESS_MODEL === '2026-11' && flags[STANDALONE_PROP] === '2026-11' &&
     flags[CLASS_PAGES_PROP] === '2026-11' && flags[ENROLLMENT_PROP] === '2026-11' && flags[TEACHING_PROP] === '2026-11' && flags[COURSES_V2_PROP] === '2026-11' && flags[CATALOG_PROP] === '2026-11-11' &&
-    flags[ALE_PROP] === '2026-11-12' && flags.SITE_NAME === '2026-11' && flags[PD_SCHEDULE_PROP] === PD_SCHEDULE_VERSION && flags[PD_SCHEDULE2_PROP] === PD_SCHEDULE2_VERSION;
+    flags[ALE_PROP] === '2026-11-12' && flags.SITE_NAME === '2026-11' && flags[PD_SCHEDULE_PROP] === PD_SCHEDULE_VERSION && flags[PD_SCHEDULE2_PROP] === PD_SCHEDULE2_VERSION && flags[DUAL_VIEW_PROP] === DUAL_VIEW_VERSION && flags[WORKBOOK_TEXT_PROP] === WORKBOOK_TEXT_VERSION && flags[EMAIL_MOVE_PROP] === EMAIL_MOVE_VERSION && flags[TBD_PROP] === TBD_VERSION;
 }
 
 /** Runs any one-time update that is due (before sign-in too: the sign-in page needs the Accounts tab). */
@@ -4290,7 +4321,7 @@ function ensurePathwayModel_() {
   if (props.getProperty(PATHWAY_MODEL_PROP) === '2026-10' && props.getProperty('COURSE_FORMATS') === '2026-10' && props.getProperty('OPTION_PHASES') === '2026-11' && props.getProperty('CERT_COLUMN') === '2026-11' &&
     props.getProperty('ACCESS_MODEL') === '2026-11' && props.getProperty(STANDALONE_PROP) === '2026-11' &&
     props.getProperty(CLASS_PAGES_PROP) === '2026-11' && props.getProperty(ENROLLMENT_PROP) === '2026-11' && props.getProperty(TEACHING_PROP) === '2026-11' && props.getProperty(COURSES_V2_PROP) === '2026-11' && props.getProperty(CATALOG_PROP) === '2026-11-11' &&
-    props.getProperty(ALE_PROP) === '2026-11-12' && props.getProperty('SITE_NAME') === '2026-11' && props.getProperty(PD_SCHEDULE_PROP) === PD_SCHEDULE_VERSION && props.getProperty(PD_SCHEDULE2_PROP) === PD_SCHEDULE2_VERSION) return [];
+    props.getProperty(ALE_PROP) === '2026-11-12' && props.getProperty('SITE_NAME') === '2026-11' && props.getProperty(PD_SCHEDULE_PROP) === PD_SCHEDULE_VERSION && props.getProperty(PD_SCHEDULE2_PROP) === PD_SCHEDULE2_VERSION && props.getProperty(DUAL_VIEW_PROP) === DUAL_VIEW_VERSION && props.getProperty(WORKBOOK_TEXT_PROP) === WORKBOOK_TEXT_VERSION && props.getProperty(EMAIL_MOVE_PROP) === EMAIL_MOVE_VERSION && props.getProperty(TBD_PROP) === TBD_VERSION) return [];
   var done = [];
   withLock_(function () {
     if (props.getProperty(PATHWAY_MODEL_PROP) === '2026-10') return;
@@ -4342,7 +4373,7 @@ function ensurePathwayModel_() {
     props.setProperty(PATHWAY_MODEL_PROP, '2026-10');
   });
   resetRequestMemo_(); // tabs may have been renamed, archived, or added
-  done = done.concat(moveToStandalone_()).concat(moveToClassPages_()).concat(moveToEnrollment_()).concat(moveToTeaching_()).concat(moveToCoursesV2_()).concat(moveToCatalog1111_()).concat(moveToAle1112_()).concat(moveToPdSchedule1201_()).concat(moveToPdSchedule1202_());
+  done = done.concat(moveToStandalone_()).concat(moveToClassPages_()).concat(moveToEnrollment_()).concat(moveToTeaching_()).concat(moveToCoursesV2_()).concat(moveToCatalog1111_()).concat(moveToAle1112_()).concat(moveToPdSchedule1201_()).concat(moveToPdSchedule1202_()).concat(moveToDualViews1202_()).concat(moveToWorkbookText1202_()).concat(moveToNewEmails1202_()).concat(moveToTbd1202_());
   renameSite_();
   if (done.length) log_('Pathway update', '', 'Moved to the New/Early Career Superintendent Pathway', done.join('; '));
   if (props.getProperty('COURSE_FORMATS') !== '2026-10') {
@@ -4666,6 +4697,7 @@ function appFunctions_() {
     submitSurvey: submitSurvey,
     getSurveyResults: getSurveyResults,
     getPdSchedule: getPdSchedule,
+    switchView: switchView,
     getBusinessPeople: getBusinessPeople,
     addBusinessPeople: addBusinessPeople,
     setBusinessCredit: setBusinessCredit,
@@ -5208,12 +5240,54 @@ function demoLoginFor_(email) {
   String(getSettings_().DEMO_LOGINS || '').split(/[;\n]+/).forEach(function (part) {
     var m = part.match(/^\s*(.*?)\s*<\s*([^<>\s]+@[^<>\s]+)\s*>\s*$/) || part.match(/^\s*()([^<>\s]+@[^<>\s]+)\s*$/);
     if (!m || hit || norm_(m[2]) !== email) return;
-    var local = email.split('@')[0].replace(/[^a-z0-9]/g, '') || 'user';
-    // A short fingerprint of the whole email keeps two logins (j.smith@a.org, jsmith@b.org) from sharing one sample person.
-    var tag = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email).slice(0, 3).map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join('');
-    hit = { name: m[1] || email, email: email, sample: 'demo.' + local + '.' + tag + '@example.org' };
+    hit = { name: m[1] || email, email: email, sample: demoSampleEmail_(email) };
   });
   return hit;
+}
+/** The sample superintendent address for one person (demo logins and the superintendent view). */
+function demoSampleEmail_(email) {
+  email = norm_(email);
+  var local = email.split('@')[0].replace(/[^a-z0-9]/g, '') || 'user';
+  // A short fingerprint of the whole email keeps two logins (j.smith@a.org, jsmith@b.org) from sharing one sample person.
+  var tag = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email).slice(0, 3).map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join('');
+  return 'demo.' + local + '.' + tag + '@example.org';
+}
+
+/*
+ * Two views for one person (Settings DUAL_VIEW_EMAILS): their own account (an administrator) and a superintendent view,
+ * a sample superintendent made for them (like a demo login: sample data only, never the real roster). They choose a view
+ * after signing in and can switch any time (switchView). The superintendent-view session carries viewOf = their own
+ * email and lasts as long as their account and that setting allow.
+ */
+function dualViewFor_(email) {
+  email = norm_(email);
+  if (!email || emailList_(getSettings_().DUAL_VIEW_EMAILS).indexOf(email) === -1) return null;
+  var u = findAccount_(email);
+  if (!u || !isTrue_(u.Active, true)) return null;
+  return { email: email, name: String(u.Name || '') || email, sample: demoSampleEmail_(email) };
+}
+/** Which view this session is in, for a person with both: 'admin' (their account) or 'superintendent'; '' otherwise. */
+function dualViewState_() {
+  if (!SESSION_) return '';
+  if (SESSION_.viewOf) return 'superintendent';
+  return dualViewFor_(SESSION_.email) ? 'admin' : '';
+}
+/** Signed in with two views: switch to 'superintendent' or 'admin'. Returns a new token (the old one ends). */
+function switchView(view) {
+  if (!SESSION_) throw new Error('Please sign in again.');
+  var real = norm_(SESSION_.viewOf || SESSION_.email), d = dualViewFor_(real);
+  if (!d) throw new Error('This sign-in has one view.');
+  var user = findAccount_(real), keep = { started: SESSION_.started, authAt: SESSION_.authAt };
+  var token;
+  if (view === 'superintendent') {
+    ensureDemoProfile_(d);
+    token = startSession_(Object.assign({ role: 'member', email: d.sample, name: d.name, demoFor: real, viewOf: real }, keep));
+  } else if (view === 'admin') {
+    token = startSession_(Object.assign({ role: accountRole_(user), email: real, name: d.name }, keep));
+  } else throw new Error('Choose a view.');
+  if (SESSION_TOKEN_) CacheService.getScriptCache().remove(SESSION_PREFIX + SESSION_TOKEN_);
+  log_('Sign-in', real, 'Switched view', view);
+  return { token: token, view: view };
 }
 
 function demoPasswordOk_(password) {
@@ -5349,6 +5423,15 @@ function liveSession_(session) {
   var started = Date.parse(String(session.started || ''));
   if (!(started > 0) || Date.now() - started > sessionMaxMs_()) return null;
   if (session.role === 'visitor') return isTrue_(getSettings_().DEMO_MODE) ? session : null;
+  if (session.viewOf) {
+    // A superintendent view: valid while the person's account is active and they are still in DUAL_VIEW_EMAILS.
+    var dv = dualViewFor_(session.viewOf), acct = findAccount_(session.viewOf);
+    if (!dv || dv.sample !== session.email || !acct) return null;
+    var cut = acct['Sessions Valid After'];
+    cut = cut instanceof Date ? cut.getTime() : cut ? Date.parse(String(cut)) : NaN;
+    if (cut > 0 && (Date.parse(String(session.authAt || '')) || started) < cut) return null;
+    return session;
+  }
   if (session.demoFor) {
     // A demo superintendent login: valid while the email is still in DEMO_LOGINS and a demo password is set.
     var d = demoLoginFor_(session.demoFor);
@@ -6687,7 +6770,7 @@ function enrollmentsAllFresh_() {
   rows.forEach(function (r) {
     var e = norm_(r.Email);
     if (!e || !r.Code || String(r.Status || 'Enrolled') !== 'Enrolled') return;
-    (out[e] = out[e] || {})[String(r.Code)] = { on: fmtDate_(r['Enrolled On']), by: String(r['Enrolled By'] || ''), time: String(r.Time || '') };
+    (out[e] = out[e] || {})[String(r.Code)] = { on: fmtDate_(r['Enrolled On']), by: String(r['Enrolled By'] || ''), time: clockText_(r.Time) };
   });
   return out;
 }
@@ -6702,7 +6785,7 @@ function enrollProblem_(c, P, staff) {
   if (c.enrollToTake) {
     if (!e) return c.option ? 'Choose that path first to enroll in its standalone sessions.' : 'That session isn’t on this person’s pathway.';
     if (e.done) return 'You’ve already completed this.';
-    if (P.current && e.phase < P.current && !c.option && c.status !== 'Required') return 'That event was part of an earlier phase.';
+    if (!P.sessionsOnly && P.current && e.phase < P.current && !c.option && c.status !== 'Required') return 'That event was part of an earlier phase.';
     var today = todayYmd_();
     if (!staff && c.regOpens && today < c.regOpens) return 'Enrollment opens ' + c.regOpens + '.';
     if (!staff && c.regCloses && today > c.regCloses) return 'Enrollment closed ' + c.regCloses + '. Ask your program administrator to enroll you.';
@@ -6734,7 +6817,8 @@ function enrollIn(code, email, time) {
   if (c.times && c.times.length) { if (c.times.indexOf(time) === -1) throw new Error('Choose a time: ' + c.times.join(' or ') + '.'); }
   else time = '';
   // Staff enrolling one person may go past the seat limit (an override); people enrolling themselves join the waitlist.
-  var res = enrollOne_(c, a.who, time, a.viewer.email, { overbook: a.staff && a.who !== a.viewer.email });
+  var res = enrollOne_(c, a.who, time, a.viewer.email, { overbook: a.staff && a.who !== a.viewer.email,
+    previewFor: SESSION_ && SESSION_.viewOf && a.who === a.viewer.email ? norm_(SESSION_.viewOf) : '' });
   var out = enrollReply_(a, c);
   if (out && typeof out === 'object') out.enrollResult = res;
   return out;
@@ -6748,7 +6832,7 @@ function dropEnrollment(code, email) {
     var rows = readTable_(SHEETS.ENROLL);
     var r = rows.filter(function (x) { return norm_(x.Email) === a.who && String(x.Code) === c.code && (x.Status === 'Enrolled' || x.Status === 'Waitlisted'); })[0];
     if (!r) throw new Error('You aren’t enrolled in ' + c.code + '.');
-    var freed = r.Status === 'Enrolled' ? String(r.Time || '') : null;
+    var freed = r.Status === 'Enrolled' ? clockText_(r.Time) : null;
     r.Status = 'Dropped'; r['Dropped On'] = new Date();
     writeTable_(SHEETS.ENROLL, HEADERS.ENROLL, rows);
     if (freed !== null) promoteWaitlist_(c, freed); // the first person waiting for that time gets the seat
@@ -6975,6 +7059,7 @@ function updateSuperintendent(form) {
       row[key === 'year1' ? 'Year 1 Starts' : 'Start Date'] = value ? toSheetDate_(value) : '';
     });
     row.Active = form.active !== false;
+    if (form.participation !== undefined) row.Participation = /sessions/i.test(String(form.participation)) ? 'Sessions only' : 'Pathway';
     if (board) conns.push({Email: email, 'Viewer Email': board, Role: 'board', Name: String(form.boardName || 'Board president').slice(0, 200), Active: true});
     writeTable_(SHEETS.SUPTS, HEADERS.SUPTS, rows); writeTable_(SHEETS.CONNECTIONS, HEADERS.CONNECTIONS, conns);
     updateSummaryColumns_([email]);
@@ -6996,7 +7081,7 @@ function appPerson_(s, viewer, rel, ctx, align, signIns, subs, enrolls) {
   if (a.pathway) P.schedule = scheduleFor_(email, P, ctx.courses, enrolls[email]);
   var views = a.full ? ['roadmap','calendar','catalog','phases','badges','hours','evaluation','standards','sharing'] : [];
   if (!a.full) { if (a.pathway) views.push('roadmap'); if (a.standards) views.push('standards'); if (a.hours) views.push('hours'); }
-  return { name: s.Name, email: email, district: s.District, title: s.Title || 'Superintendent', active: isTrue_(s.Active,true),
+  return { name: s.Name, email: email, district: s.District, title: s.Title || 'Superintendent', active: isTrue_(s.Active,true), sessionsOnly: isSessionsOnly_(s),
     startDate: a.pathway ? fmtDate_(s['Start Date']) : '', startDateInput:a.full?ymd_(s['Start Date']):'', year1: a.full ? ymd_(s['Year 1 Starts']) : '', coach: a.pathway ? s.Coach : '', mentor: a.pathway ? s.Mentor : '',
     coachEmail: a.full ? String(s['Coach Email'] || '') : '', mentorEmail: a.full ? String(s['Mentor Email'] || '') : '',
     board: a.full ? (conns.filter(function(c){return c.role==='board';})[0] || null) : null,
@@ -7139,6 +7224,7 @@ function updateClass(code, fields) {
     if (recording !== null) r['Recording Link'] = recording;
     r.Provider = String(fields.provider || '').trim().slice(0, 120);
     r.Modality = String(fields.modality || '').trim().slice(0, 120);
+    tbdFill_(r);
     r.Indicator = String(fields.indicator || '').trim().slice(0, 600);
     r.Evidence = String(fields.evidence || '').trim().slice(0, 300);
     if (instructors) r['Instructor Emails'] = instructors.join(', ');
@@ -7505,13 +7591,38 @@ function itemFromRow_(r) {
 
 function defaultRequirement_(type) { return type === 'Assignment' || type === 'Quiz' || type === 'Survey' ? 'submit' : type === 'Discussion' ? 'contribute' : ''; }
 
-/** Is this item visible to learners today? */
-function itemOpen_(item, modsById, settings, today) {
+/** Is this item visible to learners today? gate: docGate_ for this learner (session documents not open yet). */
+function itemOpen_(item, modsById, settings, today, gate) {
   if (!settings.published || !item.published) return false;
   var m = modsById[item.moduleId];
   if (m && !m.published) return false;
   if (item.availableFrom && today < item.availableFrom) return false;
+  if (gate && DOC_GATED_TYPES.indexOf(item.type) > -1) return false;
   return true;
+}
+
+/*
+ * Session documents open 30 minutes before the session (Lori, December 2, 2026), so people come to the live session.
+ * Enrolled superintendents see the Zoom link right away; the anchor documents and slides (Resource and Slides items)
+ * stay hidden until 30 minutes before the time they chose (the session day, when no time is set). Self-paced (async)
+ * courses, business courses, and anything not an enroll-to-take session are never held back. Someone who watches the
+ * recording later is past that point already. Instructors and admins always see everything.
+ */
+var DOC_GATED_TYPES = ['Resource', 'Slides'];
+var DOC_GATE_MINUTES = 30;
+/** null when this person's documents are open; else { opensAt (ISO, or '' when the date is TBD), label }. */
+function docGate_(c, email, now) {
+  if (!c || c.area === 'Business' || c.kind !== 'session' || !c.enrollToTake) return null;
+  if (/self-paced/i.test(whereOf_(c.modality, c.location).text)) return null;
+  if (!c.sessionDate) return { opensAt: '', label: 'Your session documents open 30 minutes before the session (the date is TBD).' };
+  var en = (enrollmentsAll_()[norm_(email)] || {})[c.code];
+  var w = sessionWindow_(c, en && en.time ? en.time : '');
+  var opens = w.allDay ? toSheetDate_(c.sessionDate) : new Date(w.start.getTime() - DOC_GATE_MINUTES * 60000);
+  if ((now || new Date()) >= opens) return null;
+  var tz = tz_() || ENGAGE_TZ_FALLBACK;
+  return { opensAt: opens.toISOString(), label: 'Your session documents open at ' + (w.allDay ? 'the start of ' : Utilities.formatDate(opens, tz, 'h:mm a') + ' on ') +
+    Utilities.formatDate(opens, tz, 'EEEE, MMMM d, yyyy') + (w.allDay ? ' (the session day)' : ', 30 minutes before your session') + '.' +
+    (/zoom|virtual|online/i.test(c.modality || '') ? ' The Zoom link is ready now.' : '') };
 }
 
 /** The due date for an item: its Due Date, or the session date plus its days. */
@@ -7537,7 +7648,8 @@ function getCourse(code, subjectEmail) {
   var seeAll = a.edit;
   var progress = a.subject ? progressFor_(a.subject, c.code, items, mods, settings) : null;
   var sched = a.subject ? (scheduleFor_(a.subject, pathwayStatus_(a.subject, personContext_([a.subject], {})), getCourses_(), enrollmentsAll_()[a.subject]) || {})[c.code] : null; // schedules don't depend on hours
-  var visible = items.filter(function (it) { return seeAll || itemOpen_(it, byMod, settings, today); });
+  var gate = !seeAll && a.subject ? docGate_(c, a.subject) : null;
+  var visible = items.filter(function (it) { return seeAll || itemOpen_(it, byMod, settings, today, gate); });
   var rubrics = {};
   rubricsOf_(c.code).forEach(function (r) { rubrics[r.id] = r; });
   var outItems = visible.map(function (it) {
@@ -7549,9 +7661,9 @@ function getCourse(code, subjectEmail) {
     return o;
   });
   var info = {
-    code: c.code, title: c.title, format: c.format, hours: c.hours, standard: c.standard, competencies: c.competencies, phase: c.phase,
-    sessionDate: c.sessionDate, sessionTime: c.sessionTime, link: c.link, recording: c.recording, location: c.location, provider: c.provider, modality: c.modality, indicator: c.indicator, evidence: c.evidence,
-    instructors: instructorNames_(c), settings: settings,
+    code: c.code, title: c.title, format: c.format, hours: c.hours, hoursRange: c.hoursRange || '', standard: c.standard, competencies: c.competencies, phase: c.phase,
+    sessionDate: c.sessionDate, sessionTime: c.sessionTime, link: c.link, recording: c.recording, location: c.location, where: c.where, whereNote: c.whereNote, provider: c.provider, modality: c.modality, indicator: c.indicator, evidence: c.evidence,
+    instructors: instructorNames_(c), settings: settings, docGate: gate ? gate.label : '', docGateAt: gate ? gate.opensAt : '',
     canEdit: a.edit, isLearner: a.learner, isObserver: a.observer, isVisitor: a.visitor, subject: a.subject, subjectName: a.subject ? nameIndex_()[a.subject] || a.subject : '',
     modules: mods.filter(function (m) { return seeAll || m.published; }).map(function (m) {
       var mp = progress && progress.modules[m.id];
@@ -7728,7 +7840,7 @@ function learnerItem_(code, itemId) {
   var settings = courseSettings_(a.code), mods = modulesOf_(a.code), byMod = {};
   mods.forEach(function (m) { byMod[m.id] = m; });
   var item = itemsOf_(a.code).filter(function (it) { return it.id === String(itemId); })[0];
-  if (!item || !itemOpen_(item, byMod, settings, todayYmd_())) throw new Error('That item isn’t available.');
+  if (!item || !itemOpen_(item, byMod, settings, todayYmd_(), docGate_(a.course, a.viewer.email))) throw new Error('That item isn’t available.');
   var p = progressFor_(a.viewer.email, a.code, itemsOf_(a.code), mods, settings).items[item.id] || {};
   if (p.locked) throw new Error('This module is locked. Finish its prerequisites first.');
   if (p.lockedBySequence) throw new Error('Finish the earlier items in this module first.');
@@ -7747,7 +7859,7 @@ function markItemViewed(code, itemId) {
   mods.forEach(function (m) { byMod[m.id] = m; });
   var items = itemsOf_(a.code);
   var item = items.filter(function (it) { return it.id === String(itemId); })[0];
-  var state = item && itemOpen_(item, byMod, settings, todayYmd_()) ? progressFor_(a.viewer.email, a.code, items, mods, settings).items[item.id] : null;
+  var state = item && itemOpen_(item, byMod, settings, todayYmd_(), docGate_(a.course, a.viewer.email)) ? progressFor_(a.viewer.email, a.code, items, mods, settings).items[item.id] : null;
   if (state && !state.locked && !state.lockedBySequence) setItemProgress_(a.viewer.email, a.code, item.id, 'Viewed On');
   return courseProgressReply_(a);
 }
@@ -8278,9 +8390,10 @@ function getCourseFile(code, fileId) {
     if (!b.edit) {
       // Learners and visitors: only a file on an item they can open (published, course published, available today).
       // A course document, or a file linked from a page (imported pages link files as #cw-file-<id>).
-      var today = todayYmd_();
+      var today = todayYmd_(), gate = b.visitor ? null : docGate_(b.course, b.viewer.email);
       var item = itemsOf_(code).filter(function (it) {
-        return it.published && (!it.availableFrom || it.availableFrom <= today) && (it.fileId === String(fileId) || String(it.body || '').indexOf('#cw-file-' + fileId) > -1);
+        return it.published && (!it.availableFrom || it.availableFrom <= today) && !(gate && DOC_GATED_TYPES.indexOf(it.type) > -1) &&
+          (it.fileId === String(fileId) || String(it.body || '').indexOf('#cw-file-' + fileId) > -1);
       })[0];
       if (!item || !courseSettings_(code).published) throw new Error('That file isn’t available.');
     }
@@ -9178,7 +9291,7 @@ function addSuperintendents(people, options) {
  * the State of Illinois PD calendar (MASA Pathway Planning Meeting, November 11, 2026). Built from the sheets on every
  * open: each session's date and time (Courses: Session Date / Session Time), virtual or in person (Modality), ALE number,
  * format, hours, and DESE performance indicators, plus the Superintendent Leadership Academy. Sessions without a date are
- * listed as "Dates to be announced". Program information only, never anyone's data.
+ * listed as "Dates TBD". Program information only, never anyone's data.
  *
  * Branding (Settings): BRAND_NAME, BRAND_LOGO_URL (https image), BRAND_PRIMARY and BRAND_ACCENT (#rrggbb), so MASA can
  * apply its own look without code changes.
@@ -9218,10 +9331,28 @@ function catalogPage_() {
 }
 
 /** "Virtual", "In person", or "Virtual or in person" from a Modality value. */
+/**
+ * Where a session meets, in words a superintendent can act on: "Online on Zoom (live, or watch the recording)", "Online,
+ * self-paced (async)", "In person: MASA office, Jefferson City". note: what to expect (where the Zoom link is, and so on).
+ * Blank when nothing is set (the page shows "TBD"). Lori's review, December 2, 2026.
+ */
+function whereOf_(modality, location) {
+  var m = String(modality || '').trim(), loc = String(location || '').trim();
+  var place = /^masa$/i.test(loc) ? 'MASA office, Jefferson City' : loc;
+  var v = /zoom|virtual|online|webinar/i.test(m), p = /in person|on site|at masa/i.test(m), a = /async|self[- ]paced|on your own/i.test(m);
+  var zoomNote = 'The Zoom link is on the class page once you enroll.';
+  if (p && v) return { text: 'In person' + (place ? ': ' + place : '') + ', or online on Zoom', note: zoomNote };
+  if (p) return { text: 'In person: ' + (place || 'TBD'), note: place ? '' : 'The place will be posted on the class page.' };
+  if (v) return { text: 'Online on Zoom' + (/record/i.test(m) ? ' (live, or watch the recording)' : ''), note: zoomNote };
+  if (a) return { text: 'Online, self-paced (async)', note: 'No meeting to attend: you work through it on the class page.' };
+  if (!m || /^(n\/?a|tbd|to be announced)$/i.test(m)) return { text: place, note: '' };
+  return { text: [m, place].filter(String).join(': '), note: '' };
+}
 function deliveryOf_(modality) {
   var m = String(modality || '');
   var v = /virtual|online|zoom/i.test(m), p = /in person|at masa|cohort|on site/i.test(m);
-  return v && p ? 'Virtual or in person' : v ? 'Virtual' : p ? 'In person' : 'To be announced';
+  if (!v && !p && /async|self[- ]paced|on your own/i.test(m)) return 'Self-paced (async)';
+  return v && p ? 'Virtual or in person' : v ? 'Virtual' : p ? 'In person' : 'TBD';
 }
 
 /** Everything the catalog shows, read from the sheets. */
@@ -9243,7 +9374,7 @@ function catalogData_() {
   var drafts = {};
   readTable_(SHEETS.COURSE_SETTINGS).forEach(function (r) { if (r.Code && !isTrue_(r.Published, true)) drafts[String(r.Code)] = true; });
   var items = getCourses_().filter(function (c) { return c.kind !== 'support' && !drafts[c.code]; }).map(function (c) {
-    return { code: c.code, ale: c.ale, title: c.title, format: c.format || '', hours: c.hours, delivery: deliveryOf_(c.modality), modality: c.modality,
+    return { code: c.code, ale: c.ale, title: c.title, format: c.format || '', hours: c.hours, delivery: deliveryOf_(c.modality), modality: c.modality, where: c.where || whereOf_(c.modality, c.location).text,
       stage: stageOf(c), kind: kindOf(c), window: c.window, date: c.sessionDate, time: c.sessionTime, academy: /academy/i.test(c.format) || /academy/i.test(c.title),
       indicators: (c.evalIndicators || []).map(function (x) { return x.id; }), provider: c.provider || '' };
   });
@@ -9266,7 +9397,7 @@ function renderCatalog_() {
   var d = catalogData_(), e = flyerEsc_, b = d.brand;
   var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var hrs = function (n) { return n === null || n === undefined || n === '' ? 'Hours to be set' : n + ' hour' + (Number(n) === 1 ? '' : 's'); };
-  var aleTag = function (x) { return x.ale ? '<span class="ale">ALE ' + x.ale + '</span>' : ''; };
+  var aleTag = function (x) { return x.ale ? '<span class="ale" title="Authentic Learning Experience ' + x.ale + '">ALE ' + x.ale + '</span>' : ''; };
   var attrs = function (x) { return ' data-stage="' + e(x.stage) + '" data-delivery="' + e(x.delivery) + '"'; };
   var ind = function (x) { return x.indicators.length ? '<span class="ind" title="' + e(x.indicators.map(function (id) { return id + ' ' + d.indicators[id]; }).join('; ')) + '">Indicators ' + e(x.indicators.join(', ')) + '</span>' : ''; };
   var deliv = function (x) { return '<span class="dl dl-' + (x.delivery === 'Virtual' ? 'v' : x.delivery === 'In person' ? 'p' : 'b') + '">' + e(x.delivery) + '</span>'; };
@@ -9279,21 +9410,21 @@ function renderCatalog_() {
       var day = Number(x.date.slice(8, 10)), dow = new Date(Number(x.date.slice(0, 4)), Number(x.date.slice(5, 7)) - 1, day).toLocaleDateString('en-US', { weekday: 'short' });
       return '<article class="ev' + (x.academy ? ' academy' : '') + '"' + attrs(x) + '><div class="date"><b>' + day + '</b><small>' + e(dow) + '</small></div><div>' +
         '<div class="tags">' + aleTag(x) + deliv(x) + '<span>' + e(x.format) + '</span><span>' + e(x.stage) + '</span>' + (x.academy ? '<span class="aca">Academy</span>' : '') + '</div>' +
-        '<h4>' + e(x.title) + '</h4><p class="muted">' + (x.time ? e(x.time) + ' · ' : '') + e(hrs(x.hours)) + (x.modality ? ' · ' + e(x.modality) : '') + '</p>' + ind(x) + '</div></article>';
+        '<h4>' + e(x.title) + '</h4><p class="muted">' + (x.time ? e(x.time) + ' · ' : '') + e(hrs(x.hours)) + '</p><p class="where"><b>Where:</b> ' + e(x.where || 'TBD') + '</p>' + ind(x) + '</div></article>';
     }).join('') + '</section>';
   }).join('') || '<p class="muted">No dates are posted yet. Sessions below are listed with their planned window.</p>';
 
   var tba = d.undated.map(function (x) {
-    return '<li' + attrs(x) + '>' + aleTag(x) + ' <b>' + e(x.title) + '</b> <span class="muted">· ' + e(x.stage) + (String(x.window || '').trim() === String(x.stage || '').trim() ? '' : ' · ' + e(x.window || 'Dates to be announced')) + '</span> ' + deliv(x) + '</li>';
+    return '<li' + attrs(x) + '>' + aleTag(x) + ' <b>' + e(x.title) + '</b> <span class="muted">· ' + e(x.stage) + (String(x.window || '').trim() === String(x.stage || '').trim() ? '' : ' · ' + e(x.window || 'TBD')) + '</span> ' + deliv(x) + '</li>';
   }).join('');
 
   var groups = {};
   d.items.forEach(function (x) { (groups[x.stage] = groups[x.stage] || []).push(x); });
   var catalog = Object.keys(groups).map(function (st) {
-    return '<section class="stage" data-stage-block="' + e(st) + '"><h3>' + e(st) + '</h3><div class="table-wrap"><table><thead><tr><th>ALE</th><th>Session or event</th><th>Format</th><th>Hours</th><th>Delivery</th><th>Indicators</th><th>Type</th></tr></thead><tbody>' +
+    return '<section class="stage" data-stage-block="' + e(st) + '"><h3>' + e(st) + '</h3><div class="table-wrap"><table><thead><tr><th><abbr title="Authentic Learning Experience">ALE</abbr></th><th>Session or event</th><th>Format</th><th>Hours</th><th>Where</th><th>Indicators</th><th>Type</th></tr></thead><tbody>' +
       groups[st].map(function (x) {
         return '<tr' + attrs(x) + '><td class="num">' + (x.ale || '') + '</td><td><b>' + e(x.title) + '</b>' + (x.provider && !/Quality Coach$/.test(x.provider) ? '<br><small class="muted">' + e(x.provider) + '</small>' : '') + '</td><td>' + e(x.format) + '</td><td class="num">' +
-          (x.hours === null || x.hours === undefined ? '—' : e(x.hours)) + '</td><td>' + deliv(x) + '</td><td>' + e(x.indicators.join(', ')) + '</td><td>' + e(x.kind) + '</td></tr>';
+          (x.hours === null || x.hours === undefined ? '—' : e(x.hours)) + '</td><td>' + deliv(x) + (x.where && x.where !== x.delivery ? '<div class="wh">' + e(x.where) + '</div>' : '') + '</td><td>' + e(x.indicators.join(', ')) + '</td><td>' + e(x.kind) + '</td></tr>';
       }).join('') + '</tbody></table></div></section>';
   }).join('');
 
@@ -9319,7 +9450,7 @@ function renderCatalog_() {
     '.month h3{font-size:16px;color:var(--brand);margin:14px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}' +
     '.ev{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}.ev.academy{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 18%,#fff),#fff)}' +
     '.date{text-align:center;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:8px;padding:4px 0;align-self:start}.date b{display:block;font:600 20px "Jost",sans-serif}.date small{color:var(--muted)}' +
-    '.ev h4{font-size:16px;margin:2px 0}.ev p{margin:0}.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}' +
+    '.ev h4{font-size:16px;margin:2px 0}.ev p{margin:0}.ev p.where{font-size:13px;margin:2px 0}.wh{font-size:12px;color:var(--muted);margin-top:2px}.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}' +
     '.ale{font:600 12px "Jost",sans-serif;background:var(--brand);color:#fff;border-radius:5px;padding:1px 6px}.aca{background:var(--accent);color:#3b2a00;border-radius:5px;padding:0 6px;font-weight:600}' +
     '.dl{border-radius:999px;padding:0 8px;font-size:12px;font-weight:600;border:1px solid}.dl-v{color:#0B6A85;border-color:#9fd0de}.dl-p{color:#6B3FA8;border-color:#cdb8ea}.dl-b{color:#4D5876;border-color:#ccd}' +
     '.ind{font-size:12.5px;color:var(--muted)}ul.tba{padding-left:18px}ul.tba li{margin:5px 0}' +
@@ -9344,7 +9475,7 @@ function renderCatalog_() {
     '<div class="hero"><h1>Course catalog and professional development calendar</h1><p>New and Early Career Superintendent Pathway: the 19 Authentic Learning Experiences (ALEs), each coded to the DESE Superintendent Performance Indicators, plus academies and events, with when and how each is offered. Current as of ' + e(d.updated) + '.</p></div>' +
     '<div class="filters" role="group" aria-label="Filter the catalog"><label>Stage <select id="fStage">' + stageOpts + '</select></label>' +
       '<label>Delivery <select id="fDelivery"><option value="">Virtual and in person</option><option value="Virtual">Virtual</option><option value="In person">In person</option></select></label></div>' +
-    '<section class="card"><h2>PD calendar</h2>' + calendar + (tba ? '<h3 style="margin-top:14px;font-size:16px">Dates to be announced</h3><ul class="tba">' + tba + '</ul>' : '') + '</section>' +
+    '<section class="card"><h2>PD calendar</h2>' + calendar + (tba ? '<h3 style="margin-top:14px;font-size:16px">Dates TBD</h3><ul class="tba">' + tba + '</ul>' : '') + '</section>' +
     '<section class="card"><h2>Years 2 and 3: two paths</h2><div class="paths">' + paths + '</div></section>' +
     '<section class="card"><h2>Course catalog</h2>' + catalog + '</section>' +
     '<p class="fine">' + e(d.certificate.name) + ': ' + e(d.certificate.disclaimer) + (d.supportEmail ? ' Questions: ' + e(d.supportEmail) + '.' : '') + '</p>' +
@@ -11088,7 +11219,7 @@ function getPdSchedule() {
     var r = raw[c.code] || {}, m = mats[c.code] || { docs: [], surveys: [] }, sv = m.surveys[0];
     return { code: c.code, title: c.title, ale: c.ale, phase: c.phase || 3, stage: c.phase ? phaseName[c.phase] || ('Phase ' + c.phase) : 'Years 2 and 3', format: c.format, kind: c.kind,
       indicators: (c.evalIndicators || []).map(function (x) { return x.id; }), sessionDate: c.sessionDate, sessionTime: c.sessionTime, link: c.link, recording: c.recording,
-      modality: c.modality, location: c.location, designer: String(r.Designer || ''), facilitator: String(r.Facilitator || ''),
+      modality: c.modality, location: c.location, where: c.where, whereNote: c.whereNote, designer: String(r.Designer || ''), facilitator: String(r.Facilitator || ''),
       regOpens: ymd_(r['Registration Opens']), regCloses: ymd_(r['Registration Closes']), planStatus: String(r['Plan Status'] || ''), planningNotes: String(r['Planning Notes'] || ''), designStatus: String(r['Design Status'] || ''),
       instructors: c.instructors, docs: m.docs, option: c.option, enrollToTake: c.enrollToTake, times: c.times, enrolled: enrolled[c.code] || { total: 0, byTime: {} }, survey: sv ? { id: sv.id, published: sv.published, opens: sv.opens, responses: counts[c.code + '#' + sv.id] || 0 } : null };
   }).sort(function (a, b) {
@@ -11127,6 +11258,7 @@ function savePdSession(code, f) {
     r.Link = link; r['Recording Link'] = recording;
     r.Modality = cut('modality', 120); r.Location = cut('location', 200);
     r.Designer = cut('designer', 120); r.Facilitator = cut('facilitator', 120);
+    tbdFill_(r);
     r['Registration Opens'] = opens ? toSheetDate_(opens) : ''; r['Registration Closes'] = closes ? toSheetDate_(closes) : '';
     r['Plan Status'] = status; r['Planning Notes'] = cut('planningNotes', 2000);
     if (design !== null) r['Design Status'] = design;
@@ -11356,7 +11488,7 @@ function enrollEligible_(c, participants) {
   return rosterRows_().filter(function (s) { return s.Email && isTrue_(s.Active, true); }).map(function (s) {
     var email = norm_(s.Email), P = pathwayStatus_(email, ctx), e = P.events[c.code];
     if (!e || e.done || taken[email]) return null;
-    return { email: email, name: String(s.Name || email), detail: String(s.District || '') };
+    return { email: email, name: String(s.Name || email), detail: String(s.District || '') + (P.sessionsOnly ? ' (sessions only)' : ''), sessionsOnly: !!P.sessionsOnly };
   }).filter(Boolean).sort(function (a, b) { return a.name.localeCompare(b.name); });
 }
 
@@ -11681,6 +11813,90 @@ function moveToPdSchedule1202_() {
   return done;
 }
 
+/*
+ * Lori's review (December 2, 2026): coaching shows as 15 to 20 hours (Hours Range), "Authentic Learning Experience (ALE)" is
+ * spelled out in the phase descriptions, course titles match the workbook, the "When" text matches each session date, and
+ * session times are text again ("11:30" had become a time value in Sheets and showed as 0.48). moveToWorkbookText1202_
+ * copies the seed's titles and windows for the courses below and rewrites time cells once; it changes nothing else.
+ */
+var WORKBOOK_TEXT_CODES = ['BRD 101', 'BRD 102', 'VIS 101', 'REL 101', 'MGT 101', 'BRD 104', 'ASM 102', 'CNF 101', 'BRD 103', 'INS 204', 'INS 205',
+  'VIS 102', 'INS 202', 'INS 203', 'INS 201', 'MGT 201', 'MGT 202', 'MGT 203', 'MGT 204', 'FIN 101', 'MEN 101', 'COA 101', 'ACA 201'];
+var WORKBOOK_TEXT_PROP = 'WORKBOOK_TEXT';
+var WORKBOOK_TEXT_VERSION = '2026-12-02';
+function moveToWorkbookText1202_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty(WORKBOOK_TEXT_PROP) === WORKBOOK_TEXT_VERSION) return [];
+  var done = [];
+  withLock_(function () {
+    if (props.getProperty(WORKBOOK_TEXT_PROP) === WORKBOOK_TEXT_VERSION) return;
+    if (!ss_().getSheetByName(SHEETS.COURSES)) return;
+    var seed = {}, n = 0;
+    SEED.courses.forEach(function (c) { seed[c.code] = c; });
+    var rows = readTable_(SHEETS.COURSES);
+    rows.forEach(function (r) {
+      var c = seed[String(r.Code)];
+      if (c && WORKBOOK_TEXT_CODES.indexOf(c.code) > -1) {
+        if (String(r['Course Title']) !== c.title) { r['Course Title'] = c.title; n++; }
+        if (c.window && String(r.Window) !== c.window) { r.Window = c.window; n++; }
+      }
+      if (c && c.hoursRange && String(r['Hours Range'] || '') !== c.hoursRange) { r['Hours Range'] = c.hoursRange; n++; }
+      if (typeof r['Session Time'] === 'number') { r['Session Time'] = clockText_(r['Session Time']); n++; }
+    });
+    writeTable_(SHEETS.COURSES, HEADERS.COURSES, rows);
+    // Phase text: the Onboarding window, and descriptions that spell out Authentic Learning Experience (ALE).
+    var tiers = readTable_(SHEETS.TIERS), byLevel = {};
+    (SEED.phases || []).forEach(function (p) { byLevel[p.level] = p; });
+    tiers.forEach(function (t) {
+      var p = byLevel[Number(t.Level)];
+      if (!p) return;
+      if (p.level === 1 && String(t.Window) !== p.window) { t.Window = p.window; n++; }
+      if (p.description && String(t.Description) !== p.description) { t.Description = p.description; n++; }
+    });
+    writeTable_(SHEETS.TIERS, HEADERS.TIERS, tiers);
+    var ens = readTable_(SHEETS.ENROLL), fixed = 0;
+    ens.forEach(function (r) { if (typeof r.Time === 'number') { r.Time = clockText_(r.Time); fixed++; } });
+    writeTable_(SHEETS.ENROLL, HEADERS.ENROLL, ens);
+    done.push('Course titles, dates text, and session times match the workbook (' + (n + fixed) + ' cells)');
+    props.setProperty(WORKBOOK_TEXT_PROP, WORKBOOK_TEXT_VERSION);
+  });
+  resetRequestMemo_();
+  return done;
+}
+
+/*
+ * TBD (December 2, 2026): a session's date, time, or place that isn't known yet is saved as "TBD" (the PD Schedule and
+ * class editors, and once for the sheet as it stands), so every page and the sheet say TBD rather than leaving a blank.
+ * Coaching, mentoring, and other logged-hours supports and business courses are left alone. "TBD" in Session Date reads as
+ * no date (ymd_), "TBD" in Session Time as no times.
+ */
+var TBD_COLUMNS = ['Session Date', 'Session Time', 'Location'];
+function tbdFill_(r) {
+  if (String(r.Kind || 'session') === 'support' || /^business$/i.test(String(r.Area || '').trim()) || !isTrue_(r.Active, true)) return 0;
+  var n = 0;
+  TBD_COLUMNS.forEach(function (col) {
+    var v = r[col];
+    if (v === '' || v === null || v === undefined || (typeof v === 'string' && !v.trim())) { r[col] = 'TBD'; n++; }
+  });
+  return n;
+}
+var TBD_PROP = 'TBD_FILL';
+var TBD_VERSION = '2026-12-02';
+function moveToTbd1202_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty(TBD_PROP) === TBD_VERSION) return [];
+  var done = [];
+  withLock_(function () {
+    if (props.getProperty(TBD_PROP) === TBD_VERSION) return;
+    if (!ss_().getSheetByName(SHEETS.COURSES)) return;
+    var rows = readTable_(SHEETS.COURSES), n = 0;
+    rows.forEach(function (r) { if (r.Code) n += tbdFill_(r); });
+    if (n) { writeTable_(SHEETS.COURSES, HEADERS.COURSES, rows); done.push('TBD filled in for ' + n + ' unknown dates, times, and places'); }
+    props.setProperty(TBD_PROP, TBD_VERSION);
+  });
+  resetRequestMemo_();
+  return done;
+}
+
 </script>
 <script>/* Engage.js */
 /**
@@ -11749,7 +11965,7 @@ function getSiteSettings() {
   var quota = null;
   try { quota = MailApp.getRemainingDailyQuota(); } catch (e) { quota = null; }
   return { participantEmails: participantEmailsOn_(), adminSummary: adminSummaryOn_(), surveyCredit: surveyCreditOn_(),
-    completionApproval: isTrue_(s.COMPLETION_APPROVAL, true), seatLimit: defaultSeatLimit_(),
+    completionApproval: isTrue_(s.COMPLETION_APPROVAL, true), seatLimit: defaultSeatLimit_(), demoMode: isTrue_(s.DEMO_MODE),
     running: { reminders: fns.indexOf('sessionReminders') > -1, summary: fns.indexOf('weeklyAdminSummary') > -1 }, quota: quota };
 }
 function saveSiteSettings(f) {
@@ -11793,9 +12009,9 @@ function waitlistAll_() {
 function waitlistFrom_(rows) {
   var wait = {}, order = {};
   rows.filter(function (r) { return String(r.Status) === 'Waitlisted'; }).sort(function (a, b) { return new Date(a['Enrolled On']) - new Date(b['Enrolled On']); }).forEach(function (r) {
-    var e = norm_(r.Email), k = String(r.Code) + '#' + String(r.Time || '');
+    var e = norm_(r.Email), k = String(r.Code) + '#' + clockText_(r.Time);
     order[k] = (order[k] || 0) + 1;
-    (wait[e] = wait[e] || {})[String(r.Code)] = { time: String(r.Time || ''), on: fmtDate_(r['Enrolled On']), position: order[k] };
+    (wait[e] = wait[e] || {})[String(r.Code)] = { time: clockText_(r.Time), on: fmtDate_(r['Enrolled On']), position: order[k] };
   });
   return wait;
 }
@@ -11803,7 +12019,7 @@ function waitlistFrom_(rows) {
 /** Seats taken at each time of a course: { time: n } ('' for a single-time course). */
 function seatsTaken_(code, rows) {
   var out = {};
-  (rows || readTable_(SHEETS.ENROLL)).forEach(function (r) { if (String(r.Code) === String(code) && String(r.Status) === 'Enrolled') { var t = String(r.Time || ''); out[t] = (out[t] || 0) + 1; } });
+  (rows || readTable_(SHEETS.ENROLL)).forEach(function (r) { if (String(r.Code) === String(code) && String(r.Status) === 'Enrolled') { var t = clockText_(r.Time); out[t] = (out[t] || 0) + 1; } });
   return out;
 }
 
@@ -11814,13 +12030,15 @@ function seatsTaken_(code, rows) {
 function enrollOne_(c, who, time, by, opts) {
   opts = opts || {};
   var res = { status: 'Enrolled', position: 0, time: time };
+  // Who gets the confirmation: the person, or (superintendent view) the administrator trying it as a sample superintendent.
+  var mailTo = opts.previewFor || who;
   withLock_(function () {
     var rows = readTable_(SHEETS.ENROLL);
     var r = rows.filter(function (x) { return norm_(x.Email) === who && String(x.Code) === c.code; })[0];
-    if (r && String(r.Status) === 'Enrolled' && String(r.Time || '') === time) { res.status = 'Enrolled'; res.unchanged = true; return; }
-    var taken = rows.filter(function (x) { return String(x.Code) === c.code && String(x.Status) === 'Enrolled' && String(x.Time || '') === time && norm_(x.Email) !== who; }).length;
+    if (r && String(r.Status) === 'Enrolled' && clockText_(r.Time) === time) { res.status = 'Enrolled'; res.unchanged = true; return; }
+    var taken = rows.filter(function (x) { return String(x.Code) === c.code && String(x.Status) === 'Enrolled' && clockText_(x.Time) === time && norm_(x.Email) !== who; }).length;
     var full = taken >= seatLimit_(c);
-    if (r && String(r.Status) === 'Waitlisted' && String(r.Time || '') === time && full && !opts.overbook) { res.status = 'Waitlisted'; res.unchanged = true; }
+    if (r && String(r.Status) === 'Waitlisted' && clockText_(r.Time) === time && full && !opts.overbook) { res.status = 'Waitlisted'; res.unchanged = true; }
     else {
       if (!r) { r = { 'Email': who, 'Code': c.code }; rows.push(r); }
       r.Status = full && !opts.overbook ? 'Waitlisted' : 'Enrolled';
@@ -11828,12 +12046,14 @@ function enrollOne_(c, who, time, by, opts) {
       writeTable_(SHEETS.ENROLL, HEADERS.ENROLL, rows);
       res.status = r.Status;
     }
-    if (res.status === 'Waitlisted') res.position = rows.filter(function (x) { return String(x.Code) === c.code && String(x.Status) === 'Waitlisted' && String(x.Time || '') === time && new Date(x['Enrolled On']) <= new Date(r['Enrolled On']); }).length;
+    if (res.status === 'Waitlisted') res.position = rows.filter(function (x) { return String(x.Code) === c.code && String(x.Status) === 'Waitlisted' && clockText_(x.Time) === time && new Date(x['Enrolled On']) <= new Date(r['Enrolled On']); }).length;
   });
   resetRequestMemo_();
   if (!res.unchanged) {
     log_(by, who, res.status === 'Waitlisted' ? 'Waitlisted' : 'Enrolled', c.code + (time ? ' · ' + time : ''));
-    afterLock_(function () { sendEnrollEmail_(who, c, time, res); });
+    // What the page tells them: 'sent', 'off' (Site settings switch), or 'none' (demo mode or a sample address).
+    res.email = !participantEmailsOn_() ? 'off' : mailAllowed_(mailTo) ? 'sent' : 'none';
+    afterLock_(function () { sendEnrollEmail_(mailTo, c, time, res, !!opts.previewFor); });
   }
   return res;
 }
@@ -11844,7 +12064,7 @@ function promoteWaitlist_(c, time) {
   withLock_(function () {
     var rows = readTable_(SHEETS.ENROLL);
     if ((seatsTaken_(c.code, rows)[time] || 0) >= seatLimit_(c)) return;
-    var next = rows.filter(function (x) { return String(x.Code) === c.code && String(x.Status) === 'Waitlisted' && String(x.Time || '') === time; })
+    var next = rows.filter(function (x) { return String(x.Code) === c.code && String(x.Status) === 'Waitlisted' && clockText_(x.Time) === time; })
       .sort(function (a, b) { return new Date(a['Enrolled On']) - new Date(b['Enrolled On']); })[0];
     if (!next) return;
     next.Status = 'Enrolled'; next['Enrolled On'] = new Date();
@@ -11900,7 +12120,9 @@ function enrollEveryone_(c, emails, timeMode, by) {
 
 /** New people: enroll them in a phase's enroll-to-take sessions (the Onboarding sessions for a new cohort). */
 function enrollInPhase_(emails, level, by) {
-  var n = 0;
+  var n = 0, only = year1Index_()._sessionsOnly;
+  emails = emails.filter(function (e) { return !only[norm_(e)]; }); // sessions-only people choose their own
+  if (!emails.length) return 0;
   getCourses_().filter(function (c) { return c.enrollToTake && c.phase === level; }).forEach(function (c) {
     var s = enrollEveryone_(c, emails, (c.times || []).length ? 'split' : '', by);
     n += s.enrolled + s.waitlisted;
@@ -11959,8 +12181,8 @@ function sessionEvent_(c, time, email) {
   if (!w) return null;
   var url = siteUrl_();
   return { uid: (c.code + '-' + (time || 'session') + '-' + email).replace(/[^A-Za-z0-9@._-]/g, '') + '@tqc-roadmap', w: w,
-    title: c.title + (c.format ? ' (' + c.format + ')' : ''), location: c.link || [c.modality, c.location].filter(String).join(' · '),
-    desc: [c.title, c.link ? 'Join on Zoom: ' + c.link : 'The Zoom link is on the class page before the session.', 'Class page: ' + url,
+    title: c.title + (c.format ? ' (' + c.format + ')' : ''), location: c.link || whereOf_(c.modality, c.location).text,
+    desc: [c.title, 'Where: ' + (whereOf_(c.modality, c.location).text || 'TBD'), c.link ? 'Join on Zoom: ' + c.link : whereOf_(c.modality, c.location).note, 'Class page: ' + url,
       hasSurvey_(c) ? 'After the session (or after you watch the recording), take the survey on the class page: it counts the session on your pathway.' : ''].filter(String).join('\n'),
     url: url };
 }
@@ -11983,26 +12205,29 @@ function icsCalendar_(events, name) {
 }
 
 function whenText_(c, time) {
-  if (!c.sessionDate) return 'Date to be announced';
+  if (!c.sessionDate) return 'TBD';
   var d = Utilities.formatDate(toSheetDate_(c.sessionDate), tz_() || ENGAGE_TZ_FALLBACK, 'EEEE, MMMM d, yyyy');
   return d + (time ? ' at ' + time : c.sessionTime ? ', ' + c.sessionTime : '');
 }
 
 /** The email after enrolling (with a calendar invite), joining the waitlist, or getting a seat from it. */
-function sendEnrollEmail_(email, c, time, res) {
+function sendEnrollEmail_(email, c, time, res, preview) {
   if (!participantEmailsOn_() || !mailAllowed_(email)) return false;
   try {
     if (MailApp.getRemainingDailyQuota() < 5) return false;
     var site = siteUrl_(), name = programName_();
+    // Superintendent view: the administrator sees exactly what a superintendent gets, marked as a preview.
+    var pre = preview ? '[Superintendent view] ' : '';
     if (res.status === 'Waitlisted') {
-      MailApp.sendEmail({ to: email, name: name, subject: 'Waitlist: ' + c.title,
+      MailApp.sendEmail({ to: email, name: name, subject: pre + 'Waitlist: ' + c.title,
         body: 'The ' + (time ? time + ' ' : '') + 'session of ' + c.title + ' (' + whenText_(c, time) + ') is full, so you’re on the waitlist (number ' + (res.position || 1) + '). ' +
           'If a seat opens you’ll be enrolled and get an email with a calendar invite.\n\nThe class page: ' + site });
       return true;
     }
     var ev = sessionEvent_(c, time, email);
-    var msg = { to: email, name: name, subject: (res.fromWaitlist ? 'A seat opened: you’re enrolled in ' : 'You’re enrolled: ') + c.title,
-      body: 'You’re enrolled in ' + c.title + '.\n\nWhen: ' + whenText_(c, time) + '\n' + (c.link ? 'Join on Zoom: ' + c.link + '\n' : 'The Zoom link will be on the class page before the session.\n') +
+    var msg = { to: email, name: name, subject: pre + (res.fromWaitlist ? 'A seat opened: you’re enrolled in ' : 'You’re enrolled: ') + c.title,
+      body: 'You’re enrolled in ' + c.title + '.\n\nWhen: ' + whenText_(c, time) + '\nWhere: ' + (whereOf_(c.modality, c.location).text || 'TBD') + '\n' +
+        (c.link ? 'Join on Zoom: ' + c.link + '\n' : whereOf_(c.modality, c.location).note ? whereOf_(c.modality, c.location).note + '\n' : '') +
         (hasSurvey_(c) ? '\nAfter the session (or after you watch the recording), take the short survey on the class page. Turning it in counts the session on your pathway.\n' : '') +
         '\nThe class page, with the anchor documents: ' + site + (ev ? '\n\nThe attached calendar invite adds it to your calendar.' : '') };
     if (ev) msg.attachments = [Utilities.newBlob(icsCalendar_([ev]), 'text/calendar', c.code.replace(/\s+/g, '-') + '.ics')];
@@ -12333,7 +12558,18 @@ function shareBadge(key) {
   var li = 'https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=' + encodeURIComponent(b.title) + '&organizationName=' + encodeURIComponent('The Quality Coach') +
     '&issueYear=' + d.slice(0, 4) + '&issueMonth=' + Number(d.slice(5, 7)) + '&certUrl=' + encodeURIComponent(url) + '&certId=' + id;
   log_(v.email, v.email, 'Badge link shared', b.title);
-  return { url: url, linkedin: li, title: b.title };
+  // Email signature: the badge picture (on the help site, dev/video/make-badges.js) linked to this check page.
+  var s = getSettings_(), help = /^https:\/\/\S+$/i.test(String(s.HELP_SITE_URL || '').trim()) ? String(s.HELP_SITE_URL).trim().replace(/\/?$/, '/') : HELP_SITE_URL;
+  var image = help + 'badges/' + encodeURIComponent(b.key) + '.png';
+  return { url: url, linkedin: li, title: b.title, image: image, signature: badgeSignatureHtml_(b.title, image, url) };
+}
+/** The email-signature block for one badge: the picture and name, both linking to its check page (email-safe HTML). */
+function badgeSignatureHtml_(title, image, url) {
+  var e = function (t) { return String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  return '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>' +
+    '<td style="padding:0 10px 0 0;vertical-align:middle"><a href="' + e(url) + '"><img src="' + e(image) + '" width="60" height="60" alt="' + e(title) + '" style="display:block;border:0;width:60px;height:60px"></a></td>' +
+    '<td style="vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.4;color:#1c2a44"><a href="' + e(url) + '" style="color:#1c2a44;text-decoration:none"><b>' + e(title) + '</b></a><br>' +
+    '<span style="color:#5b6b85">MASA/TQC New and Early Career Superintendent Pathway · </span><a href="' + e(url) + '" style="color:#2f6fb3">Verify</a></td></tr></table>';
 }
 /** Superintendent: stop sharing a badge (its public link stops working). */
 function unshareBadge(key) {
@@ -12383,6 +12619,85 @@ function sendSignInLinks(emails) {
   });
   log_(v.email, sent + ' people', 'Sign-in links sent', '');
   return { sent: sent, skipped: skipped };
+}
+
+/* ------------------------------------------------------------------ */
+/* Administrator and superintendent views (December 2, 2026)          */
+/* ------------------------------------------------------------------ */
+
+/** People with both views, and their names, added once. */
+var DUAL_VIEW_PEOPLE_1202 = [{ email: 'clint@thequalitycoach.com', name: 'Dr. Clint Freeman' }, { email: 'lori@thequalitycoach.com', name: 'Dr. Lori VanLeer' }];
+var DUAL_VIEW_PROP = 'DUAL_VIEW';
+var DUAL_VIEW_VERSION = '2026-12-02';
+/**
+ * Once: the DUAL_VIEW_EMAILS setting with these people, and an active Admin account for each (created without a
+ * password: they set one from "First time here, or forgot your password?" or a link an admin sends). Sends no email.
+ */
+function moveToDualViews1202_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty(DUAL_VIEW_PROP) === DUAL_VIEW_VERSION) return [];
+  var done = [];
+  withLock_(function () {
+    if (props.getProperty(DUAL_VIEW_PROP) === DUAL_VIEW_VERSION) return;
+    if (!tabByName_(SHEETS.SETTINGS) || !tabByName_(SHEETS.ACCOUNTS)) return;
+    var have = emailList_(getSettings_().DUAL_VIEW_EMAILS);
+    var want = have.concat(DUAL_VIEW_PEOPLE_1202.map(function (p) { return p.email; }).filter(function (e) { return have.indexOf(e) === -1; }));
+    var rows = readTable_(SHEETS.SETTINGS), r = rows.filter(function (x) { return String(x.Key).trim() === 'DUAL_VIEW_EMAILS'; })[0];
+    if (!r) rows.push({ Key: 'DUAL_VIEW_EMAILS', Value: want.join(', '), Notes: 'People who choose, after signing in, between their administrator view and a superintendent view of their own (a sample superintendent made for them). Comma-separated.' });
+    else r.Value = want.join(', ');
+    writeTable_(SHEETS.SETTINGS, HEADERS.SETTINGS, rows);
+    if (REQ_) REQ_.settings = null;
+    DUAL_VIEW_PEOPLE_1202.forEach(function (p) {
+      var u = findAccount_(p.email);
+      if (!u) { createAccount_(p.email, p.name, 'Admin', 'Setup (two views)'); done.push('Admin account for ' + p.email); return; }
+      if (String(u.Role) !== 'Admin' || !isTrue_(u.Active, true)) {
+        var accts = readTable_(SHEETS.ACCOUNTS), a = accts.filter(function (x) { return norm_(x.Email) === p.email; })[0];
+        a.Role = 'Admin'; a.Active = true;
+        writeTable_(SHEETS.ACCOUNTS, HEADERS.ACCOUNTS, accts);
+        done.push(p.email + ' set to Admin');
+      }
+    });
+    done.push('Administrator and superintendent views for ' + DUAL_VIEW_PEOPLE_1202.map(function (p) { return p.email; }).join(', '));
+    props.setProperty(DUAL_VIEW_PROP, DUAL_VIEW_VERSION);
+  });
+  resetRequestMemo_();
+  return done;
+}
+
+/*
+ * Clint's address changed (December 2, 2026): cfreeman@thequalitycoach.com -> clint@thequalitycoach.com. Once: his
+ * account row (password, role, and history kept) and the DUAL_VIEW_EMAILS setting move to the new address. If an account
+ * for the new address already exists, the old one is turned off instead. His superintendent view is a fresh sample
+ * person under the new address. Sends no email.
+ */
+var EMAIL_MOVES_1202 = [{ from: 'cfreeman@thequalitycoach.com', to: 'clint@thequalitycoach.com' }];
+var EMAIL_MOVE_PROP = 'EMAIL_MOVE';
+var EMAIL_MOVE_VERSION = '2026-12-02';
+function moveToNewEmails1202_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty(EMAIL_MOVE_PROP) === EMAIL_MOVE_VERSION) return [];
+  var done = [];
+  withLock_(function () {
+    if (props.getProperty(EMAIL_MOVE_PROP) === EMAIL_MOVE_VERSION) return;
+    if (!tabByName_(SHEETS.SETTINGS) || !tabByName_(SHEETS.ACCOUNTS)) return;
+    var accts = readTable_(SHEETS.ACCOUNTS), changed = false;
+    EMAIL_MOVES_1202.forEach(function (m) {
+      var old = accts.filter(function (x) { return norm_(x.Email) === m.from; })[0], now = accts.filter(function (x) { return norm_(x.Email) === m.to; })[0];
+      if (old && !now) { old.Email = m.to; changed = true; done.push('Account moved from ' + m.from + ' to ' + m.to); }
+      else if (old && now) { old.Active = false; now.Role = 'Admin'; now.Active = true; changed = true; done.push(m.from + ' turned off; ' + m.to + ' kept'); }
+    });
+    if (changed) writeTable_(SHEETS.ACCOUNTS, HEADERS.ACCOUNTS, accts);
+    var rows = readTable_(SHEETS.SETTINGS), r = rows.filter(function (x) { return String(x.Key).trim() === 'DUAL_VIEW_EMAILS'; })[0];
+    if (r) {
+      var list = emailList_(r.Value).map(function (e) { var m = EMAIL_MOVES_1202.filter(function (x) { return x.from === e; })[0]; return m ? m.to : e; });
+      list = list.filter(function (e, i) { return list.indexOf(e) === i; });
+      if (list.join(', ') !== String(r.Value)) { r.Value = list.join(', '); writeTable_(SHEETS.SETTINGS, HEADERS.SETTINGS, rows); done.push('Two-view list updated'); }
+    }
+    if (REQ_) REQ_.settings = null;
+    props.setProperty(EMAIL_MOVE_PROP, EMAIL_MOVE_VERSION);
+  });
+  resetRequestMemo_();
+  return done;
 }
 
 </script>
@@ -12545,6 +12860,7 @@ function sandboxSignIn_(role) {
 
   <div id="portal" hidden>
     <div class="preview-bar" id="previewBar" hidden></div>
+    <div class="preview-bar view-bar" id="viewBar" hidden></div>
     <div class="preview-bar demo-tour" id="demoTour" hidden>
       <span>You are signed in to the demo as a sample superintendent. To see the full demo with the sample roster, open it as:</span>
       <button class="btn" type="button" data-demo-role="coach">Mentor/coach</button>
@@ -12675,7 +12991,8 @@ function sandboxSignIn_(role) {
         <label>Mentor's email<input name="mentorEmail" type="email" autocomplete="off"></label>
       </div>
       <label class="check"><input name="invite" type="checkbox" checked> Email a link to set a password</label>
-      <label class="check"><input name="enrollOnboarding" type="checkbox" checked> Enroll them in the Onboarding sessions (times split evenly)</label>
+      <label>Participation<select name="participation"><option value="Pathway">Pathway: working toward the certificate</option><option value="Sessions only">Sessions only: picks the sessions they want (no pathway certificate)</option></select></label>
+      <label class="check"><input name="enrollOnboarding" type="checkbox" checked> Enroll them in the Onboarding sessions (times split evenly; skipped for sessions only)</label>
       <div class="dialog-actions">
         <button class="btn btn-ghost" value="cancel" type="button" id="addCancel">Cancel</button>
         <button class="btn btn-primary" value="ok" type="submit">Add to roster</button>
@@ -12752,7 +13069,7 @@ window.HELP_TOPICS = [
       '**Log hours** appears only when your role can submit entries. Mentors submit Mentoring hours only; MASA staff and public demo visitors view the totals without submitting.'] },
   { id: 'public-catalog', roles: ['all'], title: 'Course catalog and PD calendar', requires: ['catalogPage_'],
     steps: ['Open **Course catalog and PD calendar** from the sign-in page or the Course Catalog tab. Anyone can open it; it shows no one’s data.',
-      'It lists every session with its date and time when set, whether it is virtual or in person, the Superintendent Leadership Academy, and all 19 ALEs by stage. Filter by stage or delivery, or print it.'] },
+      'It lists every session with its date and time when set, whether it is virtual or in person, the Superintendent Leadership Academy, and all 19 Authentic Learning Experiences (ALEs) by stage. Filter by stage or delivery, or print it.'] },
   { id: 'feedback', roles: ['all'], title: 'Send feedback about the site', requires: ['submitFeedback'],
     steps: ['Click **Feedback** at the top of any page. Rate how well the site works, say what is working and what should change, and click **Send feedback**.',
       'Program administrators read it to decide what to change after the pilot.'] },
@@ -13187,7 +13504,7 @@ window.HELP_TOPICS = [
   }
 
   /* Program shorthand, spelled out on hover and for screen readers (glossary: Help → "What the labels mean"). */
-  function aleAbbr(n) { return '<abbr title="Authentic Learning Experience ' + esc(n) + ' (Core Learning Essentials handout)">ALE ' + esc(n) + '</abbr>'; }
+  function aleAbbr(n) { return 'Authentic Learning Experience (ALE) ' + esc(n); }
   function lcAbbr(text) { return '<abbr title="DESE Leadership Competencies: ' + esc(text) + '">' + esc(text) + '</abbr>'; }
   function glossaryLink() { return '<button class="linkish small glossary-link" type="button" data-act="help-topic" data-id="glossary">' + icon('book') + ' What do ALE, L90+, LC, and “Evaluation 4d” mean?</button>'; }
   function fmtTag(c) {
@@ -13195,7 +13512,7 @@ window.HELP_TOPICS = [
     if (f === 'SuperSprint') return '<span class="fmt sprint">' + icon('zap') + ' SuperSprint · ' + hrs(c.hours || 0.5) + '</span>';
     if (f === 'Leadership90') return '<span class="fmt l90">' + icon('clock') + ' Leadership 90 · ' + hrs(c.hours || 1.5) + '</span>';
     if (f === 'L90+') return '<span class="fmt l90">' + icon('clock') + ' <abbr title="Leadership 90+: an in-person session longer than 90 minutes">L90+</abbr> · ' + hrs(c.hours || 2.5) + '</span>';
-    return c.hours ? '<span class="fmt l90">' + icon('clock') + ' ' + (c.format ? esc(c.format) + ' · ' : '') + hrs(c.hours) + '</span>' : '';
+    return c.hours ? '<span class="fmt l90">' + icon('clock') + ' ' + (c.format ? esc(c.format) + ' · ' : '') + cHrs(c) + '</span>' : '';
   }
   /** "AASA 5: …; AASA 6: …" → "AASA 5 & 6" for compact labels (full text goes in the title). */
   function aasaShort(text) {
@@ -13301,6 +13618,7 @@ window.HELP_TOPICS = [
   /* ---------------- State ---------------- */
   var S = { data: null, view: 'roadmap', email: null, closed: {}, busy: false, preview: false, evalTry: {}, evalPending: {}, evalErrors: {}, sharing: {}, people: null, course: null, stack: [], calMonth: '' };
   try { S.area = sessionStorage.getItem('tqc.area') || null; } catch (e) { S.area = null; } // a business login's Education / Business choice
+  try { S.viewChosen = !!sessionStorage.getItem('tqc.view'); } catch (e) { S.viewChosen = false; } // a two-view sign-in's choice this visit
 
   /** Who the page is rendering for. In admin preview, the admin sees exactly what that superintendent sees. */
   function viewer() {
@@ -13448,7 +13766,13 @@ window.HELP_TOPICS = [
     flag.innerHTML = '<span class="flag-long">' + esc(flagText) + '</span><span class="flag-short" aria-hidden="true">Demo</span>';
     flag.title = flagText;
     if (D.viewer.isDemoLogin) flag.hidden = false;
-    document.getElementById('demoTour').hidden = !D.viewer.isDemoLogin; // demo logins keep the way into the full demo after the site is live
+    document.getElementById('demoTour').hidden = !D.viewer.isDemoLogin || D.viewer.dualView === 'superintendent'; // demo logins keep the way into the full demo after the site is live
+    // Two views (DUAL_VIEW_EMAILS): a bar to switch between the administrator view and the superintendent view.
+    var vb = document.getElementById('viewBar'), dv = D.viewer.dualView;
+    vb.hidden = !dv || (dv === 'admin' && !S.viewChosen);
+    vb.innerHTML = dv === 'superintendent' ? '<span>' + icon('eye') + ' <b>Superintendent view.</b> You see the site as a superintendent does, with a sample pathway made for you.</span><button class="btn" type="button" data-act="view-switch" data-view="admin">Switch to administrator view</button>'
+      : dv === 'admin' ? '<span><b>Administrator view.</b></span><button class="btn" type="button" data-act="view-switch" data-view="superintendent">Switch to my superintendent view</button>' : '';
+    if (dv === 'superintendent') { flag.innerHTML = '<span class="flag-long">Superintendent view</span><span class="flag-short" aria-hidden="true">Supt.</span>'; flag.title = 'Superintendent view'; }
     var logout = document.getElementById('logoutBtn');
     logout.hidden = !st.loginRequired;
     logout.innerHTML = icon('logout') + ' <span class="btn-label">Sign out</span>';
@@ -13489,6 +13813,7 @@ window.HELP_TOPICS = [
     var hasSup = !!(D.superintendents || []).length;
     var teachN = (D.teaching || []).length;
     nav.hidden = !hasSup && !V.canEdit && !teachN;
+    if (D.viewer.dualView === 'admin' && !S.viewChosen && !D.viewer.business) nav.hidden = true; // a two-view sign-in chooses a view first
     if (!nav.hidden) {
       var allowed = hasSup ? permittedViews(current()) : [];
       var tab = function (view) { return nav.querySelector('.tab[data-view="' + view + '"]'); };
@@ -13606,6 +13931,7 @@ window.HELP_TOPICS = [
     var D = S.data;
     if (D.viewer.isBoard) { $app.innerHTML=sharedReportHtml(D.boardReport,true); return; }
     if (D.viewer.bizLearner) { if (S.view === 'help') { renderHelp(); return; } renderBizLearner(); return; }
+    if (D.viewer.dualView === 'admin' && !S.viewChosen && !D.viewer.business) { $app.innerHTML = viewChooserHtml(); return; }
     if (D.viewer.business && S.area !== 'education') {
       if (!S.area) { if (S.supSample) { renderSupSample(); return; } $app.innerHTML = areaChooserHtml(); return; }
       if (S.view === 'help') { renderHelp(); return; }
@@ -13676,6 +14002,16 @@ window.HELP_TOPICS = [
   };
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function monthYear(ymd) { if (!ymd) return ''; var p = ymd.split('-'); return MON[Number(p[1]) - 1] + ' ' + p[0]; }
+  /** A course's hours: a range when the program sets one (coaching: 15 to 20 hours, so no one stops at 15). */
+  /** After enrolling: whether a confirmation email went out (enrollOne_ sets er.email). */
+  function enrollMailNote(er) {
+    if (!er || !er.email) return '';
+    var v = viewer() || {};
+    if (er.email === 'sent') return ' A confirmation email with a calendar invite is on its way' + (v.dualView === 'superintendent' ? ' to your own address (marked “Superintendent view”).' : '.');
+    if (er.email === 'off') return ' Confirmation emails aren’t turned on yet' + (v.isAdmin || v.dualView ? ' (Site settings, “Emails to participants”).' : '; add it to your calendar from the class page.');
+    return v.isAdmin || v.dualView ? ' No email was sent: the site is in demo mode.' : '';
+  }
+  function cHrs(c) { return c.hoursRange ? c.hoursRange + ' hrs' : hrs(c.hours); }
   function hrs(n) { if (n === null || n === undefined || n === '') return ''; var v = Math.round(Number(n) * 100) / 100; return v + ' hr' + (v === 1 ? '' : 's'); }
   function courseByCode(code) {
     return (S.data.courses || []).filter(function (c) { return c.code === code; })[0] ||
@@ -13736,7 +14072,7 @@ window.HELP_TOPICS = [
       var earned = P.phases.filter(function (p) { return p.complete; }).length + (P.series || []).filter(function (x) { return x.complete; }).length + (P.complete ? 1 : 0);
       return '<tr class="row-click" data-email="' + esc(s.email) + '" data-search="' + esc((s.name + ' ' + s.district + ' ' + s.email).toLowerCase()) + '">' +
         (viewer().canEdit && !viewer().visitor ? '<td class="pick-cell"><input type="checkbox" class="pick" data-act="pick" data-email="' + esc(s.email) + '" aria-label="Select ' + esc(s.name) + '"' + ((S.picked || {})[s.email] ? ' checked' : '') + '></td>' : '') +
-        '<td class="roster-who"><div class="name">' + esc(s.name) + (!s.active?' <span class="chip st warn">Inactive</span>':'') + '</div><div class="sub">' + esc(s.district) +
+        '<td class="roster-who"><div class="name">' + esc(s.name) + (!s.active?' <span class="chip st warn">Inactive</span>':'') + (s.sessionsOnly ? ' <span class="chip" title="Not on the pathway: picks the sessions they want">Sessions only</span>' : '') + '</div><div class="sub">' + esc(s.district) +
           (P.pendingHours ? ' <span class="chip st info">' + hrs(P.pendingHours) + ' to approve</span>' : '') +
           (P.pendingEvents ? ' <span class="chip st info">' + P.pendingEvents + ' session' + (P.pendingEvents === 1 ? '' : 's') + ' to approve</span>' : '') +
           '</div>' + (s.access && s.access.pathway === false ? '' : (function (n) { return n.length ? '<div class="sub next-ales" title="' + esc(n.map(function (c) { return 'ALE ' + c.ale + ': ' + c.title; }).join('\n')) + '">Next: ' + aleAbbr(n[0].ale) + ' · ' + esc(n[0].title) + (n.length > 1 ? ' <span class="more-count">+' + (n.length - 1) + '</span>' : '') + '</div>' : ''; })(nextAles(s, 3))) + '</td>' +
@@ -13884,13 +14220,22 @@ window.HELP_TOPICS = [
     }
     // My Pathway: where you are, the one next step, what's coming up, and the open phase. Badges, Hours, Evaluation, and
     // Standards Alignment have their own tabs; here they are short summary cards that open those tabs.
-    $app.innerHTML = (viewer().canEdit ? '<p><button class="btn btn-ghost" data-act="edit-profile" data-email="'+esc(sup.email)+'">Edit profile and assignments</button></p>' : '') + welcomeHtml() +
+    $app.innerHTML = (viewer().canEdit ? '<p><button class="btn btn-ghost" data-act="edit-profile" data-email="'+esc(sup.email)+'">Edit profile and assignments</button></p>' : '') + welcomeHtml() + sessionsOnlyHtml(sup) +
       nextStepHtml(sup, sum) + profileHtml(sup, sum) + comingUpHtml(sup, phoneWidth() ? 3 : 4) + phaseStripHtml(sup, sum) +
       // On a phone the full list of this phase's events folds away under one line, so the page stays short.
       (phoneWidth() ? '<details class="card section phone-fold"' + (S.phoneFoldOpen ? ' open' : '') + ' id="phoneFold"><summary>' + icon('map') + ' Everything in ' + esc(((sum.P.phases.filter(function (p) { return p.level === (S.phaseOpen || sum.P.current || 1); })[0]) || {}).name || 'this phase') + '</summary>' + phaseDetailHtml(sup, sum, true) + '</details>'
         : phaseDetailHtml(sup, sum, true)) + summaryCardsHtml(sup, sum, ev);
     var pf = document.getElementById('phoneFold');
     if (pf) pf.addEventListener('toggle', function () { S.phoneFoldOpen = pf.open; });
+  }
+
+  /** Sessions only: a note that they pick their sessions (any year) and aren't working toward the pathway certificate. */
+  function sessionsOnlyHtml(sup) {
+    if (!sup.sessionsOnly) return '';
+    var self = sup.relation === 'self';
+    return '<section class="card section note-card"><h2>' + icon('calendar') + ' Sessions only</h2><p>' + (self ? 'You’re' : esc(sup.name) + ' is') +
+      ' taking the sessions ' + (self ? 'you' : 'they') + ' choose rather than working toward the pathway certificate. Any session, from any year, is open: enroll from the <button class="linkish" type="button" data-act="goto-view" data-view="catalog">Course Catalog</button>. ' +
+      'Finished sessions still count in ' + (self ? 'your' : 'their') + ' record and on the Standards Alignment page. ' + (self ? 'To join the pathway later, ask your program administrator; what you’ve finished counts toward it.' : 'To put them on the pathway, edit their profile (Participation).') + '</p></section>';
   }
 
   /* ---------------- Next step (My Pathway, for the superintendent) ---------------- */
@@ -13930,8 +14275,8 @@ window.HELP_TOPICS = [
     if (support) {
       var se = ev(support), cat = String(support.category || 'learning').toLowerCase(), t;
       if (support.count) t = 'Log ' + (support.count - (se.loggedCount || 0) === 1 ? 'your last ' : 'your next ') + esc(cat.replace(/s$/, '')) + ' (' + ((se.loggedCount || 0) + 1) + ' of ' + support.count + ')';
-      else t = 'Log ' + esc(String(Math.max(0, Math.round(((support.hours || 0) - (se.loggedHours || 0)) * 100) / 100))) + ' more ' + esc(cat) + ' hours';
-      return { t: t, d: esc(support.title) + (support.count ? ': each one you log counts once.' : ': ' + esc(String(se.loggedHours || 0)) + ' of ' + esc(hrs(support.hours)) + ' logged so far.'),
+      else t = 'Log ' + esc(String(Math.max(0, Math.round(((support.hours || 0) - (se.loggedHours || 0)) * 100) / 100))) + ' more ' + esc(cat) + ' hours' + (support.hoursRange ? ' (' + esc(support.hoursRange) + ' in all)' : '');
+      return { t: t, d: esc(support.title) + (support.count ? ': each one you log counts once.' : ': ' + esc(String(se.loggedHours || 0)) + ' of ' + esc(cHrs(support)) + ' logged so far.'),
         b: logger ? '<button class="btn btn-primary" type="button" data-act="log-hours" data-category="' + esc(support.category) + '" data-level="' + level + '">' + icon('plus') + ' Log hours</button>' : open(support, true) };
     }
     var ch = cur.choice;
@@ -14100,9 +14445,9 @@ window.HELP_TOPICS = [
       (c.evalIndicators && c.evalIndicators.length ? '<span class="chip chip-eval" title="Superintendent evaluation performance indicators (MSBA/DESE/MASA manual): ' +
         esc(c.evalIndicators.map(function (x) { return x.id + ' ' + x.name; }).join('; ')) + '"><abbr title="Superintendent evaluation performance indicator">Evaluation</abbr> ' + esc(c.evalIndicators.map(function (x) { return x.id; }).join(', ')) + '</span>' : '') +
       (series ? '<span class="chip series-chip">' + icon('award') + ' ' + esc(series.name) + '</span>' : '') +
-      (c.modality ? '<span class="chip">' + esc(c.modality) + '</span>' : '') +
+      (c.where || c.modality ? '<span class="chip" title="Where">' + esc(c.where || c.modality) + '</span>' : '') +
       (c.provider && c.kind !== 'session' && c.provider !== 'The Quality Coach' ? '<span class="chip">' + esc(c.provider) + '</span>' : '');
-    var key = fmtTag(c) || (c.hours ? '<span class="fmt l90">' + icon('clock') + ' ' + esc(hrs(c.hours)) + '</span>' : '');
+    var key = fmtTag(c) || (c.hours ? '<span class="fmt l90">' + icon('clock') + ' ' + esc(cHrs(c)) + '</span>' : '');
     var when = sched ? '<span class="ev-when">' + icon('calendar') + ' ' + esc(fmtDay(sched.date)) + (sched.time ? ' · ' + esc(sched.time) : '') + '</span>' : '';
     var right = '', more = [];
     if (e.done) {
@@ -14113,7 +14458,7 @@ window.HELP_TOPICS = [
       // Administrators can take any session's credit off (an override of the automatic survey credit too).
       if (((coach && e.manual) || viewer().canEdit) && c.kind !== 'support' && e.source !== 'Substitution') right += '<button class="btn btn-ghost icon-btn" title="Remove credit" aria-label="Remove credit for ' + esc(c.title) + '" data-act="revoke" data-code="' + esc(c.code) + '">' + icon('undo') + '</button>';
     } else if (c.kind === 'support') {
-      right = '<div><span class="status partial">' + icon('clock') + ' ' + (c.count ? (e.loggedCount || 0) + ' of ' + c.count + ' attended' : (e.loggedHours || 0) + (c.hours ? ' of ' + c.hours : '') + ' hours') + '</span>' +
+      right = '<div><span class="status partial">' + icon('clock') + ' ' + (c.count ? (e.loggedCount || 0) + ' of ' + c.count + ' attended' : (e.loggedHours || 0) + (c.hours ? ' of ' + (c.hoursRange || c.hours) : '') + ' hours') + '</span>' +
         '<span class="status-meta">' + esc(c.category) + (c.count ? ': each one you log counts once' : ' hours from the log') + '</span></div>' +
         (self || coach || (supportFor(sup) && (!sup.access.categories || sup.access.categories.indexOf(c.category) > -1)) ? '<button class="btn btn-ghost btn-sm" data-act="log-hours" data-category="' + esc(c.category) + '" data-level="' + level + '">' + icon('plus') + ' Log hours</button>' : '');
     } else {
@@ -14140,8 +14485,8 @@ window.HELP_TOPICS = [
     if (more.length) right += moreMenu('evm-' + (++EV_MENU), 'More actions for ' + c.title, more);
     var detail = '<div class="ev-tags">' + chips + '</div>' + (c.indicator ? '<p class="evidence">' + esc(c.indicator) + (c.evidence ? ' · Evidence: ' + esc(c.evidence) : '') + '</p>' : '');
     return '<div class="ev-row' + (e.done ? ' done' : '') + '"><div class="ev-main"><h4><button type="button" class="title-link" data-act="course" data-code="' + esc(c.code) + '" title="Open the class page">' + esc(c.title) + '</button></h4>' +
-      '<div class="ev-key">' + key + when +
-      '<details class="ev-more"><summary>' + icon('chevron') + ' ' + (c.ale ? 'ALE ' + esc(c.ale) + ' · ' : '') + 'Details</summary>' + detail + '</details></div></div>' +
+      '<div class="ev-key">' + key + when + (c.where && c.kind !== 'support' ? '<span class="ev-when ev-where" title="Where" style="margin-left:12px">' + icon('map') + ' ' + esc(c.where) + '</span>' : '') +
+      '<details class="ev-more"><summary>' + icon('chevron') + ' ' + (c.ale ? 'Authentic Learning Experience (ALE) ' + esc(c.ale) + ' · ' : '') + 'Details</summary>' + detail + '</details></div></div>' +
       '<div class="ind-actions">' + right + '</div></div>';
   }
 
@@ -14271,7 +14616,7 @@ window.HELP_TOPICS = [
     ids.sort();
     var rows = done.map(function (c) {
       var e = P.events[c.code];
-      return '<tr><td>' + (c.ale ? 'ALE ' + c.ale : '') + '</td><td><b>' + esc(c.title) + '</b><br><small>' + esc(phaseName(e.phase)) + (c.hours ? ' · ' + esc(hrs(c.hours)) : '') + '</small></td><td>' +
+      return '<tr><td>' + (c.ale ? 'ALE ' + c.ale : '') + '</td><td><b>' + esc(c.title) + '</b><br><small>' + esc(phaseName(e.phase)) + (c.hours ? ' · ' + esc(cHrs(c)) : '') + '</small></td><td>' +
         esc(c.kind === 'support' ? (e.loggedCount !== null && e.loggedCount !== undefined && c.count ? e.loggedCount + ' attended' : '') + (e.loggedHours !== null && e.loggedHours !== undefined ? (c.count ? ', ' : '') + e.loggedHours + ' hours logged' : '') : (e.completedOn || '')) +
         '</td><td>' + esc(c.evidence || '') + '</td><td>' + esc((c.evalIndicators || []).map(function (x) { return x.id; }).join(', ')) + '</td></tr>';
     }).join('');
@@ -14284,7 +14629,7 @@ window.HELP_TOPICS = [
       '<div class="k">Missouri Association of School Administrators · The Quality Coach</div><h1>Proof of growth: ' + esc(title) + '</h1>' +
       '<p><b>' + esc(sup.name) + '</b>' + (sup.district ? ', ' + esc(sup.district) : '') + ' · New and Early Career Superintendent Pathway</p>' +
       (about ? '<p>' + esc(about) + '</p>' : '') +
-      '<table><thead><tr><th>ALE</th><th>Learning completed</th><th>Completed</th><th>Evidence produced</th><th>Indicators</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5">Nothing completed yet.</td></tr>') + '</tbody></table>' +
+      '<table><thead><tr><th><abbr title="Authentic Learning Experience">ALE</abbr></th><th>Learning completed</th><th>Completed</th><th>Evidence produced</th><th>Indicators</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5">Nothing completed yet.</td></tr>') + '</tbody></table>' +
       (ids.length ? '<p><b>DESE Superintendent Performance Indicators addressed</b></p><ul>' + ids.map(function (i) { return '<li><b>' + esc(i) + '</b> ' + esc((D.indicators || {})[i] || '') + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="f">Prepared ' + esc(fmtDay(D.today)) + ' from the ' + esc(D.settings.programName) + '. ' + esc(C.disclaimer || '') + ' Indicator alignment is the program’s, from the ' + 'Superintendent Evaluation Manual (MSBA, DESE, and MASA, 2025); the manual does not rate courses.</p>' +
       '<script>window.onload=function(){window.print()}<\/script><\/body><\/html>');
@@ -14457,7 +14802,7 @@ window.HELP_TOPICS = [
       return saveChoice(level, '');
     }
     var o = p.choice.options.filter(function (x) { return x.id === optionId; })[0];
-    var sessions = o.sessions.map(function (code) { var c = courseByCode(code); return c && !isMenuCourse(c) ? '<li>' + (c.ale ? '<b>ALE ' + c.ale + '</b> ' : '') + esc(c.title) + ' <span class="muted small">' + esc(hrs(c.hours)) + '</span></li>' : ''; }).join('');
+    var sessions = o.sessions.map(function (code) { var c = courseByCode(code); return c && !isMenuCourse(c) ? '<li>' + (c.ale ? '<b>ALE ' + c.ale + '</b> ' : '') + esc(c.title) + ' <span class="muted small">' + esc(cHrs(c)) + '</span></li>' : ''; }).join('');
     var extras = o.sessions.filter(function (code) { var c = courseByCode(code); return c && isMenuCourse(c); }).length;
     openDlg('<h3>Choose ' + esc(o.name) + (p.choice.span ? ' for Years 2 and 3' : ' for ' + esc(p.name)) + '?</h3><p class="muted">' + esc(o.description) + '</p>' +
       (sessions ? '<ul>' + sessions + '</ul>' : '') + (extras ? '<p class="small">Plus standalone sessions you choose (' + extras + ' offered now) until the path reaches ' + esc(hrs(o.hoursRequired)) + '.</p>' : '') +
@@ -14471,7 +14816,7 @@ window.HELP_TOPICS = [
   }
   function openSubstitution(code) {
     var c = courseByCode(code);
-    openDlg('<form id="subForm"><h3>Count other learning</h3><p><b>' + esc(c.code) + ' · ' + esc(c.title) + '</b>' + (c.hours ? ' (' + esc(hrs(c.hours)) + ')' : '') + '</p>' +
+    openDlg('<form id="subForm"><h3>Count other learning</h3><p><b>' + esc(c.code) + ' · ' + esc(c.title) + '</b>' + (c.hours ? ' (' + esc(cHrs(c)) + ')' : '') + '</p>' +
       '<p class="muted small">Already did equivalent learning? Prior experience, district training, or a conference session can count in place of this event once it is approved. Your coach reviews the request.</p>' +
       '<label>What equivalent learning did you complete, and what evidence do you have?<textarea name="evidence" rows="5" maxlength="3000" required></textarea></label>' +
       '<p class="muted small">Seen by you, your coach, and program administrators. Don\'t include student names or other information that identifies a student.</p>' +
@@ -14491,7 +14836,7 @@ window.HELP_TOPICS = [
     var c = courseByCode(code);
     if (viewer().previewing) { toast('Superintendent View: here ' + current().name + ' marks ' + c.code + ' complete with the date and a short reflection.'); return; }
     var approval = S.data.settings.completionApproval;
-    openDlg('<form id="reportForm"><h3>Mark complete</h3><p><b>' + esc(c.code) + ' · ' + esc(c.title) + '</b>' + (c.hours ? ' (' + esc(hrs(c.hours)) + ')' : '') + '</p>' +
+    openDlg('<form id="reportForm"><h3>Mark complete</h3><p><b>' + esc(c.code) + ' · ' + esc(c.title) + '</b>' + (c.hours ? ' (' + esc(cHrs(c)) + ')' : '') + '</p>' +
       '<label>Date you completed it<input name="date" type="date" required value="' + esc(S.data.today) + '" max="' + esc(S.data.today) + '"></label>' +
       '<label>Reflection (optional): what will you put into practice in your district?<textarea name="reflection" rows="4" maxlength="1000"></textarea></label>' +
       '<p class="muted small">' + (approval ? 'A program administrator confirms it, then it counts toward your phase badge.' : 'It counts toward your phase badge right away.') +
@@ -15020,7 +15365,7 @@ window.HELP_TOPICS = [
       return api(drop ? 'dropEnrollment' : 'enrollIn', code, canActFor(sup) ? '' : sup.email, time || '').then(function (data) {
         applyReply(data); if (window.TQC_COURSE) window.TQC_COURSE.reset();
         var wl = data && data.enrollResult && data.enrollResult.status === 'Waitlisted';
-        toast(drop ? 'Dropped ' + c.title + '.' : wl ? 'That time is full: you’re #' + data.enrollResult.position + ' on the waitlist. You’ll get an email if a seat opens.' : 'Enrolled in ' + c.title + (time ? ' at ' + time : '') + '. It’s on your Coming up list.');
+        toast(drop ? 'Dropped ' + c.title + '.' : wl ? 'That time is full: you’re #' + data.enrollResult.position + ' on the waitlist. You’ll get an email if a seat opens.' : 'Enrolled in ' + c.title + (time ? ' at ' + time : '') + '. It’s on your Coming up list.' + (canActFor(sup) ? enrollMailNote(data && data.enrollResult) : data && data.enrollResult && data.enrollResult.email === 'sent' ? ' They’ll get a confirmation email.' : ''));
       }, fail);
     };
     if (!drop && c.times && c.times.length) chooseTime(c, send); else send('');
@@ -15091,6 +15436,7 @@ window.HELP_TOPICS = [
         '<span class="small">' + (X.running.reminders ? icon('check') + ' Reminders are running (checked every hour).' : 'Reminders are not running.') + '</span>') +
       sw('adminSummary', X.adminSummary, 'Weekly summary for administrators', 'A Monday email: approvals waiting, sessions this week and how many are enrolled, people who have never signed in, and surveys not yet turned in. Off until you turn it on.',
         '<span class="small">' + (X.running.summary ? icon('check') + ' On: sent Mondays at 7 AM.' : 'Off.') + '</span>') +
+      (X.demoMode ? '<p class="small"><b>The site is in demo mode, so no emails go out</b> even with these switches on (the DEMO_MODE row on the Settings tab).</p>' : '') +
       (X.quota !== null ? '<p class="small muted">Emails left today: about ' + esc(String(X.quota)) + ' (Google Workspace allows about 1,500 a day).</p>' : '') +
       '<h3>Credit</h3>' +
       sw('surveyCredit', X.surveyCredit, 'A session survey gives credit at once', 'Turning in a session’s survey counts the session on the pathway with no approval. Administrators can still remove or grant credit on anyone’s pathway.') +
@@ -15115,7 +15461,8 @@ window.HELP_TOPICS = [
     api('getCalendarLink', !!reset).then(function (r) {
       openDlg('<h3>' + icon('calendar') + ' Your sessions in your calendar</h3><p>Subscribe to this private link and the sessions you enroll in appear in your own calendar, and stay up to date.</p>' +
         '<textarea class="link-box" id="calLink" rows="3" readonly>' + esc(r.url) + '</textarea>' +
-        '<ul class="small"><li><b>Google Calendar:</b> Other calendars › + › From URL, then paste the link.</li><li><b>Outlook:</b> Add calendar › Subscribe from web, then paste the link.</li><li><b>iPhone:</b> Settings › Calendar › Accounts › Add Subscribed Calendar.</li></ul>' +
+        '<ul class="small"><li><b>Google Calendar</b> (on a computer): Other calendars › + › From URL, then paste the link. It then shows on your phone too.</li><li><b>Outlook</b> (Microsoft 365 or Outlook.com): Add calendar › Subscribe from web, then paste the link.</li><li><b>iPhone or iPad:</b> Settings › Calendar › Accounts › Add Account › Other › Add Subscribed Calendar.</li><li><b>Mac Calendar:</b> File › New Calendar Subscription.</li></ul>' +
+        '<p class="small"><b>How fast it updates:</b> your calendar app checks the link on its own schedule. Google Calendar can take up to a day to show a new enrollment; Outlook and Apple Calendar usually take a few hours. To add one session right away, use the <b>Add to Google Calendar</b> or <b>Outlook / Apple</b> button on its class page.</p>' +
         '<p class="small muted">Keep it private: anyone with the link sees your sessions and their Zoom links. Each enrollment email also has a calendar invite.</p>' +
         '<div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="cal-reset">Make a new link</button><button class="btn btn-ghost" type="button" data-act="cal-copy">Copy</button><button class="btn btn-primary" type="button" data-act="dlg-close">Done</button></div>');
     }, fail);
@@ -15126,8 +15473,37 @@ window.HELP_TOPICS = [
         '<textarea class="link-box" id="badgeLink" rows="2" readonly>' + esc(r.url) + '</textarea>' +
         '<p><a class="btn btn-primary" href="' + esc(r.linkedin) + '" target="_blank" rel="noopener">' + icon('external') + ' Add to my LinkedIn profile</a></p>' +
         '<p class="small muted">On LinkedIn it appears under Licenses &amp; certifications, issued by The Quality Coach, linking to this check page. It is professional learning recognition, not a state credential.</p>' +
+        // Email signature: the badge picture and name, linking to the check page (built and escaped by badgeSignatureHtml_).
+        (r.signature ? '<h4 style="margin:14px 0 6px">In your email signature</h4><div id="badgeSig" class="sig-preview" style="padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff">' + r.signature + '</div>' +
+          '<p><button class="btn btn-ghost" type="button" data-act="badge-sig">' + icon('mail') + ' Copy for email signature</button></p>' +
+          '<details class="small"><summary>How to add it to your signature</summary><ul>' +
+          '<li><b>Gmail:</b> Settings (gear) › See all settings › General › Signature. Paste, then Save Changes at the bottom.</li>' +
+          '<li><b>Outlook</b> (web and new Outlook): Settings › Account › Signatures. Paste, then Save.</li>' +
+          '<li><b>Outlook for Windows</b> (classic): File › Options › Mail › Signatures. Paste, then OK.</li>' +
+          '<li><b>Apple Mail:</b> Mail › Settings › Signatures. Paste, and turn off “Always match my default message font.”</li></ul>' +
+          '<p class="muted">Anyone who clicks the badge sees the check page. Click Stop sharing and the link stops working.</p></details>' : '') +
         '<div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="badge-unshare" data-key="' + esc(key) + '">Stop sharing</button><button class="btn btn-ghost" type="button" data-act="badge-copy">Copy link</button><button class="btn btn-primary" type="button" data-act="dlg-close">Done</button></div>');
     }, fail);
+  }
+  /** Copy formatted content (picture and links), so it pastes into an email signature as it looks here. */
+  function copyRich(id) {
+    var el = document.getElementById(id); if (!el) return;
+    var html = el.innerHTML, text = el.innerText;
+    var bySelection = function () {
+      var range = document.createRange(), sel = window.getSelection();
+      range.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(range);
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      sel.removeAllRanges();
+      toast(ok ? 'Copied. Paste it into your email signature.' : 'Select the badge above, copy it (Ctrl+C or ⌘C), and paste it into your signature.', !ok);
+    };
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })])
+          .then(function () { toast('Copied. Paste it into your email signature.'); }, bySelection);
+        return;
+      }
+    } catch (e) { /* fall through */ }
+    bySelection();
   }
   function copyFrom(id) {
     var box = document.getElementById(id); if (!box) return;
@@ -15186,9 +15562,9 @@ window.HELP_TOPICS = [
       return '<h3 class="y1-phase">' + esc(name[ph] || 'Phase ' + ph) + '</h3><ul class="y1-list">' + g.map(function (c) {
         var mats = ((D.materials || {})[c.code] || []).length;
         return '<li class="y1-item"><div class="y1-main"><button class="title-link" type="button" data-act="teach-open" data-code="' + esc(c.code) + '">' + esc(c.title) + '</button>' +
-          '<div class="small muted">' + [c.ale ? 'ALE ' + c.ale : '', c.code, c.format, (c.evalIndicators || []).map(function (x) { return x.id; }).join(', ')].filter(String).map(esc).join(' · ') + '</div>' +
-          '<div class="y1-meta">' + '<span class="chip">' + icon('calendar') + ' ' + esc(c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : 'Date to be set') + '</span>' +
-            '<span class="chip">' + esc([c.modality, c.location].filter(String).join(' · ') || 'Place to be set') + '</span>' +
+          '<div class="small muted">' + [c.ale ? 'Authentic Learning Experience (ALE) ' + c.ale : '', c.code, c.format, (c.evalIndicators || []).map(function (x) { return x.id; }).join(', ')].filter(String).map(esc).join(' · ') + '</div>' +
+          '<div class="y1-meta">' + '<span class="chip">' + icon('calendar') + ' ' + esc(c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : 'TBD') + '</span>' +
+            '<span class="chip" title="Where">' + esc(c.where || 'TBD') + '</span>' +
             '<span class="chip' + (c.link ? ' st ok' : '') + '">' + (c.link ? 'Zoom link set' : 'No Zoom link yet') + '</span>' +
             '<span class="chip">' + mats + ' item' + (mats === 1 ? '' : 's') + '</span>' +
             (c.enrollToTake ? '<span class="chip st info">' + esc(count(c.code)) + '</span>' : '') + '</div></div>' +
@@ -15252,7 +15628,7 @@ window.HELP_TOPICS = [
     order.sort(function (a, b) { return a.localeCompare(b); });
     var row = function (c, enrolled) {
       return '<li class="y1-item"><div class="y1-main">' + (enrolled ? '<button class="title-link" type="button" data-act="biz-open" data-code="' + esc(c.code) + '">' + esc(c.title) + '</button>' : '<b>' + esc(c.title) + '</b>') +
-        '<div class="small muted">' + esc([c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : '', c.modality].filter(String).join(' · ')) + '</div>' +
+        '<div class="small muted">' + esc([c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : '', c.where || c.modality].filter(String).join(' · ')) + '</div>' +
         ((c.workshops || []).length ? '<div class="small">Counts toward: ' + esc(c.workshops.map(function (w) { return w.title; }).join(', ')) + '</div>' : '') + '</div>' +
         (c.credit ? '<span class="chip st ok">' + icon('award') + ' Credit earned</span>' : '') +
         (enrolled ? '<span class="chip st ok">' + icon('check') + ' Enrolled' + (c.time ? ' · ' + esc(c.time) : '') + '</span><button class="btn btn-ghost btn-sm" type="button" data-act="biz-open" data-code="' + esc(c.code) + '">Open</button>'
@@ -15291,7 +15667,7 @@ window.HELP_TOPICS = [
           '<span class="chip">' + esc(c.status) + '</span></div>' +
         '<h4><button type="button" class="title-link" data-act="course" data-code="' + esc(c.code) + '">' + esc(c.title) + '</button></h4>' +
         '<p class="muted small">' + esc(c.indicator || '') + '</p>' +
-        '<p class="small">' + icon('calendar') + ' ' + (s ? esc(fmtDay(s.date) + (s.time ? ' · ' + s.time : '')) + (s.sample ? ' <span class="muted">(sample date)</span>' : '') : esc(c.window || 'Dates to be announced')) +
+        '<p class="small">' + icon('calendar') + ' ' + (s ? esc(fmtDay(s.date) + (s.time ? ' · ' + s.time : '')) + (s.sample ? ' <span class="muted">(sample date)</span>' : '') : esc(c.window || 'TBD')) +
           (c.modality ? ' · ' + esc(c.modality) : '') + (std ? ' · Standard ' + std.num : '') + '</p>' +
         '<div class="cat-actions">' + (enrollButton(c, sup) || (st === 'done' ? '<span class="chip st ok">Completed</span>' : '')) + '</div></div>';
     };
@@ -15489,6 +15865,22 @@ window.HELP_TOPICS = [
 
   /* Business area: a business login (Settings BUSINESS_EMAILS) picks Education or Business after signing in. */
   function setArea(a) { S.area = a || null; try { if (a) sessionStorage.setItem('tqc.area', a); else sessionStorage.removeItem('tqc.area'); } catch (e) { /* not remembered */ } }
+  /** Signed in with two views: choose the administrator view or your superintendent view. */
+  function viewChooserHtml() {
+    return '<section class="card section area-pick" id="viewChooser"><div class="section-head"><h2>Which view would you like?</h2><p>You can switch any time with the bar at the top of the page.</p></div><div class="area-grid">' +
+      '<button type="button" class="area-card" data-act="view-pick-admin">' + icon('grid') + '<b>Administrator view</b><span>The roster, classes, PD schedule, approvals, people and sign-in, and site settings.</span></button>' +
+      '<button type="button" class="area-card" data-act="view-switch" data-view="superintendent">' + icon('map') + '<b>Superintendent view</b><span>See the site as a superintendent does: your pathway, sessions to enroll in, classes, badges, and hours, with a sample pathway made for you.</span></button></div></section>';
+  }
+  function chooseView(v) { S.viewChosen = true; try { sessionStorage.setItem('tqc.view', v); } catch (e) { /* not remembered */ } }
+  function switchView(view) {
+    api('switchView', view).then(function (r) {
+      store.set(TOKEN_KEY, r.token);
+      chooseView(view);
+      S.email = null; S.stack = []; S.course = null; S.teach = null; S.biz = null; S.view = null; S.pd = null; S.siteSettings = null; S.classSum = null; setArea(null);
+      if (window.TQC_COURSE) window.TQC_COURSE.reset();
+      return api('getAppData').then(function (d) { load(d); window.scrollTo(0, 0); toast(view === 'admin' ? 'Administrator view.' : 'Superintendent view.'); });
+    }, fail);
+  }
   function areaChooserHtml() {
     var card = function (area, ic, title, text, act) {
       return '<button type="button" class="area-card" data-act="' + (act || 'area-pick') + '" data-area="' + area + '">' + icon(ic) + '<b>' + title + '</b><span>' + text + '</span></button>';
@@ -15497,6 +15889,7 @@ window.HELP_TOPICS = [
       '<div class="area-grid">' + card('education', 'map', 'Education', 'The superintendent pathway: roster, classes, calendar, and reports.') +
       card('education', 'cap', 'Superintendent Roadmap Sample', 'The New/Early Career Superintendent Pathway with fictional superintendents and districts: see what a superintendent, a mentor/coach, a board president, and a site administrator each see.', 'area-sup-sample') +
       card('business', 'grid', 'Business', 'Corporate leadership and apprenticeship courses brought over from TalentLMS.') +
+      (S.data && S.data.viewer.dualView === 'admin' ? '<button type="button" class="area-card" data-act="view-switch" data-view="superintendent">' + icon('eye') + '<b>My superintendent view</b><span>See the site as a superintendent does, with a sample pathway made for you. Switch back any time.</span></button>' : '') +
       card('business', 'users', 'Leadership Roadmap Sample Client', 'Leadership Roadmap for Business, shown with Meridian Group, a fictional client: job descriptions become competency rubrics, each person gets a development plan and a TQC coach, and progress is proven, not just completed.', 'area-sample') + '</div></section>';
   }
   function businessListHtml() {
@@ -15656,7 +16049,8 @@ window.HELP_TOPICS = [
         var n = ((D.materials || {})[c.code] || []).length;
         return '<div class="cat-card"><div class="ev-tags"><span class="chip chip-mono">' + esc(c.code) + '</span>' + fmtTag(c) + '</div>' +
           '<h4><button type="button" class="title-link" data-act="teach-open" data-code="' + esc(c.code) + '">' + esc(c.title) + '</button></h4>' +
-          '<p class="small">' + icon('calendar') + ' ' + esc(c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : (c.window || 'Date not set')) + '</p>' +
+          '<p class="small">' + icon('calendar') + ' ' + esc(c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : 'TBD' + (c.window ? ' (' + c.window + ')' : '')) + '</p>' +
+          (c.where ? '<p class="small"><b>Where:</b> ' + esc(c.where) + '</p>' : '') +
           '<p class="muted small">' + n + ' content item' + (n === 1 ? '' : 's') + '</p>' + classAttention(c.code) +
           '<div class="cat-actions"><button class="btn btn-primary btn-sm" data-act="teach-open" data-code="' + esc(c.code) + '">Open</button></div></div>';
       }).join('') + '</div></section>';
@@ -15686,8 +16080,8 @@ window.HELP_TOPICS = [
     var basics = mats.filter(function (m) { return m.type === 'Resource' || m.type === 'Assignment'; });
     $app.innerHTML = '<section class="card section class-head"><button class="linkish back" data-act="go-back">' + icon('chevron') + ' Back</button>' +
       '<div class="ev-tags"><span class="chip chip-mono">' + esc(c.code) + '</span>' + fmtTag(c) + '</div><h2 class="class-title">' + esc(c.title) + '</h2>' +
-      '<div class="class-meta"><div><small>When</small><b>' + esc(c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : (c.window || 'Not set')) + '</b></div>' +
-        '<div><small>Where</small><b>' + esc(c.modality || 'Not set') + '</b></div><div><small>Led by</small><b>' + esc(c.provider || 'Not set') + '</b></div>' +
+      '<div class="class-meta"><div><small>When</small><b>' + esc(c.sessionDate ? fmtDay(c.sessionDate) + (c.sessionTime ? ' · ' + c.sessionTime : '') : 'TBD' + (c.window ? ' (' + c.window + ')' : '')) + '</b></div>' +
+        '<div><small>Where</small><b>' + esc(c.where || 'TBD') + '</b>' + (c.whereNote ? '<div class="small muted">' + esc(c.whereNote) + '</div>' : '') + '</div><div><small>Led by</small><b>' + esc(c.provider || 'Not set') + '</b></div>' +
         '<div><small>Join link</small><b>' + (c.link ? '<a href="' + esc(c.link) + '" target="_blank" rel="noopener">Open</a>' : 'Not posted') + '</b></div></div>' + teachBar(code) + '</section>' +
       richContentHtml(code) +
       '<section class="card section"><div class="section-head"><h2>Resources and assignments</h2></div>' +
@@ -15781,7 +16175,7 @@ window.HELP_TOPICS = [
     var state = e.done ? ['done', 'Completed' + (e.completedOn ? ' ' + e.completedOn : '')] : e.reported === 'Pending' ? ['info', 'Waiting for approval']
       : sched && sched.date >= D.today ? ['info', 'Coming up'] : c.kind === 'support' ? ['info', 'In progress'] : ['', 'Not started'];
     var when = sched ? fmtDay(sched.date) + (sched.time ? ' · ' + sched.time : '') + (sched.sample ? ' (sample date)' : '')
-      : e.done ? 'Met' + (e.completedOn ? ' ' + e.completedOn : '') : (c.window || 'Date to be announced');
+      : e.done ? 'Met' + (e.completedOn ? ' ' + e.completedOn : '') : (c.window || 'TBD');
     var join = c.link ? '<a class="btn btn-gold" href="' + esc(c.link) + '" target="_blank" rel="noopener">' + icon('external') + ' ' + (c.kind === 'session' ? 'Join the session' : 'Event page') + '</a>'
       : e.done ? '' : '<button class="btn btn-gold" type="button" disabled title="Your coach posts the link here before the session">' + icon('external') + ' Join link posted before the session</button>';
     if (c.recording) join += ' <a class="btn btn-ghost" href="' + esc(c.recording) + '" target="_blank" rel="noopener">' + icon('eye') + ' Watch the recording</a>';
@@ -15791,9 +16185,9 @@ window.HELP_TOPICS = [
         (series ? '<span class="chip series-chip">' + icon('award') + ' ' + esc(series.name) + '</span>' : '') +
         (opt ? '<span class="chip">' + esc(opt.name) + '</span>' : '') + '</div>' +
       '<h2 class="class-title">' + esc(c.title) + '</h2>' +
-      '<p class="muted">' + esc(phaseName(e.phase) || '') + (c.hours ? ' · ' + esc(hrs(c.hours)) : '') + (c.status ? ' · ' + esc(c.status) : '') +
+      '<p class="muted">' + esc(phaseName(e.phase) || '') + (c.hours ? ' · ' + esc(cHrs(c)) : '') + (c.status ? ' · ' + esc(c.status) : '') +
         (sup.relation !== 'self' || V.previewing ? ' · ' + esc(sup.name) : '') + '</p>' +
-      '<div class="class-meta"><div><small>When</small><b>' + esc(when) + '</b></div><div><small>Where</small><b>' + esc(c.modality || 'To be announced') + '</b></div>' +
+      '<div class="class-meta"><div><small>When</small><b>' + esc(when) + '</b></div><div><small>Where</small><b>' + esc(c.where || 'TBD') + '</b>' + (c.whereNote ? '<div class="small muted">' + esc(c.whereNote) + '</div>' : '') + '</div>' +
         '<div><small>Led by</small><b>' + esc(c.provider || (c.kind === 'support' ? sup.coach || 'Your coach' : 'The Quality Coach')) + '</b></div>' +
         '<div><small>Status</small><span class="chip st ' + state[0] + '">' + esc(state[1]) + '</span></div></div>' +
       ((join || enrollButton(c, sup)) ? '<div class="class-join">' + (enrollState(c, sup) === 'open' ? '' : join) + ' ' + enrollButton(c, sup) + '</div>' : '') + teachBar(code) + '</section>';
@@ -16101,7 +16495,7 @@ window.HELP_TOPICS = [
         '<td><button class="title-link" type="button" data-act="teach-open" data-code="' + esc(x.code) + '">' + esc(x.title) + '</button>' +
           '<div class="small muted">' + esc(x.code) + ' · ' + esc(x.format || x.kind) + (x.indicators.length ? ' · ' + esc(x.indicators.join(', ')) : '') + '</div>' +
           (x.planningNotes ? '<details class="small"><summary>Planning notes</summary><p>' + esc(x.planningNotes) + '</p></details>' : '') + '</td>' +
-        '<td class="nowrap">' + (x.sessionDate ? '<b>' + esc(fmtDay(x.sessionDate)) + '</b>' : '<span class="muted">Not set</span>') + (x.sessionTime ? '<div class="small">' + esc(x.sessionTime) + '</div>' : '') +
+        '<td class="nowrap">' + (x.sessionDate ? '<b>' + esc(fmtDay(x.sessionDate)) + '</b>' : '<span class="muted">TBD</span>') + (x.sessionTime ? '<div class="small">' + esc(x.sessionTime) + '</div>' : '') +
           (x.regOpens || x.regCloses ? '<div class="small muted">Register ' + esc([x.regOpens ? fmtDay(x.regOpens) : '', x.regCloses ? fmtDay(x.regCloses) : ''].filter(String).join(' to ')) + '</div>' : '') + '</td>' +
         '<td>' + esc(x.modality || '—') + (x.location ? '<div class="small muted">' + esc(x.location) + '</div>' : '') +
           (x.link ? '<div><a class="small" href="' + esc(x.link) + '" target="_blank" rel="noopener">' + icon('external') + ' Zoom</a></div>' : '') +
@@ -16140,7 +16534,7 @@ window.HELP_TOPICS = [
         return '<button type="button" class="btn btn-sm ' + (st === stage ? 'btn-primary' : 'btn-ghost') + '" data-act="pd-stage" data-stage="' + esc(st) + '" aria-pressed="' + (st === stage) + '">' + esc(st === 'all' ? 'All' : st) + '</button>';
       }).join(' ') + (names.length ? ' <label class="filter">Responsibilities<select id="pdPerson"><option value="">Everyone</option>' + names.map(function (n) { return '<option' + (n === who ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>' : '') + '</div>' +
       (who ? '<p class="small muted">' + esc(who) + '’s sessions as designer or facilitator, by date (like the workbook’s ' + esc(who) + ' tab).</p>' : '') +
-      '<div class="table-wrap"><table class="data pd-table"><thead><tr><th>ALE</th><th>Session</th><th>When</th><th>Where</th><th>Who</th><th>Documents and survey</th><th>Plan status</th><th></th></tr></thead><tbody>' +
+      '<div class="table-wrap"><table class="data pd-table"><thead><tr><th><abbr title="Authentic Learning Experience">ALE</abbr></th><th>Session</th><th>When</th><th>Where</th><th>Who</th><th>Documents and survey</th><th>Plan status</th><th></th></tr></thead><tbody>' +
         (rows || '<tr><td colspan="8" class="muted">No sessions.</td></tr>') + '</tbody></table></div></section>' +
       planSection('Key date', 'Key dates', 'calendar', [['item', 'Anchor'], ['detail', 'What the notes say'], ['date', 'Date'], ['owner', 'Owner']]) +
       planSection('Participation', 'Participation events (each year)', 'users', [['item', 'Event'], ['detail', 'Requirement'], ['notes', 'Notes']]) +
@@ -16176,7 +16570,7 @@ window.HELP_TOPICS = [
       api('savePdSession', code, out).then(function (r) {
         S.pd = r; closeDlg();
         var c = courseByCode(code); // the class page, calendar, and catalog use these right away
-        if (c) { c.sessionDate = out.sessionDate; c.sessionTime = out.sessionTime; c.link = out.link; c.recording = out.recording; c.modality = out.modality; c.location = out.location; }
+        if (c) { c.sessionDate = out.sessionDate; c.sessionTime = out.sessionTime; c.link = out.link; c.recording = out.recording; c.modality = out.modality; c.location = out.location; c.where = out.where; c.whereNote = out.whereNote; }
         if (window.TQC_COURSE) window.TQC_COURSE.reset();
         renderSchedule(); toast('Session saved.');
       }, function (x2) { btn.disabled = false; document.getElementById('pdError').textContent = x2.message || String(x2); });
@@ -16274,8 +16668,8 @@ window.HELP_TOPICS = [
   function openProfileEditor(email) {
     var sup=S.data.superintendents.filter(function(s){return s.email === email;})[0] || current();
     var fields=[['name','Name',sup.name],['district','District',sup.district],['title','Title',sup.title],['startDate','Start date',sup.startDateInput],['year1','Year 1 starts',sup.year1],['coach','Coach name',sup.coach],['coachEmail','Coach email',sup.coachEmail],['mentor','Mentor name',sup.mentor],['mentorEmail','Mentor email',sup.mentorEmail],['boardName','Board president name',sup.board && sup.board.name],['boardEmail','Board president email',sup.board && sup.board.email]];
-    openDlg('<form id="profileEditForm"><h3>Edit superintendent</h3><p>' + esc(sup.email) + '</p><div class="two">' + fields.map(function(f){return '<label>'+esc(f[1])+'<input name="'+f[0]+'" type="'+(f[0].indexOf('Email')>-1?'email':f[0]==='startDate'||f[0]==='year1'?'date':'text')+'" value="'+esc(f[2]||'')+'"'+(f[0]==='name'?' required':'')+'></label>';}).join('') + '</div><label><input name="active" type="checkbox"'+(sup.active?' checked':'')+'> Active on the roster</label><p class="muted small">A newly assigned board president sees no report until the superintendent shares it.</p><div class="dialog-actions"><button type="button" class="btn btn-ghost" data-act="dlg-close">Cancel</button><button type="submit" class="btn btn-primary">Save profile and assignments</button></div></form>');
-    document.getElementById('profileEditForm').addEventListener('submit',function(e){e.preventDefault();var form={email:sup.email};fields.forEach(function(f){form[f[0]]=e.target.elements[f[0]].value;});form.active=e.target.elements.active.checked;var requestToken=store.get(TOKEN_KEY), btn=e.target.querySelector('[type="submit"]');btn.disabled=true;api('updateSuperintendent',form).then(function(data){if(store.get(TOKEN_KEY)!==requestToken)return;S.sharing={};closeDlg();applyReply(data);toast('Profile and assignments saved.');},function(err){btn.disabled=false;fail(err);});});
+    openDlg('<form id="profileEditForm"><h3>Edit superintendent</h3><p>' + esc(sup.email) + '</p><div class="two">' + fields.map(function(f){return '<label>'+esc(f[1])+'<input name="'+f[0]+'" type="'+(f[0].indexOf('Email')>-1?'email':f[0]==='startDate'||f[0]==='year1'?'date':'text')+'" value="'+esc(f[2]||'')+'"'+(f[0]==='name'?' required':'')+'></label>';}).join('') + '</div><label>Participation<select name="participation"><option value="Pathway"'+(sup.sessionsOnly?'':' selected')+'>Pathway: working toward the certificate</option><option value="Sessions only"'+(sup.sessionsOnly?' selected':'')+'>Sessions only: picks the sessions they want (no pathway certificate)</option></select></label><label><input name="active" type="checkbox"'+(sup.active?' checked':'')+'> Active on the roster</label><p class="muted small">A newly assigned board president sees no report until the superintendent shares it.</p><div class="dialog-actions"><button type="button" class="btn btn-ghost" data-act="dlg-close">Cancel</button><button type="submit" class="btn btn-primary">Save profile and assignments</button></div></form>');
+    document.getElementById('profileEditForm').addEventListener('submit',function(e){e.preventDefault();var form={email:sup.email};fields.forEach(function(f){form[f[0]]=e.target.elements[f[0]].value;});form.active=e.target.elements.active.checked;form.participation=e.target.elements.participation.value;var requestToken=store.get(TOKEN_KEY), btn=e.target.querySelector('[type="submit"]');btn.disabled=true;api('updateSuperintendent',form).then(function(data){if(store.get(TOKEN_KEY)!==requestToken)return;S.sharing={};closeDlg();applyReply(data);toast('Profile and assignments saved.');},function(err){btn.disabled=false;fail(err);});});
   }
 
   /* ---------------- Actions ---------------- */
@@ -16420,6 +16814,8 @@ window.HELP_TOPICS = [
     }
     if (act === 'biz-open') { go({ biz: code, cwTab: 'home', cwItem: '' }); return; }
     if (act === 'biz-enroll') { bizEnroll(code); return; }
+    if (act === 'view-pick-admin') { chooseView('admin'); render(); window.scrollTo(0, 0); return; }
+    if (act === 'view-switch') { switchView(el.dataset.view); return; }
     if (act === 'biz-people-add') { openBizPeopleAdd(); return; }
     if (act === 'schedule-open') { go({ view: 'schedule', course: null, teach: null }); return; }
     if (act === 'pick') { S.picked = S.picked || {}; S.picked[el.dataset.email] = el.checked; refreshBulk(); return; }
@@ -16436,6 +16832,7 @@ window.HELP_TOPICS = [
     if (act === 'cal-copy') { copyFrom('calLink'); return; }
     if (act === 'badge-share') { openBadgeShare(el.dataset.key); return; }
     if (act === 'badge-copy') { copyFrom('badgeLink'); return; }
+    if (act === 'badge-sig') { copyRich('badgeSig'); return; }
     if (act === 'badge-unshare') { api('unshareBadge', el.dataset.key).then(function () { closeDlg(); toast('Stopped sharing. The link no longer works.'); }, fail); return; }
     if (act === 'biz-person-edit') { openBizPersonEdit(el.dataset.email); return; }
     if (act && act.indexOf('im-') === 0 && window.TQC_IMPORT && window.TQC_IMPORT.handle(act, el)) return;
@@ -16660,6 +17057,7 @@ window.HELP_TOPICS = [
     S.evalPending = {}; S.evalErrors = {}; S.evalTry = {}; S.sharing = {};
     S.data = null;
     setArea(null); S.biz = null; S.business = null; S.bizFilter = ''; S.bizNote = '';
+    S.viewChosen = false; try { sessionStorage.removeItem('tqc.view'); } catch (e) { /* ignore */ } // choose a view again next sign-in
     document.getElementById('evaluationNotice').hidden = true;
     S.email = null;
     S.people = null;
@@ -16883,7 +17281,7 @@ window.HELP_TOPICS = [
   }
 
   /* Bridge for CourseUI.html (the course workspace): the helpers it shares with this page. */
-  window.TQC = { api: api, esc: esc, icon: icon, S: S, go: go, goBack: goBack, toast: toast, fail: fail, load: load, render: render, openDlg: openDlg, closeDlg: closeDlg,
+  window.TQC = { api: api, esc: esc, icon: icon, S: S, go: go, goBack: goBack, toast: toast, fail: fail, enrollMailNote: enrollMailNote, load: load, render: render, openDlg: openDlg, closeDlg: closeDlg,
     current: current, viewer: viewer, fmtDay: fmtDay, hrs: hrs, initials: initials, renderDiscussion: renderDiscussion, eventRow: eventRow, summarize: summarize,
     canActFor: canActFor, courseByCode: courseByCode, fmtTag: fmtTag, enrollButton: enrollButton, enrollState: enrollState, store: store, TOKEN_KEY: TOKEN_KEY,
     openClassEditor: openClassEditor, applyReply: applyReply, chooseTime: chooseTime, app: function () { return $app; } };
@@ -17001,6 +17399,9 @@ window.HELP_TOPICS = [
     api('getCourse', CW.code, CW.subject).then(function (d) {
       if (CW.key !== key || CW.version !== version) return;
       CW.data = d; CW.version++; recentPut(key, d); draw();
+      // Documents held until 30 minutes before the session: refresh the open page when they unlock.
+      var wait = d.docGateAt ? Date.parse(d.docGateAt) - Date.now() + 5000 : 0;
+      if (wait > 0 && wait < 6 * 3600000) setTimeout(function () { if (CW.key === key) { recentDropCourse(CW.code); CW.data = null; CW.version++; fetch(); } }, wait);
     }, function (e) {
       if (CW.key !== key) return;
       if (CW.data) { T.toast('Couldn’t refresh this course: ' + (e.message || e) + ' What you see may be out of date.', true); return; }
@@ -17116,10 +17517,11 @@ window.HELP_TOPICS = [
     var d = CW.data, st = d.settings;
     if (d.closedCourse) return '<div class="empty-state"><h3>This course isn’t open yet</h3><p class="muted">Your instructor is still building it. Check back soon.</p></div>';
     var anns = d.announcements || [];
-    var session = '<div class="class-meta"><div><small>When</small><b>' + esc(d.sessionDate ? fmt(d.sessionDate) + (d.sessionTime ? ' · ' + d.sessionTime : '') : 'Date to be announced') + '</b></div>' +
-      '<div><small>Where</small><b>' + esc([d.modality, d.location].filter(String).join(' · ') || 'To be announced') + '</b></div><div><small>Instructors</small><b>' + esc(d.instructors.join(', ') || d.provider || 'The Quality Coach') + '</b></div>' +
-      '<div><small>Join</small><b>' + (d.link ? '<a href="' + esc(d.link) + '" target="_blank" rel="noopener">' + icon('external') + ' Join on Zoom</a>' : 'Link posted before the session') + '</b></div>' +
-      '<div><small>Recording</small><b>' + (d.recording ? '<a href="' + esc(d.recording) + '" target="_blank" rel="noopener">' + icon('eye') + ' Watch the recording</a>' : 'Posted after the session') + '</b></div></div>';
+    var session = '<div class="class-meta"><div><small>When</small><b>' + esc(d.sessionDate ? fmt(d.sessionDate) + (d.sessionTime ? ' · ' + d.sessionTime : '') : 'TBD') + '</b></div>' +
+      '<div><small>Where</small><b>' + esc(d.where || 'TBD') + '</b>' + (d.whereNote ? '<div class="small muted">' + esc(d.whereNote) + '</div>' : '') + '</div><div><small>Instructors</small><b>' + esc(d.instructors.join(', ') || d.provider || 'The Quality Coach') + '</b></div>' +
+      // In person or self-paced with no link: no Zoom or recording rows to wait for.
+      (d.link || /zoom|virtual|online|record/i.test(d.modality || '') && !/self-paced/i.test(d.where || '') ? '<div><small>Join</small><b>' + (d.link ? '<a href="' + esc(d.link) + '" target="_blank" rel="noopener">' + icon('external') + ' Join on Zoom</a>' : 'Link posted before the session') + '</b></div>' : '') +
+      (d.recording || /record/i.test(d.modality || '') ? '<div><small>Recording</small><b>' + (d.recording ? '<a href="' + esc(d.recording) + '" target="_blank" rel="noopener">' + icon('eye') + ' Watch the recording</a>' : 'Posted after the session') + '</b></div>' : '') + '</div>';
     var mine = '';
     var sup = T.current && S.data && (S.data.superintendents || []).length ? T.current() : null;
     if (d.isLearner && sup && sup.pathway.events[d.code] && T.courseByCode(d.code)) {
@@ -17147,8 +17549,8 @@ window.HELP_TOPICS = [
   function prospectView() {
     var d = CW.data, en = d.enroll || {};
     var c = T.courseByCode(d.code) || {};
-    var when = d.sessionDate ? fmt(d.sessionDate) + (d.sessionTime ? ' · ' + d.sessionTime : '') : 'Date to be announced';
-    return '<div class="cw-section"><h3>Session</h3><div class="class-meta"><div><small>When</small><b>' + esc(when) + '</b></div><div><small>Where</small><b>' + esc([d.modality, d.location].filter(String).join(' · ') || 'To be announced') + '</b></div>' +
+    var when = d.sessionDate ? fmt(d.sessionDate) + (d.sessionTime ? ' · ' + d.sessionTime : '') : 'TBD';
+    return '<div class="cw-section"><h3>Session</h3><div class="class-meta"><div><small>When</small><b>' + esc(when) + '</b></div><div><small>Where</small><b>' + esc(d.where || 'TBD') + '</b>' + (d.whereNote ? '<div class="small muted">' + esc(d.whereNote) + '</div>' : '') + '</div>' +
         '<div><small>Instructors</small><b>' + esc(d.instructors.join(', ') || d.provider || 'The Quality Coach') + '</b></div></div></div>' +
       '<div class="cw-section enroll-card" id="cwEnroll"><h3>' + icon('plus') + ' Enroll in this ' + (c.area === 'Business' ? 'course' : 'session') + '</h3>' +
         '<p class="small">Enrolling opens the class: the Zoom link, the anchor documents, the recording afterward, and the survey that counts the session on your pathway.</p>' +
@@ -17188,6 +17590,8 @@ window.HELP_TOPICS = [
   /** Anchor documents: the course's Resource items (a file or a link), listed on Home. */
   function anchorDocsHtml() {
     var d = CW.data, docs = itemsVisible().filter(function (it) { return it.type === 'Resource'; });
+    // Live sessions: the documents open 30 minutes before (docGate_); say when.
+    if (d.docGate && !ed()) return '<div class="cw-section" id="cwAnchorDocs"><div class="cw-sec-head"><h3>' + icon('file') + ' Anchor documents</h3></div><p class="muted">' + icon('clock') + ' ' + esc(d.docGate) + '</p></div>';
     if (!docs.length && !ed()) return '';
     return '<div class="cw-section" id="cwAnchorDocs"><div class="cw-sec-head"><h3>' + icon('file') + ' Anchor documents</h3>' +
       (ed() ? '<button class="btn btn-ghost btn-sm" type="button" data-act="cw-add-item" data-type="Resource">' + icon('plus') + ' Add a document</button>' : '') + '</div>' +
@@ -17550,7 +17954,7 @@ window.HELP_TOPICS = [
     var companies = biz ? P.eligible.map(function (x) { return x.detail; }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }) : [];
     var bulk = P.enrollToTake && P.eligible.length > 1 && !CW.preview ? '<div class="enroll-row"><label>Enroll everyone listed' + (companies.length ? '<select id="cwBulkCompany"><option value="">All companies</option>' + companies.map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select>' : '') + '</label>' +
       (P.times.length ? '<label>Times<select id="cwBulkTime"><option value="split">Split evenly</option>' + P.times.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></label>' : '') +
-      '<button class="btn btn-ghost btn-sm" type="button" data-act="cw-enroll-all">Enroll ' + P.eligible.length + '</button></div>' : '';
+      '<button class="btn btn-ghost btn-sm" type="button" data-act="cw-enroll-all">Enroll ' + P.eligible.filter(function (x) { return !x.sessionsOnly; }).length + '</button></div>' : '';
     var msg = !CW.preview && !(T.S.data.viewer || {}).isSandbox ? '<div class="enroll-row" id="cwMessage"><label>Message<select id="cwMsgAudience"><option value="enrolled">Everyone taking it</option>' + (P.enrollToTake ? '<option value="not_enrolled">People who haven’t enrolled</option>' : '') +
       '<option value="no_survey">People who haven’t taken the survey</option><option value="missing_work">People with missing work</option></select></label><button class="btn btn-ghost btn-sm" type="button" data-act="cw-message">' + icon('mail') + ' Write a message</button></div>' : '';
     var waitHtml = P.waitlist.length ? '<h3>Waitlist (' + P.waitlist.length + ')</h3><ol class="small">' + P.waitlist.map(function (w) { return '<li>' + esc(w.name) + (w.time ? ' · ' + esc(w.time) : '') + '</li>'; }).join('') + '</ol><p class="small muted">The first person waiting for a time is enrolled automatically when a seat opens.</p>' : '';
@@ -17949,7 +18353,7 @@ window.HELP_TOPICS = [
           if (r && r.bizLearner) S.data.bizLearner = r.bizLearner; else if (r && (r.partial || r.superintendents)) T.applyReply(r);
           recentDropCourse(d.code); CW.data = null; CW.version++; fetch();
           var er = r && r.enrollResult;
-          T.toast(er && er.status === 'Waitlisted' ? 'That time is full: you’re #' + er.position + ' on the waitlist. You’ll get an email if a seat opens.' : 'Enrolled. The class is open.');
+          T.toast(er && er.status === 'Waitlisted' ? 'That time is full: you’re #' + er.position + ' on the waitlist. You’ll get an email if a seat opens.' : 'Enrolled. The class is open.' + T.enrollMailNote(er));
         }, function (x) { el.disabled = false; T.fail(x); });
         return true;
       }
@@ -17974,7 +18378,8 @@ window.HELP_TOPICS = [
       }
       case 'cw-enroll-all': {
         var co = document.getElementById('cwBulkCompany'), tm = document.getElementById('cwBulkTime');
-        var who = CW.people.eligible.filter(function (x) { return !co || !co.value || x.detail === co.value; }).map(function (x) { return x.email; });
+        // Sessions-only people pick their own sessions: "Enroll everyone" leaves them out (enroll them one at a time).
+        var who = CW.people.eligible.filter(function (x) { return !x.sessionsOnly && (!co || !co.value || x.detail === co.value); }).map(function (x) { return x.email; });
         if (!who.length || !confirm('Enroll ' + who.length + ' ' + (who.length === 1 ? 'person' : 'people') + '?')) return true;
         el.disabled = true;
         api('enrollMany', d.code, who, tm ? tm.value : '').then(function (t) { CW.people = t; draw(); var b = t.bulk || {}; T.toast(b.enrolled + ' enrolled' + (b.waitlisted ? ', ' + b.waitlisted + ' on the waitlist' : '') + (b.skipped && b.skipped.length ? ', ' + b.skipped.length + ' skipped' : '') + '.'); }, function (x) { el.disabled = false; T.fail(x); });
