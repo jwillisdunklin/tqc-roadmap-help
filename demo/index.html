@@ -1526,12 +1526,13 @@ var UrlFetchApp = { fetch: function () { throw new Error("No network in the prev
  *                         Superintendents handout, each coded to the 2025 DESE Superintendent Performance Indicators
  *                         (stored per course in Eval Indicators). Course codes from earlier drafts are kept so class
  *                         pages, work, and progress stay linked; the ALE column carries the handout number.
- *   Onboarding            ALEs 1, 2, 3, 4, 5, and 8, the DISC/EQ assessment, and ALE 19 (an L90+: in person, 2.5 hours, on
+ *   Onboarding            ALEs 1, 2, 3, 5, 6, and 8, the DISC/EQ assessment, and ALE 19 (an L90+: in person, 2.5 hours, on
  *                         the summer welcome reception day; makeup by August 1). School Finance 101 timing is not final.
- *   Year 1                New Superintendent Finance Academy 27.5 h, ALEs 6, 7, 13, and 15, mentor 10 h, coach 15 h
- *                         (15 to 20).
- *   Years 2 and 3         One path across both years (choice "span"): the Core Learning Path (ALEs 9, 10, 11, 12, 14,
- *                         16, 17, and 18 plus standalone sessions until the path reaches the Academy's 33 hours) or the
+ *   Year 1                New Superintendent Finance Academy 27.5 h, ALEs 4, 12, and 15, mentor 10 h, coach 15 h
+ *                         (15 to 20). (PD Schedule Planning workbook, updated December 1, 2026: ALE 6 moved to
+ *                         Onboarding, ALEs 4 and 12 to Year 1, ALEs 7 and 13 to Years 2 and 3.)
+ *   Years 2 and 3         One path across both years (choice "span"): the Core Learning Path (ALEs 7, 9, 10, 11, 13,
+ *                         14, 16, 17, and 18 plus standalone sessions until the path reaches the Academy's 33 hours) or the
  *                         Superintendent Leadership Academy (33 h, ALE content built in). Coaching 15 h each year.
  *   Every year (1-3)      4 or more regional meetings and at least 1 conference (Spring, Fall, AASA, or Women in
  *                         Leadership Summit): count-based requirements from the Hours Log. Tight Times Tuesdays is
@@ -1565,13 +1566,13 @@ var SEED = {
   phases: [
     { level: 1, name: 'Onboarding', starts: '2027-03-01', ends: '2027-08-31', hours: '', electedMin: 0, choice: '',
       window: 'Point of hire (before July 1) through the summer welcome reception', badge: 'Onboarding Completion Badge',
-      description: 'ALEs 1, 2, 3, 4, 5, and 8 (board relations, the DESE portal, and listening tours), the DISC and EQ assessment, and the in-person Leveraging Your Behavioral Style debrief (ALE 19, an L90+ of 2.5 hours) on the summer welcome reception day: 8.5 hours. School Finance 101 is part of onboarding until its timing is set.' },
+      description: 'ALEs 1, 2, 3, 5, 6, and 8 (board relations, the DESE portal, communicating the vision, and listening tours), the DISC and EQ assessment, and the in-person Leveraging Your Behavioral Style debrief (ALE 19, an L90+ of 2.5 hours) on the summer welcome reception day. School Finance 101 is part of onboarding until its timing is set.' },
     { level: 2, name: 'Year 1', starts: '2027-09-01', ends: '2028-07-30', hours: '', electedMin: 0, choice: '',
       window: 'September 1 to July 30', badge: 'Year 1 Completion Badge',
-      description: 'The New Superintendent Finance Academy (27.5 hours), ALEs 6, 7, 13, and 15, a peer superintendent mentor (10 hours), and a coach (15 to 20 hours) who may stay with you through Year 3. Every year: 4 or more regional meetings and at least one conference.' },
+      description: 'The New Superintendent Finance Academy (27.5 hours), ALEs 4, 12, and 15 (conflict with the board, leading your team, and onboarding new board members), a peer superintendent mentor (10 hours), and a coach (15 to 20 hours) who may stay with you through Year 3. Every year: 4 or more regional meetings and at least one conference.' },
     { level: 3, name: 'Year 2', starts: '2028-09-01', ends: '2029-07-30', hours: '', electedMin: 0, choice: 'span',
       window: 'September 1 to July 30', badge: 'Year 2 Completion Badge',
-      description: 'Choose your path for Years 2 and 3: the Core Learning Path (ALEs 9, 10, 11, 12, 14, 16, 17, and 18 plus standalone sessions to match the Academy’s 33 hours) or the Superintendent Leadership Academy, which builds the ALE content in. Coaching continues at 15 hours, with regional meetings and a conference.' },
+      description: 'Choose your path for Years 2 and 3: the Core Learning Path (ALEs 7, 9, 10, 11, 13, 14, 16, 17, and 18 plus standalone sessions to match the Academy’s 33 hours) or the Superintendent Leadership Academy, which builds the ALE content in. Coaching continues at 15 hours, with regional meetings and a conference.' },
     { level: 4, name: 'Year 3', starts: '2029-09-01', ends: '2030-07-30', hours: '', electedMin: 0, choice: 'span',
       window: 'September 1 to July 30', badge: 'Year 3 Completion Badge',
       description: 'Finish the path you chose in Year 2. Coaching continues at 15 hours, with regional meetings and a conference. Finishing Year 3 earns the Year 3 Completion Badge and the MASA/TQC Pathway Certificate of Completion.' }
@@ -1611,14 +1612,14 @@ var SEED = {
   // kind: session (the superintendent marks it complete, or an admin records attendance) | external (an academy, event, or
   //       assessment, credited by an admin) | support (counts from logged hours: coaching, mentoring, meetings, conferences).
   courses: [
-    // Onboarding (8.5 hours): point of hire through the summer welcome reception.
+    // Onboarding: point of hire through the summer welcome reception.
     { code: 'BRD 101', ale: 1, phase: 1, standard: 4, competencies: 'LC 24', eval: '4d', title: 'School Board Relations 101', format: 'SuperSprint', status: 'Required', window: 'Point of hire to July 1', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Builds a positive, professional relationship with the school board', evidence: 'Plan for formal and informal board communication' },
     { code: 'BRD 102', ale: 2, phase: 1, standard: 4, competencies: 'LC 24, 11', eval: '4d, 3a', title: 'Ensuring a Successful First Board of Education Meeting', format: 'SuperSprint', status: 'Required', window: 'Point of hire to July 1', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Prepares and leads a successful first board of education meeting', evidence: 'First-meeting agenda and preparation checklist' },
     { code: 'BRD 104', ale: 3, phase: 1, standard: 4, competencies: 'LC 24, 1', eval: '4d, 1a', title: 'Planning a Board of Education Workshop', format: 'Leadership 90', status: 'Required', window: 'Point of hire to July 1', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Plans a board workshop that builds a high-functioning governance team', evidence: 'Board workshop plan and norms' },
-    { code: 'BRD 103', ale: 4, phase: 1, standard: 4, competencies: 'LC 24, 25', eval: '4d, 5d', title: 'Navigating Difficult Conversations and Conflict with the Board', format: 'Leadership 90', status: 'Required', window: 'Point of hire to July 1', series: 'BOARD', kind: 'session', modality: 'Virtual',
+    { code: 'BRD 103', ale: 4, phase: 2, standard: 4, competencies: 'LC 24, 25', eval: '4d, 5d', title: 'Navigating Difficult Conversations and Conflict with the Board', format: 'Leadership 90', status: 'Required', window: 'Year 1', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Navigates difficult conversations and conflict with the board professionally', evidence: 'A conflict-navigation plan for one real scenario' },
     { code: 'MGT 101', ale: 5, phase: 1, standard: 3, competencies: 'LC 15', eval: '3b', title: 'DESE Portal', format: 'Leadership 90', status: 'Required', window: 'June', series: 'MGTOPS', kind: 'session', modality: 'In person at MASA',
       indicator: 'Meets DESE submission requirements and deadlines through the portal', evidence: 'A first-year DESE submission calendar' },
@@ -1630,17 +1631,17 @@ var SEED = {
       indicator: 'Uses DISC and EQ results to leverage strengths and adapt behavioral style with staff and the board', evidence: 'Your individual report and growth-plan notes from the group debrief' },
     { code: 'EVT 101', phase: 1, standard: 5, competencies: 'LC 27', eval: '5a', title: 'Summer Welcome Reception for New Superintendents', format: 'Event', hours: '', status: 'Required', window: 'July', series: 'GROWTH', kind: 'external', modality: 'In person', provider: 'MASA',
       indicator: 'Builds a professional network with colleagues and MASA leadership', evidence: 'Attendance' },
-    { code: 'FIN 100', phase: 1, standard: 3, competencies: 'LC 16', eval: '3c', title: 'School Finance 101', format: 'Session', hours: '', status: 'Required', window: 'Timing to be confirmed: welcome reception day, later in onboarding, or Year 1', kind: 'session', modality: 'To be confirmed',
+    { code: 'FIN 100', phase: 1, standard: 3, competencies: 'LC 16', eval: '3c', title: 'School Finance 101', format: 'SuperSprint', status: 'Required', window: 'Timing to be confirmed: welcome reception day, later in onboarding, or Year 1', kind: 'session', modality: 'To be confirmed',
       indicator: 'Builds working finance language and a set of questions to guide conversations with a bookkeeper or CFO, or your own discovery', evidence: 'Your finance questions for the year' },
 
-    // Year 1: the New Superintendent Finance Academy, four ALEs, mentor, coach, and participation (57.5 hours).
+    // Year 1: the New Superintendent Finance Academy, three ALEs, mentor, coach, and participation.
     { code: 'FIN 101', phase: 2, standard: 3, competencies: 'LC 16, 17', eval: '3c', title: 'New Superintendent Finance Academy (setting the tax rate built in)', format: 'Academy', hours: 27.5, status: 'Required', window: 'August to June', kind: 'external', modality: 'In person at MASA', provider: 'MASA',
       indicator: 'Manages fiscal resources, including setting the tax rate, to support district goals', evidence: 'Academy completion (attendance rate)' },
-    { code: 'VIS 101', ale: 6, phase: 2, standard: 1, competencies: 'LC 2', eval: '1b', title: 'Communication for Success: Driving Vision', format: 'Leadership 90', status: 'Required', window: 'Year 1', series: 'VISION', kind: 'session', modality: 'Virtual',
+    { code: 'VIS 101', ale: 6, phase: 1, standard: 1, competencies: 'LC 2', eval: '1b', title: 'Communication for Success: Driving Vision', format: 'Leadership 90', status: 'Required', window: 'Point of hire to July 1', series: 'VISION', kind: 'session', modality: 'Virtual',
       indicator: 'Communicates the vision, mission, and goals to every stakeholder group', evidence: 'A communication plan for the district vision' },
-    { code: 'INS 205', ale: 7, phase: 2, standard: 1, competencies: 'LC 3, 8', eval: '1c, 2d', title: 'APR: Understanding Yours', format: 'Leadership 90', status: 'Required', window: 'Year 1', series: 'VISION', kind: 'session', modality: 'Virtual or in person at MASA',
+    { code: 'INS 205', ale: 7, option: 'CORE', standard: 1, competencies: 'LC 3, 8', eval: '1c, 2d', title: 'APR: Understanding Yours (State’s Accountability System)', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', series: 'VISION', kind: 'session', modality: 'Virtual or in person at MASA',
       indicator: 'Uses the APR and other district data to evaluate progress on the vision and goals', evidence: 'APR review and improvement targets' },
-    { code: 'VIS 102', ale: 13, phase: 2, standard: 1, competencies: 'LC 1, 32', eval: '1a, 5c', title: 'Strategic Planning: Why, What, and How', format: 'Leadership 90', status: 'Required', window: 'Year 1', series: 'VISION', kind: 'session', modality: 'Virtual',
+    { code: 'VIS 102', ale: 13, option: 'CORE', standard: 1, competencies: 'LC 1, 32', eval: '1a, 5c', title: 'Strategic Planning: Why, What, and How', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', series: 'VISION', kind: 'session', modality: 'Virtual',
       indicator: 'Develops a strategic plan with measurable goals and leads improvement through it', evidence: 'Strategic plan outline with leading and lagging indicators' },
     { code: 'CNF 101', ale: 15, phase: 2, standard: 4, competencies: 'LC 24', eval: '4d', title: 'Onboarding New Board Members', format: 'SuperSprint', status: 'Required', window: 'Spring (after board elections)', series: 'BOARD', kind: 'session', modality: 'Virtual',
       indicator: 'Plans how to onboard newly elected board members', evidence: 'Board member onboarding plan' },
@@ -1661,14 +1662,14 @@ var SEED = {
     { code: 'OPN 102', phase: 2, standard: 4, competencies: 'LC 19', title: 'Legislative Session Preview', format: 'SuperSprint', status: 'Open', window: 'January', kind: 'session', modality: 'Virtual', provider: 'The Quality Coach (sample offering)',
       indicator: 'Anticipates how pending legislation affects the district', evidence: 'Notes for a board legislative update' },
 
-    // Years 2 and 3: the Core Learning Path. The eight ALEs (Choice: part of the path) any time across both years.
+    // Years 2 and 3: the Core Learning Path. The nine ALEs (Choice: part of the path) any time across both years.
     { code: 'INS 201', ale: 9, option: 'CORE', standard: 2, competencies: 'LC 4, 9', eval: '2a, 2e', title: 'Instructional Leaders: Academic Council', format: 'SuperSprint', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'INSTR', modality: 'Virtual',
       indicator: 'Leads an academic council that aligns curriculum and builds a culture of professional learning', evidence: 'Academic council charter and agenda' },
     { code: 'INS 203', ale: 10, instructors: 'demo.coach@example.org', option: 'CORE', standard: 2, competencies: 'LC 5, 7, 8', eval: '2b, 2c, 2d', title: 'Instructional Leaders: Cycles', format: 'SuperSprint', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'INSTR', modality: 'Virtual',
       indicator: 'Sets cycles for reviewing curriculum, instructional practice, and student data from formative, benchmark, and summative assessments', evidence: 'A multi-year curriculum review cycle' },
     { code: 'INS 202', ale: 11, option: 'CORE', standard: 3, competencies: 'LC 11, 16, 17', eval: '3a, 3c', title: 'Alignment for Efficiency and Accountability', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
       indicator: 'Aligns policies, procedures, and resources to district goals for efficiency and accountability', evidence: 'An alignment map of reports, committees, and budget lines to district goals' },
-    { code: 'INS 204', ale: 12, option: 'CORE', standard: 4, competencies: 'LC 21, 32', eval: '4c, 5c', title: 'Leading Your Team', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'RELATE', modality: 'Virtual',
+    { code: 'INS 204', ale: 12, phase: 2, standard: 4, competencies: 'LC 21, 32', eval: '4c, 5c', title: 'Leading Your Team', format: 'Leadership 90', status: 'Required', window: 'Year 1', kind: 'session', series: 'RELATE', modality: 'Virtual',
       indicator: 'Builds positive relationships with the leadership team and leads it through change', evidence: 'Leadership team norms and meeting structure' },
     { code: 'MGT 201', ale: 14, option: 'CORE', standard: 3, competencies: 'LC 12, 6', eval: '3d, 3e', title: 'Onboarding, Orienting, and Retaining', format: 'Leadership 90', status: 'Choice', window: 'Years 2 and 3', kind: 'session', series: 'MGTOPS', modality: 'Virtual',
       indicator: 'Builds systems to recruit, onboard, orient, evaluate (with the state-approved educator evaluation system), and retain effective staff', evidence: 'Staff onboarding and retention plan' },
@@ -1689,9 +1690,9 @@ var SEED = {
       indicator: 'Refreshes the strategic plan with the board and community', evidence: 'Strategic plan update' },
     { code: 'OPN 302', option: 'CORE', standard: 5, competencies: 'LC 27, 29', title: 'Mentoring the Next New Superintendent', format: 'SuperSprint', status: 'Elected', window: 'Spring', kind: 'session', modality: 'Virtual', provider: 'The Quality Coach (sample standalone session)',
       indicator: 'Prepares to mentor a newly hired superintendent (a bridge toward Pathway 3)', evidence: 'Mentoring plan' },
-    // The Academy path: one 33-hour event that counts for the eight ALEs (their indicators are listed with it).
-    { code: 'ACA 201', option: 'SLU', standard: 5, competencies: 'LC 26, 27, 31', eval: '1a, 1b, 2a, 2b, 2c, 2d, 2e, 3a, 3c, 3d, 3e, 3f, 4a, 4c, 4e, 5c', title: 'Superintendent Leadership Academy (Saint Louis University)', format: 'Academy', hours: 33, status: 'Choice', window: 'Years 2 and 3', kind: 'external', modality: 'Cohort', provider: 'Saint Louis University',
-      indicator: 'Completes the cohort leadership academy, with ALEs 9, 10, 11, 12, 14, 16, 17, and 18 built in', evidence: 'Academy completion' },
+    // The Academy path: one 33-hour event that counts for the nine ALEs (their indicators are listed with it).
+    { code: 'ACA 201', option: 'SLU', standard: 5, competencies: 'LC 26, 27, 31', eval: '1a, 1b, 1c, 2a, 2b, 2c, 2d, 2e, 3a, 3c, 3d, 3e, 3f, 4a, 4e, 5c', title: 'Superintendent Leadership Academy (Saint Louis University)', format: 'Academy', hours: 33, status: 'Choice', window: 'Years 2 and 3', kind: 'external', modality: 'Cohort', provider: 'Saint Louis University',
+      indicator: 'Completes the cohort leadership academy, with ALEs 7, 9, 10, 11, 13, 14, 16, 17, and 18 built in', evidence: 'Academy completion' },
     // Coaching and participation in Years 2 and 3.
     { code: 'COA 201', phase: 3, standard: 5, competencies: 'LC 28, 29', title: 'Coaching (Year 2)', format: 'Coaching', hours: 15, status: 'Required', window: 'All year', kind: 'support', category: 'Coaching', modality: 'One-on-one',
       indicator: 'Continues work with a coach (15 to 20 hours), connecting it to the ALEs', evidence: 'Logged coaching hours' },
@@ -1711,7 +1712,7 @@ var SEED = {
   // still being designed, so the assignment starts unpublished for the instructor to finish.
   makeupModule: { code: 'ASM 102', moduleId: 'mmakeup019', title: 'Makeup option: due August 1',
     page: { id: 'mkpage019', title: 'If you missed the welcome reception debrief',
-      body: '<p>If you could not attend the welcome reception debrief or did not finish the DISC and EQ assessment on time, you have until <b>August 1</b> to make it up.</p><ol><li>Finish the DISC and EQ assessment from the link MASA and TQC sent you.</li><li>Open your individual report when TQC sends it.</li><li>Complete the makeup activity below, or join a makeup session if one is offered.</li></ol><p><i>The makeup format is still being designed. Your instructor will update this page.</i></p>' },
+      body: '<p>If you could not attend the welcome reception debrief or did not finish the DISC and EQ assessment on time, you have until <b>August 1</b> to make it up.</p><ol><li>Finish the DISC and EQ assessment from the link MASA and TQC sent you.</li><li>Open your individual report when TQC sends it.</li><li>Complete the make-up course and the reflection below.</li><li>Schedule your 30-minute one-on-one.</li></ol><p>The make-up is the behavioral style and EQ course in the LMS plus a 30-minute one-on-one, arranged with Lori, Clint, or Joe.</p>' },
     assignment: { id: 'mkasg019', title: 'Makeup: reflect on your behavioral style (draft)',
       details: 'Using your individual DISC and EQ report, describe two strengths you will leverage and one adaptation you will practice with your leadership team or board. Due August 1.' } },
 
@@ -1896,27 +1897,27 @@ var SEED = {
       done: seedDoneThrough_(2).concat(['INS 201']),
       inProgress: [['INS 202', 25]], hours: seedYear1Hours_().concat([['Coaching', 3, 4], ['Regional Meetings', 3, 4, 2]]), choices: { 3: 'CORE' } },
     { name: 'Lisa Leslie', evaluation: 'MARE', email: 'lleslie.sample@example.org', district: 'Sample District B', startDate: '2026-04-01', cohort: 'C-SAMPLE-2026', mentor: 'Dr. Sample Mentor B',
-      done: seedDoneThrough_(1).concat(['VIS 101']), inProgress: [['VIS 102', 40]],
+      done: seedDoneThrough_(1).concat(['BRD 103']), inProgress: [['INS 204', 40]],
       hours: [['Coaching', 2, 3], ['Mentoring', 2, 1], ['Regional Meetings', 2, 2, 1]], choices: {} },
     { name: 'Jerry Rice', evaluation: 'LOCAL', localName: 'Sample District C Board Evaluation', email: 'jrice.sample@example.org', district: 'Sample District C', startDate: '2024-04-01', cohort: 'C-SAMPLE-2024', mentor: 'Dr. Sample Mentor A',
       done: seedDoneThrough_(2).concat(['ACA 201']),
       inProgress: [], hours: seedYear1Hours_().concat([['Coaching', 3, 15]], seedParticipation_(3), [['Coaching', 4, 15]], seedParticipation_(4)), choices: { 3: 'SLU' } },
     { name: 'Sue Bird', evaluation: 'MSBA', email: 'sbird.sample@example.org', district: 'Sample District D', startDate: '2024-04-01', cohort: 'C-SAMPLE-2024', mentor: 'Dr. Sample Mentor B',
-      done: seedDoneThrough_(2).concat(['INS 201', 'INS 203', 'INS 202', 'INS 204', 'MGT 201', 'MGT 202', 'MGT 203', 'MGT 204', 'OPN 201', 'OPN 203', 'OPN 301']),
+      done: seedDoneThrough_(2).concat(['INS 201', 'INS 203', 'INS 202', 'INS 205', 'VIS 102', 'MGT 201', 'MGT 202', 'MGT 203', 'MGT 204', 'OPN 201', 'OPN 203', 'OPN 301']),
       inProgress: [], hours: seedYear1Hours_().concat([['Coaching', 3, 16]], seedParticipation_(3), [['Coaching', 4, 15]], seedParticipation_(4)), choices: { 3: 'CORE' } },
     { name: 'Barry Sanders', email: 'bsanders.sample@example.org', district: 'Sample District E', startDate: '2027-04-01', cohort: 'C-SAMPLE-2027',
       done: [], inProgress: [], hours: [], choices: {} },
     { name: 'Candace Parker', evaluation: 'MARE', email: 'cparker.sample@example.org', district: 'Sample District F', startDate: '2025-04-01', cohort: 'C-SAMPLE-2025',
-      done: ['BRD 101', 'BRD 102', 'BRD 103', 'BRD 104', 'REL 101', 'MGT 101', 'VIS 101', 'VIS 102', 'FIN 101'], inProgress: [],
+      done: ['BRD 101', 'BRD 102', 'BRD 103', 'BRD 104', 'REL 101', 'MGT 101', 'VIS 101', 'INS 204', 'FIN 101'], inProgress: [],
       hours: [['Coaching', 2, 7], ['Regional Meetings', 2, 4, 2]], choices: {} },
     { name: 'Peyton Manning', evaluation: 'MSBA', email: 'pmanning.sample@example.org', district: 'Sample District G', startDate: '2024-04-01', cohort: 'C-SAMPLE-2024', mentor: 'Dr. Sample Mentor C',
-      done: seedDoneThrough_(2).concat(['INS 201', 'INS 203', 'INS 202', 'INS 204']),
+      done: seedDoneThrough_(2).concat(['INS 201', 'INS 203', 'INS 202', 'INS 205']),
       inProgress: [['MGT 201', 50]], hours: seedYear1Hours_().concat([['Coaching', 3, 15]], seedParticipation_(3), [['Coaching', 4, 6], ['Regional Meetings', 4, 2, 1]]), choices: { 3: 'CORE' } },
     { name: 'Maya Moore', evaluation: 'LOCAL', localName: 'Sample District H Superintendent Review', email: 'mmoore.sample@example.org', district: 'Sample District H', startDate: '2025-04-01', cohort: 'C-SAMPLE-2025',
       done: seedDoneThrough_(2).concat(['MGT 201', 'MGT 202']),
       inProgress: [['MGT 203', 60]], hours: seedYear1Hours_().concat([['Coaching', 3, 6], ['Conferences', 3, 6, 1]]), choices: { 3: 'CORE' } },
     { name: 'Reggie White', email: 'rwhite.sample@example.org', district: 'Sample District I', startDate: '2026-04-01', cohort: 'C-SAMPLE-2026',
-      done: ['BRD 101', 'BRD 102', 'BRD 103', 'REL 101', 'MGT 101', 'ASM 101'], inProgress: [['BRD 104', 30]], hours: [['Coaching', 2, 2]], choices: {} },
+      done: ['BRD 101', 'BRD 102', 'VIS 101', 'REL 101', 'MGT 101', 'ASM 101'], inProgress: [['BRD 104', 30]], hours: [['Coaching', 2, 2]], choices: {} },
     { name: 'Diana Taurasi', email: 'dtaurasi.sample@example.org', district: 'Sample District J', startDate: '2024-04-01', cohort: 'C-SAMPLE-2024', mentor: 'Dr. Sample Mentor C',
       done: seedDoneThrough_(2).concat(['INS 201', 'INS 203', 'INS 202', 'MGT 201', 'MGT 202', 'MGT 203', 'OPN 202']),
       inProgress: [['MGT 204', 40]], hours: seedYear1Hours_().concat([['Coaching', 3, 15]], seedParticipation_(3), [['Coaching', 4, 10], ['Regional Meetings', 4, 6, 3]]), choices: { 3: 'CORE' } }
@@ -1925,8 +1926,8 @@ var SEED = {
 
 /** Sample completions through a phase: 1 = Onboarding, 2 = Onboarding and Year 1 (the required events only). */
 function seedDoneThrough_(phase) {
-  var onboarding = ['ASM 101', 'ASM 102', 'BRD 101', 'BRD 102', 'BRD 103', 'BRD 104', 'MGT 101', 'REL 101', 'EVT 101', 'FIN 100'];
-  var year1 = ['FIN 101', 'VIS 101', 'INS 205', 'VIS 102', 'CNF 101'];
+  var onboarding = ['ASM 101', 'ASM 102', 'BRD 101', 'BRD 102', 'BRD 104', 'VIS 101', 'MGT 101', 'REL 101', 'EVT 101', 'FIN 100'];
+  var year1 = ['FIN 101', 'BRD 103', 'INS 204', 'CNF 101'];
   return phase >= 2 ? onboarding.concat(year1) : onboarding.slice();
 }
 /** Sample hours for a finished Year 1: coach 15, mentor 10, 4 regional meetings, and a conference. */
@@ -2010,7 +2011,7 @@ var HEADERS = {
   SUBS: ['Request ID', 'Email', 'Course Code', 'Evidence', 'Status', 'Requested On', 'Decided By', 'Decided On', 'Note'],
   COURSES: ['Code', 'Link', 'Course Title', 'Phase', 'Status', 'Format', 'Hours', 'Window', 'Option', 'Series', 'Kind', 'Category',
     'Standard #', 'DESE Competencies', 'Level', 'Indicator', 'Evidence', 'Modality', 'Provider', 'Minutes', 'Active', 'Session Date', 'Session Time', 'Instructor Emails', 'ALE', 'Eval Indicators', 'Count Required', 'Area', 'Source Code',
-    'Recording Link', 'Location', 'Designer', 'Facilitator', 'Registration Opens', 'Registration Closes', 'Plan Status', 'Planning Notes', 'Enroll To Take', 'Roadmap Workshops', 'Seat Limit'],
+    'Recording Link', 'Location', 'Designer', 'Facilitator', 'Registration Opens', 'Registration Closes', 'Plan Status', 'Planning Notes', 'Enroll To Take', 'Roadmap Workshops', 'Seat Limit', 'Design Status'],
   SUPTS: ['Name', 'Email', 'District', 'Title', 'Start Date', 'Year 1 Starts', 'Coach', 'Mentor', 'Current Level', 'Courses Completed', 'Active',
     'Evaluation System', 'Local Evaluation Name', 'Evaluation File', 'Certificate Awarded', 'Coach Email', 'Mentor Email'],
   PROGRESS: ['Email', 'Course Code', 'Status', 'Completion %', 'Completed On', 'Source', 'Updated', 'Note'],
@@ -4273,7 +4274,7 @@ function pathwayUpToDate_() {
   return flags.SHARING_MODEL === '2026-11-people' && flags[PATHWAY_MODEL_PROP] === '2026-10' && flags.COURSE_FORMATS === '2026-10' && flags.OPTION_PHASES === '2026-11' && flags.CERT_COLUMN === '2026-11' &&
     flags.ACCESS_MODEL === '2026-11' && flags[STANDALONE_PROP] === '2026-11' &&
     flags[CLASS_PAGES_PROP] === '2026-11' && flags[ENROLLMENT_PROP] === '2026-11' && flags[TEACHING_PROP] === '2026-11' && flags[COURSES_V2_PROP] === '2026-11' && flags[CATALOG_PROP] === '2026-11-11' &&
-    flags[ALE_PROP] === '2026-11-12' && flags.SITE_NAME === '2026-11' && flags[PD_SCHEDULE_PROP] === PD_SCHEDULE_VERSION;
+    flags[ALE_PROP] === '2026-11-12' && flags.SITE_NAME === '2026-11' && flags[PD_SCHEDULE_PROP] === PD_SCHEDULE_VERSION && flags[PD_SCHEDULE2_PROP] === PD_SCHEDULE2_VERSION;
 }
 
 /** Runs any one-time update that is due (before sign-in too: the sign-in page needs the Accounts tab). */
@@ -4289,7 +4290,7 @@ function ensurePathwayModel_() {
   if (props.getProperty(PATHWAY_MODEL_PROP) === '2026-10' && props.getProperty('COURSE_FORMATS') === '2026-10' && props.getProperty('OPTION_PHASES') === '2026-11' && props.getProperty('CERT_COLUMN') === '2026-11' &&
     props.getProperty('ACCESS_MODEL') === '2026-11' && props.getProperty(STANDALONE_PROP) === '2026-11' &&
     props.getProperty(CLASS_PAGES_PROP) === '2026-11' && props.getProperty(ENROLLMENT_PROP) === '2026-11' && props.getProperty(TEACHING_PROP) === '2026-11' && props.getProperty(COURSES_V2_PROP) === '2026-11' && props.getProperty(CATALOG_PROP) === '2026-11-11' &&
-    props.getProperty(ALE_PROP) === '2026-11-12' && props.getProperty('SITE_NAME') === '2026-11' && props.getProperty(PD_SCHEDULE_PROP) === PD_SCHEDULE_VERSION) return [];
+    props.getProperty(ALE_PROP) === '2026-11-12' && props.getProperty('SITE_NAME') === '2026-11' && props.getProperty(PD_SCHEDULE_PROP) === PD_SCHEDULE_VERSION && props.getProperty(PD_SCHEDULE2_PROP) === PD_SCHEDULE2_VERSION) return [];
   var done = [];
   withLock_(function () {
     if (props.getProperty(PATHWAY_MODEL_PROP) === '2026-10') return;
@@ -4341,7 +4342,7 @@ function ensurePathwayModel_() {
     props.setProperty(PATHWAY_MODEL_PROP, '2026-10');
   });
   resetRequestMemo_(); // tabs may have been renamed, archived, or added
-  done = done.concat(moveToStandalone_()).concat(moveToClassPages_()).concat(moveToEnrollment_()).concat(moveToTeaching_()).concat(moveToCoursesV2_()).concat(moveToCatalog1111_()).concat(moveToAle1112_()).concat(moveToPdSchedule1201_());
+  done = done.concat(moveToStandalone_()).concat(moveToClassPages_()).concat(moveToEnrollment_()).concat(moveToTeaching_()).concat(moveToCoursesV2_()).concat(moveToCatalog1111_()).concat(moveToAle1112_()).concat(moveToPdSchedule1201_()).concat(moveToPdSchedule1202_());
   renameSite_();
   if (done.length) log_('Pathway update', '', 'Moved to the New/Early Career Superintendent Pathway', done.join('; '));
   if (props.getProperty('COURSE_FORMATS') !== '2026-10') {
@@ -11069,14 +11070,15 @@ function getPdSchedule() {
   var sessions = getCourses_().filter(function (c) {
     var r = raw[c.code] || {};
     var planned = ['Designer', 'Facilitator', 'Planning Notes', 'Plan Status'].some(function (k) { return String(r[k] || '').trim(); });
-    return (c.phase === 1 || c.phase === 2) && (planned || (c.status === 'Required' && c.kind === 'session'));
+    // Every year: Onboarding and Year 1, and the Years 2 and 3 path (its ALEs, the Academy, and scheduled standalone sessions).
+    return ((c.phase >= 1 && c.phase <= 4) || c.option) && (planned || (c.status === 'Required' && c.kind === 'session') || (c.option && c.kind === 'session' && c.ale));
   }).map(function (c) {
     var r = raw[c.code] || {}, m = mats[c.code] || { docs: [], surveys: [] }, sv = m.surveys[0];
-    return { code: c.code, title: c.title, ale: c.ale, phase: c.phase, stage: phaseName[c.phase] || ('Phase ' + c.phase), format: c.format, kind: c.kind,
+    return { code: c.code, title: c.title, ale: c.ale, phase: c.phase || 3, stage: c.phase ? phaseName[c.phase] || ('Phase ' + c.phase) : 'Years 2 and 3', format: c.format, kind: c.kind,
       indicators: (c.evalIndicators || []).map(function (x) { return x.id; }), sessionDate: c.sessionDate, sessionTime: c.sessionTime, link: c.link, recording: c.recording,
       modality: c.modality, location: c.location, designer: String(r.Designer || ''), facilitator: String(r.Facilitator || ''),
-      regOpens: ymd_(r['Registration Opens']), regCloses: ymd_(r['Registration Closes']), planStatus: String(r['Plan Status'] || ''), planningNotes: String(r['Planning Notes'] || ''),
-      instructors: c.instructors, docs: m.docs, enrollToTake: c.enrollToTake, times: c.times, enrolled: enrolled[c.code] || { total: 0, byTime: {} }, survey: sv ? { id: sv.id, published: sv.published, opens: sv.opens, responses: counts[c.code + '#' + sv.id] || 0 } : null };
+      regOpens: ymd_(r['Registration Opens']), regCloses: ymd_(r['Registration Closes']), planStatus: String(r['Plan Status'] || ''), planningNotes: String(r['Planning Notes'] || ''), designStatus: String(r['Design Status'] || ''),
+      instructors: c.instructors, docs: m.docs, option: c.option, enrollToTake: c.enrollToTake, times: c.times, enrolled: enrolled[c.code] || { total: 0, byTime: {} }, survey: sv ? { id: sv.id, published: sv.published, opens: sv.opens, responses: counts[c.code + '#' + sv.id] || 0 } : null };
   }).sort(function (a, b) {
     return a.phase - b.phase || (a.sessionDate ? 0 : 1) - (b.sessionDate ? 0 : 1) || String(a.sessionDate).localeCompare(String(b.sessionDate)) || (a.ale || 99) - (b.ale || 99);
   });
@@ -11084,7 +11086,7 @@ function getPdSchedule() {
     return { section: String(r.Section || ''), item: String(r.Item || ''), detail: String(r.Detail || ''), date: ymd_(r.Date) || String(r.Date || ''), owner: String(r.Owner || ''),
       status: String(r.Status || ''), notes: String(r.Notes || '') };
   }) : [];
-  return { sessions: sessions, plan: plan, statuses: PLAN_STATUSES, surveyCredit: surveyCreditOn_(), today: todayYmd_() };
+  return { sessions: sessions, plan: plan, statuses: PLAN_STATUSES, designStatuses: DESIGN_STATUSES, surveyCredit: surveyCreditOn_(), today: todayYmd_() };
 }
 
 /** Admin: change one session's schedule and planning details. Returns the refreshed schedule. */
@@ -11099,6 +11101,8 @@ function savePdSession(code, f) {
   var link = linkOk('link', 'Zoom link'), recording = linkOk('recording', 'recording link');
   var status = String(f.planStatus || '').trim();
   if (status && PLAN_STATUSES.indexOf(status) === -1) throw new Error('Choose a plan status.');
+  var design = f.designStatus === undefined ? null : String(f.designStatus || '').trim();
+  if (design && DESIGN_STATUSES.indexOf(design) === -1) throw new Error('Choose a design status.');
   var cut = function (k, n) { return String(f[k] || '').trim().slice(0, n); };
   var dateChanged = false;
   withLock_(function () {
@@ -11113,6 +11117,7 @@ function savePdSession(code, f) {
     r.Designer = cut('designer', 120); r.Facilitator = cut('facilitator', 120);
     r['Registration Opens'] = opens ? toSheetDate_(opens) : ''; r['Registration Closes'] = closes ? toSheetDate_(closes) : '';
     r['Plan Status'] = status; r['Planning Notes'] = cut('planningNotes', 2000);
+    if (design !== null) r['Design Status'] = design;
     writeTable_(SHEETS.COURSES, HEADERS.COURSES, rows);
     // The session survey opens on the session date: move it with the date (only surveys still unanswered).
     if (dateChanged) {
@@ -11550,6 +11555,118 @@ function businessRoadmapFor_(email, titles) {
     mine[code].workshops.forEach(function (w) { (by[w] = by[w] || []).push({ code: code, title: titles[code] || code, on: mine[code].on }); });
   });
   return BUSINESS_ROADMAP_WORKSHOPS.filter(function (w) { return by[w.id]; }).map(function (w) { return { id: w.id, title: w.title, topics: w.topics, courses: by[w.id] }; });
+}
+
+/* ------------------------------------------------------------------ */
+/* The updated workbook (PD Schedule Planning, December 1, 2026 rev.)  */
+/* ------------------------------------------------------------------ */
+/*
+ * The revised workbook schedules every session through January 2028 and moves five ALEs between years (Seed.js): ALE 6
+ * to Onboarding, ALEs 4 and 12 to Year 1, ALEs 7 and 13 to the Years 2 and 3 Core Learning Path. Its Designer column
+ * also carries a design status ("Complete", "Revise"), kept in the Courses "Design Status" column. Times written
+ * "11:30/3:30" are two sessions that day. The workbook's per-person tabs (Clint, Joe, Lori) are the PD Schedule's
+ * "Responsibilities" filter. moveToPdSchedule1202_ applies it once: the catalog moves (applySeedCatalog_), then these
+ * values overwrite the schedule cells they fill (an admin's Zoom and recording links are kept).
+ */
+var PD_SCHEDULE_1202 = [
+  { code: 'BRD 101', date: '2027-05-04', time: '11:30/3:30', design: 'Complete', facilitator: 'Clint', modality: 'Zoom live or recorded', notes: 'Session type: Supersprint.' },
+  { code: 'BRD 102', date: '2027-05-11', time: '11:30/3:30', design: 'Complete', facilitator: 'Clint', modality: 'Zoom live or recorded', notes: 'Session type: Supersprint.' },
+  { code: 'VIS 101', date: '2027-05-18', time: '3:00-4:30', design: 'Complete', facilitator: 'Clint', modality: 'Zoom live or recorded', notes: 'Session type: L90. Moved from Year 1 to Onboarding (December 1, 2026 workbook).' },
+  { code: 'REL 101', date: '2027-06-01', time: '11:30', design: 'Complete', facilitator: 'Clint', modality: 'Zoom live or recorded', notes: 'Session type: Supersprint.' },
+  { code: 'ASM 102', date: '2027-06-15', time: 'TBD', designer: 'TQC', facilitator: 'LVL/Clint/Joe', modality: 'In person', location: 'Welcome reception day, July',
+    notes: 'Session type: L90+ (2.5 hrs). MASA welcome email on hire; MASA follow-up email with the DISC and EQ link and deadline (TQC writes the instructions); TQC assembles results, designs and delivers individual reports digitally; three breakout groups of 20. Assessment due before the debrief. ' +
+      'Make-up (ALE 19M), Behavioral style/EQ session and debrief: complete the course in the LMS plus a 30-minute one-on-one as arranged with Lori, Clint, or Joe; by August 1, 2027 (designer TQC, facilitator Lori).' },
+  { code: 'FIN 100', date: '2027-06-15', time: 'TBD', modality: 'Async', location: 'Welcome reception day, onboarding, or Year 1',
+    notes: 'Session type: Supersprint. Working language plus a question set for superintendents with or without a bookkeeper, CFO, or finance expert (not in the TQC contract currently). Timing not final.' },
+  { code: 'MGT 101', date: '2027-07-06', time: '11:30/3:30', designer: 'Joe', facilitator: 'Joe', modality: 'Async', notes: 'Session type: L90.' },
+  { code: 'BRD 104', date: '2027-08-04', time: '3:00-4:30', design: 'Revise', facilitator: 'Clint', modality: 'Zoom live or recorded', notes: 'Session type: L90.' },
+  { code: 'CNF 101', date: '2027-02-09', time: '11:30', facilitator: 'Clint', modality: 'Async', notes: 'Session type: Supersprint. Dates in the workbook notes: February 9, 2027 and February 8, 2028.' },
+  { code: 'BRD 103', date: '2027-09-01', time: '3:00-4:30', designer: 'Lori', facilitator: 'Clint/Lori', modality: 'Zoom live or recorded', notes: 'Session type: L90. Moved from Onboarding to Year 1 (December 1, 2026 workbook).' },
+  { code: 'INS 204', date: '2027-09-15', time: '11:00-12:30', designer: 'Lori', facilitator: 'Clint', modality: 'Zoom live or recorded', notes: 'Session type: L90. Moved from Year 2 to Year 1 (December 1, 2026 workbook).' },
+  { code: 'FIN 101', notes: 'Session type: Academy. Baseline financial understanding and support.' },
+  { code: 'MEN 101', designer: 'MASA', modality: 'N/A', notes: 'Align mentor work to the ALEs.' },
+  { code: 'COA 101', designer: 'John J / Lori', facilitator: 'None; coaches may attend ALE sessions alongside the superintendents they coach', modality: 'N/A',
+    notes: 'Lori VanLeer trains coaches on how to use ALE sessions and anchor documents during coaching sessions, summer 2027 and beyond.' },
+  { code: 'INS 205', date: '2027-07-20', time: 'TBD', designer: 'Joe', facilitator: 'Joe', modality: 'In person', location: 'MASA',
+    notes: 'Session type: L90. We recommend Year 2 for Cohort 1 (P2C1-27/28 = Pathway 2, Cohort 1, first-year superintendents in 2027-28); this date is open to Year 2 superintendents in 2027-28. Moved to Years 2 and 3 (December 1, 2026 workbook).' },
+  { code: 'VIS 102', date: '2027-07-20', time: 'TBD', designer: 'Clint/Joe', facilitator: 'Clint/Joe', modality: 'In person', location: 'MASA', notes: 'Session type: L90. Moved to Years 2 and 3 (December 1, 2026 workbook).' },
+  { code: 'INS 202', date: '2027-09-01', time: '3:00-4:30', designer: 'LVL/Clint/Joe', facilitator: 'Joe/Lori', modality: 'Async', notes: 'Session type: L90.' },
+  { code: 'INS 203', date: '2027-10-06', time: '11:30/3:00', designer: 'Joe', facilitator: 'Joe', modality: 'Async', notes: 'Session type: Supersprint. Recommended Year 2.' },
+  { code: 'INS 201', date: '2027-10-20', time: '11:30/3:00', design: 'Complete', facilitator: 'Joe/Lori', modality: 'Zoom live or recorded', notes: 'Session type: Supersprint.' },
+  { code: 'MGT 201', date: '2027-12-01', designer: 'Clint', facilitator: 'Clint/Joe', modality: 'Async', notes: 'Session type: L90.' },
+  { code: 'MGT 202', date: '2028-01-05', designer: 'Clint/Joe', facilitator: 'Clint/Joe', modality: 'Async', notes: 'Session type: L90.' },
+  { code: 'MGT 203', date: '2028-01-19', time: '10:00-2:30', designer: 'LVL/Clint/Joe', facilitator: 'LVL/Clint/Joe', modality: 'In person', location: 'MASA', notes: 'Session type: L90.' },
+  { code: 'MGT 204', date: '2028-01-19', time: '10:00-2:30', designer: 'Joe/Lori', facilitator: 'Clint/Lori', modality: 'In person', location: 'MASA', notes: 'Session type: L90.' },
+  { code: 'ACA 201', notes: 'ALE content and facilitation embedded for continuity (the alternate completion option).' }
+];
+var DESIGN_STATUSES = ['In progress', 'Revise', 'Complete'];
+/** "11:30/3:30" (two sessions that day) -> "11:30 or 3:30 (two sessions: attend either one)". */
+function workbookTime_(t) {
+  t = String(t || '').trim();
+  var m = t.match(/^(\d{1,2}(?::\d{2})?)\s*\/\s*(\d{1,2}(?::\d{2})?)$/);
+  return m ? m[1] + ' or ' + m[2] + ' (two sessions: attend either one)' : t;
+}
+
+var PD_SCHEDULE2_PROP = 'PD_SCHEDULE2';
+var PD_SCHEDULE2_VERSION = '2026-12-02';
+function moveToPdSchedule1202_() {
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty(PD_SCHEDULE2_PROP) === PD_SCHEDULE2_VERSION) return [];
+  var done = [];
+  withLock_(function () {
+    if (props.getProperty(PD_SCHEDULE2_PROP) === PD_SCHEDULE2_VERSION) return;
+    if (!ss_().getSheetByName(SHEETS.COURSES)) return;
+    done = done.concat(applySeedCatalog_('the updated PD schedule (ALE 6 to Onboarding, ALEs 4 and 12 to Year 1, ALEs 7 and 13 to Years 2 and 3)'));
+    var rows = readTable_(SHEETS.COURSES), by = {}, n = 0, moved = {};
+    rows.forEach(function (r) { by[String(r.Code)] = r; });
+    PD_SCHEDULE_1202.forEach(function (s) {
+      var r = by[s.code];
+      if (!r) return;
+      var set = function (col, v) { if (v !== undefined && String(r[col] === undefined ? '' : r[col]) !== String(v)) { r[col] = v; n++; } };
+      if (s.date) { if (ymd_(r['Session Date']) !== s.date) moved[s.code] = s.date; set('Session Date', toSheetDate_(s.date)); }
+      if (s.time) set('Session Time', workbookTime_(s.time));
+      if (s.designer) set('Designer', s.designer);
+      if (s.facilitator) set('Facilitator', s.facilitator);
+      if (s.design) set('Design Status', s.design);
+      if (s.modality) set('Modality', s.modality);
+      if (s.location) set('Location', s.location);
+      if (s.notes) set('Planning Notes', s.notes);
+      if (!String(r['Plan Status'] || '').trim()) set('Plan Status', 'Not started');
+      if (String(r.Kind || 'session') === 'session' && /^(|false)$/i.test(String(r['Enroll To Take'] === undefined ? '' : r['Enroll To Take']).trim()) && !/^business$/i.test(String(r.Area || ''))) set('Enroll To Take', true);
+    });
+    writeTable_(SHEETS.COURSES, HEADERS.COURSES, rows);
+    if (n) done.push('PD schedule updated (' + n + ' cells, ' + Object.keys(moved).length + ' new session dates)');
+    resetRequestMemo_();
+    // Unanswered session surveys open on the new dates; every live session has one.
+    var answered = {};
+    if (tabByName_(SHEETS.SURVEY)) readTable_(SHEETS.SURVEY).forEach(function (r) { answered[String(r['Item ID'])] = true; });
+    var mats = readTable_(SHEETS.MATERIALS), hit = 0;
+    mats.forEach(function (m) {
+      var d = moved[String(m.Code)];
+      if (d && /^survey$/i.test(String(m.Type)) && !answered[String(m['Material ID'])]) { m['Available From'] = toSheetDate_(d); hit++; }
+      // The ALE 19 make-up page, when it still has the original placeholder text.
+      if (String(m['Material ID']) === SEED.makeupModule.page.id && /still being designed/i.test(String(m.Body || ''))) { m.Body = sanitizeHtml_(SEED.makeupModule.page.body, 60000); hit++; }
+    });
+    if (hit) writeTable_(SHEETS.MATERIALS, HEADERS.MATERIALS, mats);
+    resetRequestMemo_();
+    getCourses_().filter(function (c) { return c.kind === 'session'; }).forEach(function (c) { ensureSessionSurvey_(c.code); });
+    // Sample people (the demo): enrolled in the sessions now on their pathway, so the demo still opens them.
+    var ens = readTable_(SHEETS.ENROLL), have = {}, adds = 0, ctx = pathwayContext_();
+    ens.forEach(function (r) { have[norm_(r.Email) + '#' + r.Code] = true; });
+    readTable_(SHEETS.SUPTS).filter(function (r) { return isSampleEmail_(r.Email) && isTrue_(r.Active, true); }).forEach(function (r) {
+      var email = norm_(r.Email), P = pathwayStatus_(email, ctx);
+      getCourses_().filter(function (c) { return c.enrollToTake; }).forEach(function (c) {
+        var e = P.events[c.code];
+        if (!e || e.done || have[email + '#' + c.code] || isOpenOffering_(c)) return;
+        ens.push({ 'Email': email, 'Code': c.code, 'Status': 'Enrolled', 'Enrolled On': new Date(), 'Enrolled By': 'sample', 'Time': (c.times || [])[0] || '' }); adds++;
+      });
+    });
+    if (adds) writeTable_(SHEETS.ENROLL, HEADERS.ENROLL, ens);
+    updateSummaryColumns_(readTable_(SHEETS.SUPTS).map(function (r) { return norm_(r.Email); }).filter(Boolean));
+    props.setProperty(PD_SCHEDULE2_PROP, PD_SCHEDULE2_VERSION);
+  });
+  resetRequestMemo_();
+  return done;
 }
 
 </script>
@@ -12664,7 +12781,7 @@ window.HELP_TOPICS = [
   { id: 'phases-tab', video: 'phases', roles: ['sup', 'coach', 'masa'], title: 'Use the Phases tab', fig: 'phases', requires: ['pathwayStatus_'],
     show: { view: 'phases', target: '[data-act="phase"]', tip: 'Choose a phase to see its events and requirements.' },
     steps: ['Open **Phases**. The four cards show Onboarding, Year 1, Year 2, and Year 3 with earned hours, required events, and badge status.',
-      'Click a phase card. Its detail lists required events, the Years 2 and 3 path, and learning hours for that phase. Onboarding is 8.5 hours (ALEs 1-5, 8, and 19); Year 1 is 57.5 (the Finance Academy, ALEs 6, 7, 13, and 15, mentor, and coach).',
+      'Click a phase card. Its detail lists required events, the Years 2 and 3 path, and learning hours for that phase. Onboarding is 9 hours (ALEs 1, 2, 3, 5, 6, 8, and 19, and School Finance 101); Year 1 is 56 (the Finance Academy, ALEs 4, 12, and 15, mentor 10, and coach 15).',
       'Click any class title to open materials, assignments, and completion information. **Back** returns to the selected phase.'] },
   { id: 'coming-up' , video: 'your-pathway', roles: ['sup'], title: 'See what’s coming up', fig: 'comingup', requires: ['scheduleFor_'],
     show: { view: 'roadmap', target: '.coming-up', tip: 'Your next sessions, coaching, and assignments.' },
@@ -12714,8 +12831,8 @@ window.HELP_TOPICS = [
   { id: 'strand', video: 'enrolling', roles: ['sup'], title: 'Choose your Years 2 and 3 path', requires: ['chooseOption'],
     show: { view: 'catalog', target: '.cat-choice, .cat-mine', tip: 'Years 2 and 3: choose your path.' },
     steps: ['In Year 2 you choose one path for Years 2 and 3. Find it in the **Course Catalog** or in Year 2 on My Pathway.',
-      '**Core Learning Path**: ALEs 9, 10, 11, 12, 14, 16, 17, and 18, any time across both years, plus standalone sessions you enroll in until the path reaches 33 hours (the Academy’s hours).',
-      '**Superintendent Leadership Academy**: a 33-hour cohort academy (apply; fee). The ALE content is built in, so it counts for the eight ALEs.',
+      '**Core Learning Path**: ALEs 7, 9, 10, 11, 13, 14, 16, 17, and 18, any time across both years, plus standalone sessions you enroll in until the path reaches 33 hours (the Academy’s hours).',
+      '**Superintendent Leadership Academy**: a 33-hour cohort academy (apply; fee). The ALE content is built in, so it counts for the nine ALEs.',
       'Click **Choose this**. You can change it until you start; after that, ask your coach. Finish the path by the end of Year 3; the Year 3 Completion Badge and the certificate of completion need it.'] },
   { id: 'log-hours', video: 'hours', roles: ['sup', 'coach'], title: 'Log coaching, mentoring, and other hours', fig: 'hours', requires: ['logHours'],
     show: { view: 'hours', target: '[data-act="log-hours"]', tip: 'Log hours here.' },
@@ -15938,7 +16055,17 @@ window.HELP_TOPICS = [
     var R = S.pd, stages = [];
     R.sessions.forEach(function (x) { if (stages.indexOf(x.stage) < 0) stages.push(x.stage); });
     var stage = stages.indexOf(S.pdStage) > -1 ? S.pdStage : 'all';
-    var list = R.sessions.filter(function (x) { return stage === 'all' || x.stage === stage; });
+    // Responsibilities (the workbook's per-person tabs): designers and facilitators named in the schedule.
+    var NICK = { lvl: 'Lori' };
+    var peopleIn = function (txt) { return String(txt || '').split(/\s*(?:\/|,|&|\band\b)\s*/).map(function (x) { x = x.trim(); return NICK[x.toLowerCase()] || x; })
+      .filter(function (x) { return x && !/^(tqc|masa|none|n\/a|complete|revise|designer|facilitator|unknown)/i.test(x) && x.length <= 30; }); };
+    var names = [];
+    R.sessions.forEach(function (x) { peopleIn(x.designer).concat(peopleIn(x.facilitator)).forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); }); });
+    names.sort();
+    var who = names.indexOf(S.pdPerson) > -1 ? S.pdPerson : '';
+    var roleOf = function (x) { var d = peopleIn(x.designer).indexOf(who) > -1, f = peopleIn(x.facilitator).indexOf(who) > -1; return d && f ? 'Designer and facilitator' : d ? 'Designer' : f ? 'Facilitator' : ''; };
+    var list = R.sessions.filter(function (x) { return (stage === 'all' || x.stage === stage) && (!who || roleOf(x)); });
+    if (who) list = list.slice().sort(function (a, b) { return String(a.sessionDate || '9999').localeCompare(String(b.sessionDate || '9999')); });
     var stCls = function (st) { return st === 'Confirmed' ? 'ok' : st === 'In progress' ? 'warn' : ''; };
     var need = function (x) {
       var miss = [];
@@ -15967,7 +16094,8 @@ window.HELP_TOPICS = [
         '<td>' + esc(x.modality || '—') + (x.location ? '<div class="small muted">' + esc(x.location) + '</div>' : '') +
           (x.link ? '<div><a class="small" href="' + esc(x.link) + '" target="_blank" rel="noopener">' + icon('external') + ' Zoom</a></div>' : '') +
           (x.recording ? '<div><a class="small" href="' + esc(x.recording) + '" target="_blank" rel="noopener">' + icon('eye') + ' Recording</a></div>' : '') + '</td>' +
-        '<td>' + (x.designer ? '<div class="small"><span class="muted">Designer</span> ' + esc(x.designer) + '</div>' : '') + (x.facilitator ? '<div class="small"><span class="muted">Facilitator</span> ' + esc(x.facilitator) + '</div>' : '') +
+        '<td>' + (who ? '<div class="small"><b>' + esc(roleOf(x)) + '</b></div>' : '') + (x.designer ? '<div class="small"><span class="muted">Designer</span> ' + esc(x.designer) + '</div>' : '') +
+          (x.designStatus ? '<div><span class="chip st ' + (x.designStatus === 'Complete' ? 'ok' : x.designStatus === 'Revise' ? 'warn' : 'info') + '">Design: ' + esc(x.designStatus.toLowerCase()) + '</span></div>' : '') + (x.facilitator ? '<div class="small"><span class="muted">Facilitator</span> ' + esc(x.facilitator) + '</div>' : '') +
           (!x.designer && !x.facilitator ? '<span class="muted">—</span>' : '') + '</td>' +
         '<td class="small">' + (x.enrollToTake ? '<div><b>' + x.enrolled.total + ' enrolled</b>' + (Object.keys(x.enrolled.byTime).length ? ' (' + Object.keys(x.enrolled.byTime).map(function (t) { return x.enrolled.byTime[t] + ' at ' + esc(t); }).join(', ') + ')' : '') + '</div>' : '') +
           (x.kind !== 'session' ? '<span class="muted">—</span>' : (x.docs.length ? x.docs.length + ' document' + (x.docs.length === 1 ? '' : 's') : '<span class="muted">No documents</span>') + '<br>' +
@@ -15991,14 +16119,15 @@ window.HELP_TOPICS = [
         }).join('') + '</tbody></table></div></section>';
     };
     $app.innerHTML = '<section class="card section" id="pdSchedule"><div class="section-head row"><div><h2>' + icon('calendar') + ' PD Schedule</h2>' +
-        '<p>Pathway 2 sessions for Onboarding and Year 1, from the December 1, 2026 planning workbook. Click a session to open its class: add anchor documents and see survey answers there. ' +
+        '<p>Pathway 2 sessions for every year, from the PD Schedule Planning workbook (updated December 1, 2026). Click a session to open its class: add anchor documents and see survey answers there. ' +
         (R.surveyCredit ? 'Turning in a session’s survey counts the session on the person’s pathway at once, toward phase badges and the certificate.' : 'Session surveys are one more course requirement (SURVEY_CREDIT is FALSE on the Settings tab).') + '</p></div>' +
         '<div class="roster-tools"><button class="btn btn-ghost" type="button" data-act="pd-refresh">' + icon('refresh') + ' Refresh</button></div></div>' +
       '<div class="stat-row pd-stats">' + [['Sessions', counts.sessions], ['With a date', counts.dated + ' of ' + counts.sessions], ['With a Zoom link', counts.zoom + ' of ' + counts.sessions], ['Confirmed', counts.confirmed], ['Survey responses', counts.responses]].map(function (t) {
         return '<div class="stat"><small>' + esc(t[0]) + '</small><b>' + esc(t[1]) + '</b></div>'; }).join('') + '</div>' +
       '<div class="seg" role="group" aria-label="Show">' + ['all'].concat(stages).map(function (st) {
         return '<button type="button" class="btn btn-sm ' + (st === stage ? 'btn-primary' : 'btn-ghost') + '" data-act="pd-stage" data-stage="' + esc(st) + '" aria-pressed="' + (st === stage) + '">' + esc(st === 'all' ? 'All' : st) + '</button>';
-      }).join(' ') + '</div>' +
+      }).join(' ') + (names.length ? ' <label class="filter">Responsibilities<select id="pdPerson"><option value="">Everyone</option>' + names.map(function (n) { return '<option' + (n === who ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>' : '') + '</div>' +
+      (who ? '<p class="small muted">' + esc(who) + '’s sessions as designer or facilitator, by date (like the workbook’s ' + esc(who) + ' tab).</p>' : '') +
       '<div class="table-wrap"><table class="data pd-table"><thead><tr><th>ALE</th><th>Session</th><th>When</th><th>Where</th><th>Who</th><th>Documents and survey</th><th>Plan status</th><th></th></tr></thead><tbody>' +
         (rows || '<tr><td colspan="8" class="muted">No sessions.</td></tr>') + '</tbody></table></div></section>' +
       planSection('Key date', 'Key dates', 'calendar', [['item', 'Anchor'], ['detail', 'What the notes say'], ['date', 'Date'], ['owner', 'Owner']]) +
@@ -16006,6 +16135,8 @@ window.HELP_TOPICS = [
       planSection('Open item', 'Open items to confirm', 'target', [['item', 'Item'], ['owner', 'Owner'], ['status', 'Status'], ['notes', 'Notes']]) +
       planSection('Action item', 'Action items', 'check', [['item', 'Action'], ['owner', 'Owner'], ['date', 'Due'], ['status', 'Status']]) +
       '<p class="muted small">Key dates, participation events, and open and action items are on the <b>Pathway Plan</b> tab of the spreadsheet: edit them there and click Refresh.</p>';
+    var ps = document.getElementById('pdPerson');
+    if (ps) ps.addEventListener('change', function () { S.pdPerson = ps.value; renderSchedule(); });
   }
   function openPdEditor(code) {
     var x = (S.pd && S.pd.sessions || []).filter(function (s) { return s.code === code; })[0];
@@ -16016,10 +16147,11 @@ window.HELP_TOPICS = [
       f('link', 'Zoom link', x.link, 'url', ' placeholder="https://zoom.us/j/…"') +
       f('recording', 'Recording link (after the session)', x.recording, 'url', ' placeholder="https://"') +
       '<div class="two">' + f('modality', 'Modality', x.modality, 'text', ' maxlength="120" list="pdModalities"') + f('location', 'Location', x.location, 'text', ' maxlength="200"') + '</div>' +
-      '<datalist id="pdModalities"><option value="Virtual live"><option value="In person"><option value="Hybrid"><option value="LMS self paced"><option value="TBD"></datalist>' +
+      '<datalist id="pdModalities"><option value="Zoom live or recorded"><option value="Async"><option value="In person"><option value="Hybrid"><option value="LMS self paced"><option value="TBD"></datalist>' +
       '<div class="two">' + f('designer', 'Designer', x.designer, 'text', ' maxlength="120"') + f('facilitator', 'Facilitator', x.facilitator, 'text', ' maxlength="120"') + '</div>' +
       '<div class="two">' + f('regOpens', 'Registration opens', x.regOpens, 'date') + f('regCloses', 'Registration closes', x.regCloses, 'date') + '</div>' +
-      '<label>Plan status<select name="planStatus"><option value="">—</option>' + S.pd.statuses.map(function (st) { return '<option' + (st === x.planStatus ? ' selected' : '') + '>' + esc(st) + '</option>'; }).join('') + '</select></label>' +
+      '<div class="two"><label>Plan status<select name="planStatus"><option value="">—</option>' + S.pd.statuses.map(function (st) { return '<option' + (st === x.planStatus ? ' selected' : '') + '>' + esc(st) + '</option>'; }).join('') + '</select></label>' +
+      '<label>Design status<select name="designStatus"><option value="">—</option>' + (S.pd.designStatuses || []).map(function (st) { return '<option' + (st === x.designStatus ? ' selected' : '') + '>' + esc(st) + '</option>'; }).join('') + '</select></label></div>' +
       '<label>Planning notes (management work)<textarea name="planningNotes" rows="4" maxlength="2000">' + esc(x.planningNotes) + '</textarea></label>' +
       (x.survey && !x.survey.responses ? '<p class="muted small">The session survey opens on the session date, so it moves with the date.</p>' : '') +
       '<p class="form-error" id="pdError"></p><div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="dlg-close">Cancel</button><button class="btn btn-primary" type="submit">Save</button></div></form>');
@@ -16027,7 +16159,7 @@ window.HELP_TOPICS = [
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var out = {};
-      ['sessionDate', 'sessionTime', 'link', 'recording', 'modality', 'location', 'designer', 'facilitator', 'regOpens', 'regCloses', 'planStatus', 'planningNotes'].forEach(function (k) { out[k] = form.elements[k].value; });
+      ['sessionDate', 'sessionTime', 'link', 'recording', 'modality', 'location', 'designer', 'facilitator', 'regOpens', 'regCloses', 'planStatus', 'designStatus', 'planningNotes'].forEach(function (k) { out[k] = form.elements[k].value; });
       var btn = form.querySelector('[type=submit]'); btn.disabled = true;
       api('savePdSession', code, out).then(function (r) {
         S.pd = r; closeDlg();
