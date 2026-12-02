@@ -5874,6 +5874,18 @@ function ensureDemoProfile_(d) {
       writeTable_(SHEETS.SUBMISSIONS, HEADERS.SUBMISSIONS, readTable_(SHEETS.SUBMISSIONS).filter(function (r) { return norm_(r.Email) !== d.sample; }));
       seedDemoSubmissionsRows_(d.sample);
     }
+    // Enrolled in the enroll-to-take sessions on the demo pathway, so a demo visitor opens them like a real participant.
+    if (tabByName_(SHEETS.ENROLL)) {
+      resetRequestMemo_();
+      var P = pathwayStatus_(d.sample), ens = readTable_(SHEETS.ENROLL), have = {};
+      ens.forEach(function (r) { if (norm_(r.Email) === d.sample) have[String(r.Code)] = true; });
+      getCourses_().forEach(function (c) {
+        var e = P.events[c.code];
+        if (!c.enrollToTake || !e || e.done || have[c.code] || isOpenOffering_(c)) return;
+        ens.push({ 'Email': d.sample, 'Code': c.code, 'Status': 'Enrolled', 'Enrolled On': toSheetDate_(addDaysYmd_(todayYmd_(), -10)), 'Enrolled By': 'sample', 'Time': (c.times || [])[0] || '' });
+      });
+      writeTable_(SHEETS.ENROLL, HEADERS.ENROLL, ens);
+    }
     updateSummaryColumns_([d.sample]);
     made = true;
   });
