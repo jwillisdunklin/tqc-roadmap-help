@@ -6615,7 +6615,7 @@ var FLYER_TRUST = [
   { text: 'Coaching stays separate from evaluation: notes stay with the superintendent, their coach, and program staff. Mentors never see the evaluation. Each superintendent chooses what their coach, mentor, MASA staff, and board president can see; a board president sees only completed learning and the goals the superintendent shares.', requires: ['accessFor_'] },
   { text: 'Every sign-in and change is recorded.', backup: 'Every sign-in and change is recorded, and the whole program is backed up weekly.', requires: ['log_', 'backupNow_'] },
   { text: 'No student information: the platform asks people not to enter or upload it.', requires: [] },
-  { text: 'Tested against WCAG 2.2 AA accessibility. Google or Microsoft sign-in and staff-only AI drafting help stay off until the program turns them on.', requires: ['ssoCallback_', 'assistRubric'] }
+  { text: 'Tested against WCAG 2.2 AA accessibility. Optional Google or Microsoft sign-in stays off until the program turns it on.', requires: ['ssoCallback_'] }
 ];
 
 /** Serves the flyer page. */
@@ -14412,7 +14412,7 @@ function saveIntegrations(f) {
   var v = assertAdmin_();
   f = f || {};
   Object.keys(SSO_PROVIDERS).forEach(function (id) { if (f[id] !== undefined) setSettingValue_(SSO_PROVIDERS[id].setting, !!f[id], 'Sign in with ' + SSO_PROVIDERS[id].label + ' (needs Script Properties; see Sso.js).'); });
-  if (f.assist !== undefined && typeof assistStatus_ === 'function') setSettingValue_('AI_ASSIST', !!f.assist, 'Staff-only AI drafting help (needs ANTHROPIC_API_KEY in Script Properties; see Assist.js).');
+  if (f.assist !== undefined && typeof assistStatus_ === 'function' && assistStatus_()) setSettingValue_('AI_ASSIST', !!f.assist, 'Staff-only AI drafting help (needs ANTHROPIC_API_KEY in Script Properties; see Assist.js).');
   log_(v.email, 'Site settings', 'Sign-in and AI settings saved', JSON.stringify(f).slice(0, 200));
   return getIntegrations();
 }
@@ -14436,17 +14436,25 @@ function saveIntegrations(f) {
  * Apps Script has no Anthropic SDK, so this calls POST https://api.anthropic.com/v1/messages with UrlFetchApp.
  */
 
+/**
+ * Off in the code for now (owner's decision, December 3, 2026): no AI costs for any program that adopts the platform.
+ * While false, nothing shows anywhere (no buttons, no Site settings switch, no demo samples) and both jobs refuse.
+ * Set to true and deploy to offer it again; each program then still turns it on and adds its own API key.
+ */
+var ASSIST_FEATURE = false;
+
 var ASSIST_MODEL = 'claude-opus-5-5';
 var ASSIST_API = 'https://api.anthropic.com/v1/messages';
 var ASSIST_VERSION = '2026-10-21';
 
-function assistOn_() { return isTrue_(getSettings_().AI_ASSIST, false); }
+function assistOn_() { return ASSIST_FEATURE && isTrue_(getSettings_().AI_ASSIST, false); }
 function assistReady_() { return !!scriptProps_().ANTHROPIC_API_KEY; }
 function assistModel_() { var m = String(getSettings_().AI_MODEL || '').trim(); return /^claude-[a-z0-9-]+$/.test(m) ? m : ASSIST_MODEL; }
 /** For Site settings (Sso.js getIntegrations). */
-function assistStatus_() { return { on: assistOn_(), ready: assistReady_(), model: assistModel_() }; }
+function assistStatus_() { return !ASSIST_FEATURE ? null : { on: assistOn_(), ready: assistReady_(), model: assistModel_() }; }
 /** For the page: whether the drafting buttons show. Staff only (admins, instructors, coaches); demo visitors see samples. */
 function assistAvailable_(v) {
+  if (!ASSIST_FEATURE) return false;
   if (v && v.isVisitor) return true;
   return assistOn_() && assistReady_();
 }
@@ -14495,7 +14503,9 @@ var ASSIST_RUBRIC_SCHEMA = {
  * name). Returns { criteria: [{ description, points, ratings: [{ label, points }] }], demo? } for the rubric editor.
  */
 function assistRubric(code, about) {
-  var v = viewer_(), c = courseByCode_(code);
+  var v = viewer_();
+  if (!ASSIST_FEATURE) throw new Error('AI drafting help isn’t available.');
+  var c = courseByCode_(code);
   about = String(about || '').replace(/\s+/g, ' ').trim().slice(0, 2000);
   if (!about) throw new Error('Say what the assignment asks for first.');
   if (v.isVisitor) return { demo: true, criteria: [
@@ -14546,6 +14556,7 @@ function coachPrepSource_(email, a) {
  */
 function assistCoachPrep(email) {
   var v = viewer_();
+  if (!ASSIST_FEATURE) throw new Error('AI drafting help isn’t available.');
   email = norm_(email);
   if (v.isVisitor) return { demo: true, sources: 6, text: 'Themes\n- Building trust with a new board: two reflections describe preparing members one-on-one before votes.\n- Budget pressure: the transportation shortfall comes up in three entries.\n\nWins\n- Ran a calm first board workshop; the next step "share the facilities timeline" is done.\n\nWhere they seem stuck\n- Delegating the bond communication plan.\n\nQuestions for the next call\n1. What would it take to hand the bond messaging to your communications lead?\n2. Which board member do you understand least, and what will you ask them?\n3. How will you know the transportation fix is working by January?' };
   var rel = relationTo_(v, email);
@@ -15195,8 +15206,7 @@ window.HELP_TOPICS = [
     show: { view: 'teaching', target: '[data-act="teach-open"]', tip: 'Open a course, then Settings.' },
     steps: ['In **Settings › Quiz question bank**, add multiple choice, true/false, short answer (list the accepted answers), and essay questions. Questions can be reused in any quiz in the course.',
       'Add a **Quiz** in a module, check the questions to include, and set the attempts allowed. Choice and short answers are scored automatically; you score essays in **Review submissions**.',
-      'In **Settings › Rubrics**, add a rubric one row per line (what you look for | points | ratings), then choose it on an assignment or graded discussion.',
-      'If your program turned on AI drafting help, open **Draft rows with AI**, say what the assignment asks, and click **Draft rows**. The draft fills the rows; edit them, then **Save rubric**. Nothing is saved until you do.'] },
+      'In **Settings › Rubrics**, add a rubric one row per line (what you look for | points | ratings), then choose it on an assignment or graded discussion.'] },
   { id: 'course-discussions', video: 'course-discussions', roles: ['coach'], title: 'Create and moderate discussions', requires: ['saveItem', 'hidePost', 'gradeDiscussion'],
     show: { view: 'teaching', target: '[data-act="teach-open"]', tip: 'Open a course, then Discussions.' },
     steps: ['In **Discussions**, click **New discussion**, write the prompt, and choose whether it’s graded (complete/incomplete or points).',
@@ -15288,7 +15298,7 @@ window.HELP_TOPICS = [
       '**A session survey gives credit at once** (on): you can still remove or grant credit on anyone’s pathway. **Seats per session time** (100): past it, people join a waitlist and are enrolled automatically when a seat opens.',
       '**Waitlist closes** (12 hours before the session): after that, an open seat is not filled from the waitlist. **Yearly hours goal** (30) and **First-year mentoring goal** (10) set the targets on the Hours tab.',
       '**Practice run** lists every reminder the next 7 days would send, to whom, and why (or why not), without sending anything.',
-      '**Coaching sessions a year** (8) sets the goal on each person’s coaching card. Further down: **Needs attention** thresholds, **Automatic emails** and the **weekly digest**, **Sign-in options and AI drafting help**, and **Download all tabs** (each has its own topic in this guide).'] },
+      '**Coaching sessions a year** (8) sets the goal on each person’s coaching card. Further down: **Needs attention** thresholds, **Automatic emails** and the **weekly digest**, **Sign-in options**, and **Download all tabs** (each has its own topic in this guide).'] },
   { id: 'admin-roster-bulk', roles: ['admin'], title: 'Filter the roster and act on many people at once', requires: ['enrollMany', 'messagePeople', 'sendSignInLinks'],
     show: { view: 'roster', target: '#bulkBar', tip: 'Select people, then enroll, message, or send sign-in links.' },
     steps: ['On the roster, use **Show** to filter: a phase, people not enrolled in an upcoming session, people who have never signed in, or people with items waiting for approval. **CSV** downloads what is shown.',
@@ -15377,16 +15387,11 @@ window.HELP_TOPICS = [
     show: { view: 'sitesettings', target: '#automation', tip: 'The download is at the bottom of this section.' },
     steps: ['In **Site settings**, click **Download all tabs (.zip)** for a CSV of every tab, or **Copy everything to a Drive folder, with uploaded files** for a complete copy in your Google Drive.',
       'Secrets (sign-in codes, password hashes, calendar keys) are left out. To download one person’s record, open them and use **Download this record** on Sharing & goals.'] },
-  { id: 'admin-sso-ai', roles: ['admin'], title: 'Turn on Google or Microsoft sign-in, and AI drafting help', requires: ['getIntegrations', 'saveIntegrations', 'ssoCallback_'],
-    show: { view: 'sitesettings', target: '#integrations', tip: 'Sign-in options and AI drafting help.' },
+  { id: 'admin-sso-ai', roles: ['admin'], title: 'Turn on Google or Microsoft sign-in', requires: ['getIntegrations', 'saveIntegrations', 'ssoCallback_'],
+    show: { view: 'sitesettings', target: '#integrations', tip: 'Sign-in options.' },
     steps: ['**Google or Microsoft sign-in.** Make an OAuth client (Google Cloud console, or Microsoft Entra app registrations) with the **Redirect URI** shown in Site settings. Then, in the Apps Script editor › Project Settings › Script Properties, add the client ID and secret (for Microsoft, also the allowed district tenant IDs). Come back and turn the provider on. Administrators sign in with Google or their password, not Microsoft.',
       'Only people with an account, or an address the program already knows, can sign in this way. Never paste a secret into the sheet or the site.',
-      '**AI drafting help** (staff only) lets instructors draft rubric rows and lets a coach or administrator get a brief of a superintendent’s recent reflections before a coaching call. It sends that text to Anthropic’s Claude API, so turn it on only with a data agreement in place. Add the API key as **ANTHROPIC_API_KEY** in Script Properties, then turn it on here.',
-      'Both are off until you turn them on, and the next deploy asks the owner to approve the site connecting to outside services.'] },
-  { id: 'ai-assist', roles: ['coach', 'admin'], title: 'AI drafting help: rubric rows and coaching-call prep', requires: ['assistRubric', 'assistCoachPrep'],
-    steps: ['Only when your program turned it on. **Rubric rows:** in a rubric, open **Draft rows with AI**, say what the assignment asks, and click **Draft rows**. Edit, then save.',
-      '**Before a coaching call** (coaches and administrators): on the superintendent’s **Hours** tab, click **Prepare for the next coaching call**. You get themes, wins, where they seem stuck, and three questions, drawn from their goals, coaching notes and next steps, assignment responses, and posts from the last six months. A coach’s brief uses only what the superintendent shares with them.',
-      'It’s a draft: check it against what you know. Nothing is saved, and each use is recorded in the activity log (who and when, never the text).'] },
+      'It’s off until you turn it on.'] },
   { id: 'accessibility', roles: ['all'], title: 'Accessibility', requires: ['sanitizeHtml_'],
     steps: ['The site works with a keyboard, screen magnifiers, and phone screen readers, and is checked against WCAG 2.2 AA with automated tests each release. The accessibility report on the help site lists each criterion and what is still being checked by hand.',
       'Password managers and paste work on the sign-in page. Help videos have captions and transcripts.',
@@ -23918,7 +23923,7 @@ window.qrSvg = function (text, size) {
   function renderIntegrations(el) {
     if (!el) return;
     if (!S.integrations) {
-      el.innerHTML = '<section class="card section"><p class="muted">Loading sign-in and AI settings…</p></section>';
+      el.innerHTML = '<section class="card section"><p class="muted">Loading sign-in settings…</p></section>';
       api('getIntegrations').then(function (r) { S.integrations = r; renderIntegrations(document.getElementById('integrations')); }, function (x) { el.innerHTML = '<p class="form-error">' + esc(x.message || String(x)) + '</p>'; });
       return;
     }
@@ -23927,14 +23932,14 @@ window.qrSvg = function (text, size) {
       return '<label class="check"><input type="checkbox" name="' + esc(p.id) + '"' + (p.on ? ' checked' : '') + (p.ready ? '' : ' disabled') + '> Sign in with ' + esc(p.label) + '</label>' +
         (p.ready ? '' : '<p class="small muted">Not set up yet. In the Apps Script editor › Project Settings › Script Properties, add: ' + p.needs.map(function (k) { return '<code>' + esc(k) + '</code>'; }).join(', ') + '.</p>');
     }).join('');
-    var A = I.assist || { on: false, ready: false };
-    el.innerHTML = '<section class="card section"><h2>' + icon('key') + ' Sign-in options and AI drafting help</h2>' +
+    var A = I.assist; // null while AI drafting help is off in the code (Assist.js ASSIST_FEATURE)
+    el.innerHTML = '<section class="card section"><h2>' + icon('key') + (A ? ' Sign-in options and AI drafting help' : ' Sign-in options') + '</h2>' +
       '<form id="intForm"><h3>Sign in with Google or Microsoft</h3><p class="small">Adds buttons under the password form. Only people with an account, or an address the program already knows, get in. Passwords keep working.</p>' + prov +
       '<p class="small">Redirect URI to register with Google or Microsoft:</p><textarea class="link-box" rows="2" readonly aria-label="Redirect URI">' + esc(I.redirect) + '</textarea>' +
-      '<h3>AI drafting help (staff only)</h3><p class="small">Instructors can draft rubric rows; a coach or administrator can get a brief of a superintendent’s recent reflections before a coaching call. ' +
+      (!A ? '' : '<h3>AI drafting help (staff only)</h3><p class="small">Instructors can draft rubric rows; a coach or administrator can get a brief of a superintendent’s recent reflections before a coaching call. ' +
       'It sends that text to Anthropic’s Claude API, so turn it on only with a data agreement in place. Every use is in the activity log. Drafts are never saved on their own.</p>' +
       '<label class="check"><input type="checkbox" name="assist"' + (A.on ? ' checked' : '') + (A.ready ? '' : ' disabled') + '> Turn on AI drafting help</label>' +
-      (A.ready ? '' : '<p class="small muted">Not set up yet. Add <code>ANTHROPIC_API_KEY</code> in Script Properties (never in the sheet).</p>') +
+      (A.ready ? '' : '<p class="small muted">Not set up yet. Add <code>ANTHROPIC_API_KEY</code> in Script Properties (never in the sheet).</p>')) +
       '<p><button class="btn btn-primary" type="button" data-act="in-int-save">Save</button> <span class="small muted" role="status" id="intSaved"></span></p></form></section>';
   }
   function saveIntegrations(el) {
