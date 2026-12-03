@@ -92,6 +92,22 @@
   .dot-ic.ph-1 { background: #6FD0EA; } .dot-ic.ph-2 { background: #5FE3BF; } .dot-ic.ph-3 { background: #B8C8FA; } .dot-ic.ph-4 { background: #D3B8F5; }
   .dot-ic.lvl-1 { background: #5FE3BF; } .dot-ic.lvl-2 { background: #B8C8FA; }
   .login .login-art .tagline { color: rgba(255,255,255,.85); margin-top: 18px; }
+  /* The tour button and the flyer highlights on the sign-in page */
+  .tour-cta { display: flex; align-items: center; gap: 14px; max-width: 34em; margin-top: 6px; padding: 12px 18px 12px 12px; border: 0; border-radius: 14px; cursor: pointer; text-align: left;
+    font: inherit; color: #18213D; background: #fff; box-shadow: 0 10px 28px rgba(10,16,40,.28); transition: transform .15s ease, box-shadow .15s ease; }
+  .tour-cta[hidden] { display: none; }
+  .tour-cta:hover, .tour-cta:focus-visible { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(10,16,40,.34); }
+  .tour-cta b { display: block; font-size: 17px; } .tour-cta small { display: block; font-size: 13.5px; color: #56627F; margin-top: 1px; }
+  .tour-play { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #F2B33D; position: relative; }
+  .tour-play::after { content: ""; position: absolute; left: 18px; top: 14px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #18213D; }
+  .login-why { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; max-width: 34em; }
+  .login-why li { border-left: 3px solid rgba(242,179,61,.9); padding: 2px 0 2px 12px; }
+  .login-why b { display: block; font-size: 15px; } .login-why span { display: block; font-size: 13.5px; color: rgba(255,255,255,.82); margin-top: 1px; }
+  .tour-dlg { width: min(960px, calc(100vw - 24px)); padding: 14px; border: 0; border-radius: 16px; }
+  .tour-dlg::backdrop { background: rgba(10,16,40,.7); }
+  .tour-dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .tour-dlg video { width: 100%; display: block; border-radius: 10px; background: #000; aspect-ratio: 1280 / 760; }
+  .tour-dlg .fine { margin: 8px 0 0; }
   .login-panel { display: grid; place-items: center; padding: 40px 24px; background: var(--surface); }
   .login-card { width: min(380px, 100%); }
   .login-card h2 { font-size: 30px; }
@@ -418,6 +434,22 @@
   .sub-h6 .muted { text-transform: none; letter-spacing: 0; font-weight: 400; }
   .path-hours { max-width: 320px; margin-top: 6px; }
   .ales-next { margin: 10px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; }
+  .pdyear { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 12px 0 4px; }
+  .pdy-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+  .pdy-card .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 6px; }
+  .pdy-card .bar, .pdy-card .bar .fill { display: block; }
+  .pdy-card p { margin: 6px 0 0; }
+  .toast .toast-btn { margin-left: 10px; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 8px; padding: 2px 10px; font: inherit; font-weight: 600; cursor: pointer; }
+  .ap-note { display: block; flex-basis: 100%; color: var(--muted); }
+  .att-sel { font: inherit; font-size: 13px; padding: 3px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+  .att-sel.on { border-color: var(--brand); }
+  .checkin-card { border-left: 4px solid var(--brand); }
+  .checkin-show { text-align: center; }
+  .checkin-pin { font: 700 56px/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .18em; margin: 12px 0; color: var(--ink); }
+  .checkin-qr svg { width: 220px; height: 220px; max-width: 70vw; max-height: 70vw; border-radius: 8px; }
+  .booking-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .bk-form { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .pdy-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0 12px; }
   .ale-pick { border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px 10px; margin: 8px 0; }
   .ale-pick legend { font-size: 13px; color: var(--muted); padding: 0 4px; }
   .ale-grid { max-height: 180px; overflow: auto; display: grid; grid-template-columns: 1fr; gap: 0; font-size: 13.5px; }
@@ -501,6 +533,7 @@
     box-shadow: 0 12px 30px rgba(24, 33, 61, .3); transition: all .25s; max-width: min(560px, calc(100vw - 32px)); font-size: 14px;
   }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.show .toast-btn { pointer-events: auto; }
   .toast.err { background: var(--danger-fill); color: #fff; }
   .net-status { position: fixed; left: 16px; bottom: 16px; z-index: 49; display: none; max-width: min(420px, calc(100vw - 32px));
     background: var(--toast-bg); color: var(--toast-fg); padding: 8px 14px; border-radius: 999px; font-size: 13px; box-shadow: 0 8px 20px rgba(24, 33, 61, .25); }
@@ -525,7 +558,7 @@
   /* ---------- Embedded in another site (e.g. a Google Site): compact chrome so the roadmap fits the frame ---------- */
   body.embedded .login { min-height: 0; grid-template-columns: 1fr; }
   body.embedded .login-art { padding: 18px 24px; gap: 6px; }
-  body.embedded .login-art .login-sub, body.embedded .login-art .login-points, body.embedded .login-art .login-programs, body.embedded .login-art .tagline { display: none; }
+  body.embedded .login-art .login-sub, body.embedded .login-art .login-points, body.embedded .login-art .login-programs, body.embedded .login-art .tagline, body.embedded .login-art .login-why { display: none; }
   body.embedded .login-title { font-size: 22px; max-width: none; }
   body.embedded .login-panel { padding: 22px 16px 28px; }
   body.embedded .topbar { padding: 10px 0 8px; gap: 10px; }
@@ -581,7 +614,7 @@
     .demo-flag { white-space: normal; font-size: 11px; padding: 4px 9px; letter-spacing: .04em; }
     dialog .two { grid-template-columns: 1fr; }
     .eval-opts { grid-template-columns: 1fr; }
-    .login-art .login-sub, .login-points, .login-programs { display: none; }
+    .login-art .login-sub, .login-points, .login-programs, .login-why { display: none; }
   }
 
   .form-error { color: var(--danger); font-size: 13.5px; min-height: 1em; margin: 10px 0 0; }
@@ -2011,7 +2044,7 @@ var HEADERS = {
   OPTIONS: ['Option ID', 'Name', 'Kind', 'Standard #', 'Phases', 'For Pay', 'Provider', 'Description', 'Active', 'Hours Required'],
   SERIES: ['Series ID', 'Name', 'Standard #', 'DESE Competencies', 'Badge', 'Description', 'Active'],
   SELECTIONS: ['Email', 'Phase', 'Option ID', 'Selected On', 'Selected By'],
-  HOURS: ['Entry ID', 'Email', 'Date', 'Category', 'Phase', 'Hours', 'Description', 'Status', 'Logged By', 'Decided By', 'Decided On', 'ALEs'],
+  HOURS: ['Entry ID', 'Email', 'Date', 'Category', 'Phase', 'Hours', 'Description', 'Status', 'Logged By', 'Decided By', 'Decided On', 'ALEs', 'Format', 'Decision Note'],
   SUBS: ['Request ID', 'Email', 'Course Code', 'Evidence', 'Status', 'Requested On', 'Decided By', 'Decided On', 'Note'],
   COURSES: ['Code', 'Link', 'Course Title', 'Phase', 'Status', 'Format', 'Hours', 'Window', 'Option', 'Series', 'Kind', 'Category',
     'Standard #', 'DESE Competencies', 'Level', 'Indicator', 'Evidence', 'Modality', 'Provider', 'Minutes', 'Active', 'Session Date', 'Session Time', 'Instructor Emails', 'ALE', 'Eval Indicators', 'Count Required', 'Area', 'Source Code',
@@ -2020,7 +2053,7 @@ var HEADERS = {
     'Evaluation System', 'Local Evaluation Name', 'Evaluation File', 'Certificate Awarded', 'Coach Email', 'Mentor Email', 'Participation'],
   PROGRESS: ['Email', 'Course Code', 'Status', 'Completion %', 'Completed On', 'Source', 'Updated', 'Note'],
   ALIGN: ['System', 'Superintendent Email', 'Standard #', 'Evaluation Area', 'Notes'],
-  ACCOUNTS: ['Email', 'Name', 'Role', 'Active', 'Created', 'Last Sign-in', 'Password Hash', 'Salt', 'Setup Code Hash', 'Setup Expires', 'Sessions Valid After', 'Setup Kind', 'Calendar Key'],
+  ACCOUNTS: ['Email', 'Name', 'Role', 'Active', 'Created', 'Last Sign-in', 'Password Hash', 'Salt', 'Setup Code Hash', 'Setup Expires', 'Sessions Valid After', 'Setup Kind', 'Calendar Key', 'Booking Link'],
   MATERIALS: ['Code', 'Type', 'Title', 'Details', 'Link', 'Due (days after session)', 'Active', 'Material ID', 'Module ID', 'Position', 'Published', 'Available From',
     'Available Until', 'Due Date', 'Requirement', 'Min Score', 'Body', 'Points', 'Grading', 'Rubric ID', 'Quiz Questions', 'Attempts Allowed', 'Submission Types', 'File ID', 'File Name', 'Survey Questions'],
   COURSE_SETTINGS: ['Code', 'Published', 'Welcome', 'Syllabus', 'Objectives', 'Instructor Info', 'Grading', 'Notify Announcements', 'Notify Feedback', 'Notify Due', 'Updated', 'Updated By'],
@@ -2761,6 +2794,7 @@ function publicSettings_(s) {
     supportEmail: s.SUPPORT_EMAIL || '',
     termsUrl: /^https:\/\//i.test(String(s.TERMS_URL || '')) ? String(s.TERMS_URL) : '',
     privacyUrl: /^https:\/\//i.test(String(s.PRIVACY_URL || '')) ? String(s.PRIVACY_URL) : '',
+    waitlistCutoff: s.WAITLIST_CUTOFF_HOURS === '' || s.WAITLIST_CUTOFF_HOURS === undefined || isNaN(Number(s.WAITLIST_CUTOFF_HOURS)) ? 12 : Math.max(0, Math.round(Number(s.WAITLIST_CUTOFF_HOURS))),
     brand: brandSettings_(s)
   };
 }
@@ -3657,7 +3691,7 @@ function hoursLogAll_(only) {
     if (!e || (only && !only[e])) return;
     (out[e] = out[e] || []).push({ id: String(r['Entry ID']), date: ymd_(r.Date), category: String(r.Category || 'Other'), phase: Number(r.Phase) || 0,
       hours: Number(r.Hours) || 0, description: String(r.Description || ''), status: String(r.Status || 'Pending'), loggedBy: String(r['Logged By'] || ''),
-      decidedBy: String(r['Decided By'] || ''), ales: aleList_(r.ALEs).join(', ') });
+      decidedBy: String(r['Decided By'] || ''), ales: aleList_(r.ALEs).join(', '), format: String(r.Format || ''), decisionNote: String(r['Decision Note'] || '') });
   });
   return out;
 }
@@ -3817,7 +3851,8 @@ function pathwayStatus_(email, ctx) {
       events[c.code] = { phase: level, done: eventDone(c, level), reported: p.pending ? 'Pending' : p.declined ? 'Declined' : '',
         percent: c.kind === 'support' ? (c.count ? Math.min(100, Math.round(cnt / c.count * 100)) : c.hours ? Math.min(100, Math.round(logHours(level, c.category) / c.hours * 100)) : (logHours(level, c.category) ? 100 : 0)) : (p.completed ? 100 : p.percent || 0),
         loggedHours: c.kind === 'support' ? logHours(level, c.category) : null, loggedCount: cnt, source: p.source || '', manual: !!p.manual, completedOn: p.completedOn || '',
-        sub: ((ctx.subs || {})[email] || {})[c.code] ? ctx.subs[email][c.code].status : '' };
+        sub: ((ctx.subs || {})[email] || {})[c.code] ? ctx.subs[email][c.code].status : '',
+        subNote: (((ctx.subs || {})[email] || {})[c.code] || {}).status === 'Returned' ? ctx.subs[email][c.code].note : '' };
     });
     return { level: level, name: t.name, window: t.window, starts: t.starts, ends: t.ends, badge: t.badgeTitle, description: t.description, state: state,
       required: { done: requiredDone.length, total: required.length }, choice: choice,
@@ -3942,11 +3977,13 @@ function logHours(entry) {
   // The ALEs this coaching or mentoring time connected to (numbers from the ALE column), e.g. "6, 13".
   var known = getCourses_().map(function (c) { return c.ale; }).filter(Boolean);
   var ales = aleText_([].concat(entry.ales || []).map(Number).filter(function (n) { return known.indexOf(n) > -1; }));
+  // How a coaching or mentoring session met (DESE's mentoring program counts face-to-face time).
+  var format = ['In person', 'Virtual', 'Phone'].indexOf(String(entry.format || '')) > -1 ? String(entry.format) : '';
   withLock_(function () {
     var rows = readTable_(SHEETS.HOURS);
     rows.push({ 'Entry ID': Utilities.getUuid(), 'Email': a.who, 'Date': toSheetDate_(date), 'Category': category, 'Phase': phase, 'Hours': hours,
       'Description': description, 'Status': approved ? 'Approved' : 'Pending', 'Logged By': a.viewer.email, 'Decided By': approved ? a.viewer.email : '', 'Decided On': approved ? new Date() : '',
-      'ALEs': ales });
+      'ALEs': ales, 'Format': format });
     writeTable_(SHEETS.HOURS, HEADERS.HOURS, rows);
     if (approved) updateSummaryColumns_([a.who]);
   });
@@ -3989,11 +4026,74 @@ function getHoursLog(email) {
   var tierName = {};
   getTiers_().forEach(function (t) { tierName[t.level] = t.name; });
   var only = {}; only[who] = true;
-  return { email: who, entries: (hoursLogAll_(only)[who] || []).sort(function (a, b) { return b.date.localeCompare(a.date); }).map(function (h) {
+  var all = hoursLogAll_(only)[who] || [];
+  return { email: who, summary: pdHoursSummary_(who, all, !!acc.notes), entries: all.sort(function (a, b) { return b.date.localeCompare(a.date); }).map(function (h) {
     var notes = acc.notes || (v.email && norm_(h.loggedBy) === v.email); // people always see notes they wrote
     return Object.assign({}, h, { description: notes ? h.description : '', notesHidden: !notes && !!h.description,
       phaseName: tierName[h.phase] || '', loggedByName: names[h.loggedBy] || h.loggedBy });
   }) };
+}
+
+/**
+ * School-year professional learning hours and the first-year mentoring record, for the Hours tab and its printable
+ * summary. Missouri's Career superintendent certificate asks for 30 contact hours of professional development a year and
+ * a first-year mentoring program; this is the program's own record of what happened here (never a state record).
+ * Hours = approved logged hours (by their date) + finished sessions and courses with hours (by their completion date).
+ * Settings: PD_HOURS_GOAL (30), MENTORING_HOURS_GOAL (10), SCHOOL_YEAR_START_MONTH (7 = July).
+ */
+function pdHoursSummary_(who, entries, showNotes) {
+  var s = getSettings_();
+  var goal = Number(s.PD_HOURS_GOAL) > 0 ? Number(s.PD_HOURS_GOAL) : 30;
+  var mGoal = Number(s.MENTORING_HOURS_GOAL) > 0 ? Number(s.MENTORING_HOURS_GOAL) : 10;
+  var startMonth = Math.min(12, Math.max(1, Math.round(Number(s.SCHOOL_YEAR_START_MONTH)) || 7));
+  var yearOf = function (ymd) { var y = +ymd.slice(0, 4), m = +ymd.slice(5, 7); return m >= startMonth ? y : y - 1; };
+  var label = function (y) { return startMonth === 1 ? String(y) : y + '–' + String(y + 1).slice(2); };
+  var ymdOn = function (y, m) { return y + '-' + ('0' + m).slice(-2) + '-01'; };
+  var blank = function (y) { return { year: y, label: label(y), starts: ymdOn(y, startMonth), ends: ymdOn(y + 1, startMonth), hours: 0, logged: 0, events: 0, lines: [], met: false }; };
+  var years = {};
+  var add = function (ymd, h, line) {
+    if (!ymd || !(h > 0)) return;
+    var y = yearOf(ymd), b = years[y] = years[y] || blank(y);
+    b.hours = round2_(b.hours + h);
+    if (line.kind === 'logged') b.logged = round2_(b.logged + h); else b.events = round2_(b.events + h);
+    b.lines.push(Object.assign({ date: ymd, hours: h }, line));
+  };
+  (entries || []).forEach(function (h) {
+    if (h.status === 'Approved') add(h.date, h.hours, { kind: 'logged', what: h.category + (h.format ? ' (' + h.format.toLowerCase() + ')' : '') + (h.description && showNotes ? ': ' + h.description : '') });
+  });
+  var courses = {};
+  getCourses_().forEach(function (c) { courses[c.code] = c; });
+  var seen = {};
+  readTable_(SHEETS.PROGRESS).forEach(function (r) {
+    if (norm_(r.Email) !== who || !/^completed$/i.test(String(r.Status))) return;
+    var c = courses[String(r['Course Code'])], d = ymd_(r['Completed On']);
+    if (!c || c.kind === 'support' || !(Number(c.hours) > 0) || !d) return;
+    if (!seen[c.code] || d < seen[c.code]) seen[c.code] = d;
+  });
+  Object.keys(seen).forEach(function (code) { var c = courses[code]; add(seen[code], Number(c.hours), { kind: 'event', what: (c.ale ? 'ALE ' + c.ale + ': ' : '') + c.title }); });
+  var thisYear = yearOf(todayYmd_());
+  if (!years[thisYear]) years[thisYear] = blank(thisYear);
+  var list = Object.keys(years).map(function (k) {
+    var b = years[k];
+    b.lines.sort(function (a, z) { return a.date.localeCompare(z.date); });
+    b.met = b.hours >= goal;
+    b.current = b.year === thisYear;
+    return b;
+  }).sort(function (a, b) { return b.year - a.year; });
+  // First-year mentoring: Mentoring hours from hire (Onboarding) through the end of Year 1, the first year as superintendent.
+  var y1 = year1Index_(), tiers = phasesFor_(y1[who] || y1._default);
+  var yr1 = tiers.filter(function (p) { return /year\s*1\b/i.test(p.name); })[0] || tiers.filter(function (p) { return p.level === 2; })[0] || null;
+  var ph = yr1 ? { starts: tiers[0].starts < yr1.starts ? tiers[0].starts : yr1.starts, ends: yr1.ends, levels: tiers.filter(function (p) { return p.level <= yr1.level; }).map(function (p) { return p.level; }) } : null;
+  var names = nameIndex_();
+  var mentoring = (entries || []).filter(function (h) { return h.category === 'Mentoring' && h.status === 'Approved' && (ph ? (h.date >= ph.starts && h.date <= ph.ends) || ph.levels.indexOf(h.phase) > -1 : false); })
+    .sort(function (a, b) { return a.date.localeCompare(b.date); })
+    .map(function (h) { return { date: h.date, hours: h.hours, format: h.format || '', by: names[h.loggedBy] || h.loggedBy, ales: h.ales || '', note: showNotes ? h.description : '' }; });
+  var mHours = round2_(mentoring.reduce(function (a, h) { return a + h.hours; }, 0));
+  return {
+    goal: goal, years: list, startMonth: startMonth,
+    mentoring: { goal: mGoal, hours: mHours, met: mHours >= mGoal, sessions: mentoring, starts: ph ? ph.starts : '', ends: ph ? ph.ends : '' },
+    disclaimer: 'Program record from MASA and The Quality Coach; not issued or endorsed by DESE.'
+  };
 }
 
 /** Superintendent asks for an event to be replaced by an approved equivalent (prior experience, district training, a conference session). */
@@ -4058,33 +4158,41 @@ function getApprovals() {
   return { hours: hours, substitutions: subs, completions: done };
 }
 
-function decideHours(entryId, approve) {
+/**
+ * approve: true, false, or 'return' (send it back for more information, with a note the person sees; Frontline
+ * Professional Growth's "return to submitter"). A returned entry doesn't count; the person logs it again with more detail.
+ */
+function decideHours(entryId, approve, note) {
   var v = assertAdmin_();
-  var who;
+  var back = approve === 'return', who;
+  note = String(note || '').trim().slice(0, 500);
+  if (back && !note) throw new Error('Say what more information is needed.');
   withLock_(function () {
     var rows = readTable_(SHEETS.HOURS);
     var r = rows.filter(function (x) { return String(x['Entry ID']) === String(entryId); })[0];
     if (!r) throw new Error('Entry not found.');
     who = norm_(r.Email);
-    r.Status = approve ? 'Approved' : 'Declined';
-    r['Decided By'] = v.email; r['Decided On'] = new Date();
+    r.Status = back ? 'Returned' : approve ? 'Approved' : 'Declined';
+    r['Decided By'] = v.email; r['Decided On'] = new Date(); r['Decision Note'] = note;
     writeTable_(SHEETS.HOURS, HEADERS.HOURS, rows);
     updateSummaryColumns_([who]);
   });
-  log_(v.email, who, approve ? 'Hours approved' : 'Hours declined', entryId);
+  log_(v.email, who, back ? 'Hours returned for more information' : approve ? 'Hours approved' : 'Hours declined', entryId);
   return decisionReply_(who);
 }
 
 /** Approving a substitution adds a completed Progress row (Source "Substitution"). */
 function decideSubstitution(requestId, approve, note) {
   var v = assertAdmin_();
-  var who, code;
+  var who, code, back = approve === 'return';
+  if (back && !String(note || '').trim()) throw new Error('Say what more information is needed.');
+  if (back) approve = false;
   withLock_(function () {
     var rows = readTable_(SHEETS.SUBS);
     var r = rows.filter(function (x) { return String(x['Request ID']) === String(requestId); })[0];
     if (!r) throw new Error('Request not found.');
     who = norm_(r.Email); code = String(r['Course Code']);
-    r.Status = approve ? 'Approved' : 'Declined';
+    r.Status = back ? 'Returned' : approve ? 'Approved' : 'Declined';
     r['Decided By'] = v.email; r['Decided On'] = new Date(); r.Note = String(note || '').slice(0, 1000);
     writeTable_(SHEETS.SUBS, HEADERS.SUBS, rows);
     if (approve) {
@@ -4095,7 +4203,7 @@ function decideSubstitution(requestId, approve, note) {
     }
     updateSummaryColumns_([who]);
   });
-  log_(v.email, who, approve ? 'Substitution approved' : 'Substitution declined', code);
+  log_(v.email, who, back ? 'Substitution returned for more information' : approve ? 'Substitution approved' : 'Substitution declined', code);
   return decisionReply_(who);
 }
 
@@ -4138,6 +4246,10 @@ function decideCompletion(email, code, approve, note) {
   var v = assertAdmin_();
   email = norm_(email);
   code = String(code);
+  // 'return': not approved yet, with a request for more information the superintendent sees; they mark it complete again.
+  var back = approve === 'return';
+  if (back && !String(note || '').trim()) throw new Error('Say what more information is needed.');
+  if (back) { approve = false; note = 'More information requested: ' + String(note).trim(); }
   withLock_(function () {
     var rows = readTable_(SHEETS.PROGRESS);
     var r = rows.filter(function (x) {
@@ -4148,12 +4260,52 @@ function decideCompletion(email, code, approve, note) {
     r['Completion %'] = approve ? 100 : 0;
     r.Source = 'Self-reported (' + (approve ? 'approved' : 'declined') + ' by ' + v.email + ')';
     r.Updated = new Date();
-    if (note) r.Note = String(r.Note ? r.Note + '\n' : '') + (approve ? 'Approved: ' : 'Not approved: ') + String(note).slice(0, 300);
+    if (note) r.Note = String(r.Note ? r.Note + '\n' : '') + (back ? '' : approve ? 'Approved: ' : 'Not approved: ') + String(note).slice(0, 330);
     writeTable_(SHEETS.PROGRESS, HEADERS.PROGRESS, rows);
     updateSummaryColumns_([email]);
   });
   log_(v.email, email, approve ? 'Completion approved' : 'Completion declined', code);
   return decisionReply_(email);
+}
+
+/**
+ * Administrators: undo an approval decision (the toast's Undo), putting the item back on the waiting list. kind: 'hours'
+ * (id), 'sub' (id), or 'done' (email + code). Only decisions from the last 24 hours, so an old record isn't reopened by
+ * accident. Approving a substitution added a credit, which goes too.
+ */
+function undoDecision(kind, id, email, code) {
+  var v = assertAdmin_();
+  var who = '', what = '', recent = function (d) { d = d ? new Date(d) : null; return d && !isNaN(d) && new Date() - d < 24 * 3600000; };
+  withLock_(function () {
+    if (kind === 'hours' || kind === 'sub') {
+      var tab = kind === 'hours' ? SHEETS.HOURS : SHEETS.SUBS, idCol = kind === 'hours' ? 'Entry ID' : 'Request ID';
+      var rows = readTable_(tab), r = rows.filter(function (x) { return String(x[idCol]) === String(id); })[0];
+      if (!r) throw new Error('That item wasn’t found.');
+      if (/^pending$/i.test(String(r.Status))) throw new Error('That item is already waiting for a decision.');
+      if (!recent(r['Decided On'])) throw new Error('Only decisions from the last 24 hours can be undone.');
+      who = norm_(r.Email); what = kind === 'hours' ? 'Hours' : 'Substitution ' + r['Course Code'];
+      var wasApproved = /^approved$/i.test(String(r.Status));
+      r.Status = 'Pending'; r['Decided By'] = ''; r['Decided On'] = '';
+      if (kind === 'hours') r['Decision Note'] = ''; else r.Note = '';
+      writeTable_(tab, kind === 'hours' ? HEADERS.HOURS : HEADERS.SUBS, rows);
+      if (kind === 'sub' && wasApproved) {
+        var sc = String(r['Course Code']);
+        writeTable_(SHEETS.PROGRESS, HEADERS.PROGRESS, readTable_(SHEETS.PROGRESS).filter(function (p) { return !(norm_(p.Email) === who && String(p['Course Code']) === sc && p.Source === 'Substitution'); }));
+      }
+    } else if (kind === 'done') {
+      who = norm_(email); what = 'Completion ' + code;
+      var prog = readTable_(SHEETS.PROGRESS);
+      var p = prog.filter(function (x) { return norm_(x.Email) === who && String(x['Course Code']) === String(code) && /^Self-reported \((approved|declined) by /.test(String(x.Source)); })[0];
+      if (!p) throw new Error('That decision wasn’t found.');
+      if (!recent(p.Updated)) throw new Error('Only decisions from the last 24 hours can be undone.');
+      p.Status = 'Pending'; p['Completion %'] = 0; p.Source = 'Self-reported'; p.Updated = new Date();
+      p.Note = String(p.Note || '').split('\n').filter(function (l) { return !/^(Approved: |Not approved: |More information requested: )/.test(l); }).join('\n');
+      writeTable_(SHEETS.PROGRESS, HEADERS.PROGRESS, prog);
+    } else throw new Error('Unknown item.');
+    updateSummaryColumns_([who]);
+  });
+  log_(v.email, who, 'Decision undone', what);
+  return decisionReply_(who);
 }
 
 /**
@@ -4704,11 +4856,17 @@ function appFunctions_() {
     enrollMany: enrollMany,
     getSiteSettings: getSiteSettings,
     saveSiteSettings: saveSiteSettings,
+    previewReminders: previewReminders,
+    undoDecision: undoDecision,
     getCalendarLink: getCalendarLink,
     getClassSummaries: getClassSummaries,
     messageCourse: messageCourse,
     messagePeople: messagePeople,
     setAttendance: setAttendance,
+    getCheckinCode: getCheckinCode,
+    getBookingLink: getBookingLink,
+    setBookingLink: setBookingLink,
+    checkIn: checkIn,
     copySurveyToAll: copySurveyToAll,
     updateBusinessPerson: updateBusinessPerson,
     shareBadge: shareBadge,
@@ -6306,6 +6464,10 @@ function showWebAppUrl() {
  * FLYER_FEATURES below. When you add, change, or remove a feature, update that list too; each entry names the
  * functions it depends on, and dev/test.js fails if one of them disappears, so the flyer can't advertise something
  * that is gone. The page is public and shows program information only, never anyone's data.
+ *
+ * The first sheet is a showcase: pictures of the real screens (sample data, from the narrated tour that
+ * dev/video/make-tour.js publishes to the help site), a link to that tour, and FLYER_HIGHLIGHTS. Re-run make-tour.js and
+ * publish the help site when a screen changes, so the pictures stay current (see dev/video/README.md).
  */
 
 /** What the platform does. `requires` = functions the feature depends on (checked by dev/test.js). */
@@ -6323,20 +6485,49 @@ var FLYER_FEATURES = [
     { title: 'Course building for instructors', text: 'Administrators create courses and assign instructors (coaches and mentors can teach too). Instructors build their own courses with a visual editor, embedded videos and slide shows, documents, drafts and publishing, availability dates, prerequisites, a learner preview, rubrics, reusable quiz questions, templates, and one review page for all turned-in work.', requires: ['createCourse', 'saveItem', 'saveModule', 'saveRubric', 'saveQuestion', 'getReview', 'gradeSubmission', 'saveAsTemplate'] },
     { title: 'Bring existing courses in', text: 'Administrators can import courses from Canvas (.imscc exports), Google Classroom (Google Takeout), and TalentLMS (course lists plus downloaded files) as unpublished drafts, with a report of anything that must be rebuilt. No student records are copied.', requires: ['analyzeImport', 'startImport', 'runImportBatch', 'cleanUpImport'] },
     { title: 'Hours and substitutions', text: 'Log coaching, mentoring, conference, and regional meeting hours (tagged with the ALEs a coaching or mentoring session connected to), and ask to count equivalent learning in place of an event.', requires: ['logHours', 'requestSubstitution'] },
+    { title: 'A school-year hours record', text: 'Hours add up by school year toward the yearly goal (30 hours unless the program sets another), with a first-year mentoring record by date and format, ready to print for your district’s files.', requires: ['getHoursLog', 'pdHoursSummary_'] },
+    { title: 'Book time with your coach', text: 'Coaches and mentors can add their booking link, and it appears as a Book time button on each of their people’s pathways.', requires: ['bookingLinkOf_', 'setBookingLink'] },
+    { title: 'Check in with a code', text: 'At a live session, type the session’s short code or scan its QR code to mark yourself present. Arriving more than 15 minutes late is recorded as Late.', requires: ['checkIn', 'getCheckinCode'] },
     { title: 'Ready for the board', text: 'Evaluation choices update alignment labels immediately, with visible save progress. A Standards Alignment Report organized by the DESE standards and tied to the board’s evaluation (MSBA, MCE Policy 1720, or the district’s own).', requires: ['setEvaluationSystem', 'uploadEvaluationFile'] },
-    { title: 'A printable certificate', text: 'Each year you finish earns a completion badge, and completing the full series of trainings (all four) awards the MASA/TQC Pathway Certificate of Completion, ready to print or save as a PDF. Each earned badge has a printable proof-of-growth page to share with the board president.', requires: ['updateSummaryColumns_'] },
+    { title: 'A printable certificate', text: 'Each year you finish earns a completion badge, and completing the full series of trainings (all four) awards the MASA/TQC Pathway Certificate of Completion, ready to print or save as a PDF. Each earned badge has a printable proof-of-growth page to share with the board president, and the printout can carry a QR code that opens a page anyone can use to check it.', requires: ['updateSummaryColumns_', 'shareBadge'] },
     { title: 'Recognition you choose', text: 'If you turn it on, your board president, and anyone else you name, gets an email when you complete the pathway. Recognition at a MASA conference is noted on your certificate badge.', requires: ['saveRecognition', 'announceCompletion_', 'setConferenceRecognition'] }
   ] },
   { group: 'For coaches, mentors, and MASA', items: [
     { title: 'Roster at a glance', text: 'Everyone by phase, hours toward each badge, required events, choices still needed, and badges earned.', requires: ['buildAppData_'] },
     { title: 'Approvals', text: 'Completed sessions, logged hours, and substitution requests wait for a program administrator’s decision and count toward badges as soon as they are approved. Coaches see their people’s requests.', requires: ['getApprovals', 'decideCompletion', 'decideHours', 'decideSubstitution'] },
+    { title: 'Undo, and Ask for more', text: 'Every approval can be undone for a day, and Ask for more sends an item back with a note instead of declining it.', requires: ['undoDecision'] },
     { title: 'Each role sees only its own people', text: 'Coaches and mentors see the superintendents assigned to them. MASA staff see the program roster, read-only.', requires: ['visibleSupts_', 'accessFor_'] },
     { title: 'Attendance and credit', text: 'Record attendance for a whole session at once, and credit academies, conferences, and in-person events in one click.', requires: ['recordAttendance', 'setManualCredit'] },
+    { title: 'Attendance that fits real life', text: 'Mark each person Present, Late, Excused, Absent, or Watched recording, or show a check-in code and QR code on screen and let people check themselves in.', requires: ['setAttendance', 'getCheckinCode'] },
+    { title: 'Waitlists that fill seats', text: 'When a full session has an opening, the next person on the waitlist gets the seat and a note on their pathway. The waitlist closes a set number of hours before the session.', requires: ['promoteWaitlist_', 'waitlistClosed_'] },
+    { title: 'Reminders you can rehearse', text: 'A practice run lists every reminder the next week would send, to whom and why, without sending anything.', requires: ['previewReminders'] },
     { title: 'Accounts in one place', text: 'Program staff add people, send sign-in links, and turn accounts off from the People view, or add a whole cohort at once from a spreadsheet. Everyone on the roster can set their own password.', requires: ['listAccounts', 'addAccount', 'requestPasswordReset', 'addSuperintendents'] },
     { title: 'Coaching tied to the ALEs', text: 'Coaches and mentors see each superintendent’s next ALEs and record which ALEs their sessions connected to.', requires: ['logHours'] },
     { title: 'Ready for the pilot review', text: 'An engagement report (sign-ins, sessions, course activity; counts only) and participant feedback show what to change after the pilot. Program staff see every DESE performance indicator’s coverage and gaps.', requires: ['getEngagementReport', 'submitFeedback'] }
   ] }
 ];
+
+/**
+ * The showcase sheet: what makes the platform a pleasure to use, in a sentence each, with the real screen that shows it.
+ * `shot` = a picture from the narrated tour on the help site (shots/tour-<id>.jpg; dev/video/tour.js names them).
+ * `requires` is checked by dev/test.js, like FLYER_FEATURES.
+ */
+var FLYER_HIGHLIGHTS = [
+  { title: 'Always know your next step', text: 'Your pathway opens on the one thing to do now, and shows what each phase still needs.', shot: 'pathway', requires: ['pathwayStatus_'] },
+  { title: 'Hours that add themselves up', text: 'A school-year total toward your goal and a first-year mentoring record, printed in one click.', shot: 'hours', requires: ['pdHoursSummary_'] },
+  { title: 'Badges anyone can check', text: 'Badges aligned to the standards, each with a printable proof page and a QR code.', shot: 'badges', requires: ['shareBadge'] },
+  { title: 'Ready for evaluation', text: 'Your evidence organized by standard, in one report your board can read in minutes.', shot: 'standards', requires: ['setEvaluationSystem'] },
+  { title: 'One calendar for everything', text: 'Sessions, coaching calls, and due dates together, with enrollment in one click.', shot: 'calendar', requires: ['enrollIn'] },
+  { title: 'You choose who sees what', text: 'Decide, person by person, what your coach, mentor, and board president can see.', shot: 'sharing', requires: ['saveSharing'] },
+  { title: 'Coaching that connects', text: 'Coaches see just their people and their next steps, and a Book time button sits on every pathway.', shot: 'coach', requires: ['bookingLinkOf_'] },
+  { title: 'Program staff save hours', text: 'One-click approvals with Undo, check-in codes for attendance, and a practice run before any reminder goes out.', shot: 'approvals', requires: ['undoDecision', 'checkIn', 'previewReminders'] }
+];
+
+/** The help site (videos, tour, public demo), from Settings or the default in Code.js. */
+function flyerHelpSite_(s) {
+  var v = String((s || getSettings_()).HELP_SITE_URL || '').trim();
+  return /^https:\/\/\S+$/i.test(v) ? v.replace(/\/?$/, '/') : HELP_SITE_URL;
+}
 
 /** Privacy points shown on the flyer. Keep in step with docs/security-and-privacy.md. */
 var FLYER_TRUST = [
@@ -6390,6 +6581,8 @@ function flyerData_() {
       phases: phases.length, standards: standards.length, series: series.length, options: options.length },
     certificate: PATHWAY_CERTIFICATE,
     features: FLYER_FEATURES,
+    highlights: FLYER_HIGHLIGHTS,
+    helpSite: flyerHelpSite_(s),
     trust: FLYER_TRUST,
     weeklyBackup: ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'scheduledBackup'; }),
     updated: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'MMMM d, yyyy')
@@ -6400,7 +6593,8 @@ function flyerEsc_(v) {
   return String(v === undefined || v === null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-/** The flyer as a complete HTML page: two letter-size sheets on screen, and the same two pages when printed. */
+/** The flyer as a complete HTML page: four letter-size sheets on screen (the showcase, the program, badges and the
+ * certificate, and what the platform does), and the same four pages when printed. */
 function renderFlyer_() {
   var d = flyerData_(), e = flyerEsc_;
   var hrs = function (n) { return n === '' || n === null || n === undefined ? '' : n + ' hour' + (Number(n) === 1 ? '' : 's'); };
@@ -6455,6 +6649,19 @@ function renderFlyer_() {
   // Say "backed up weekly" only once the weekly backup is actually turned on (sheet menu → Turn on weekly backup).
   var trust = d.trust.map(function (t) { return '<li>' + e(d.weeklyBackup && t.backup ? t.backup : t.text) + '</li>'; }).join('');
 
+  // The showcase: real screens (from the tour on the help site; a picture that isn't there yet simply drops out).
+  var shotUrl = function (id) { return d.helpSite + 'shots/tour-' + id + '.jpg'; };
+  var fig = function (h, cls) {
+    return '<figure class="shot' + (cls ? ' ' + cls : '') + '"><img src="' + e(shotUrl(h.shot)) + '" alt="' + e(h.title) + ' (sample data)" loading="eager" onerror="this.parentNode.remove()">' +
+      '<figcaption><b>' + e(h.title) + '.</b> ' + e(h.text) + '</figcaption></figure>';
+  };
+  var hl = d.highlights;
+  var showShots = fig(hl[1]) + fig(hl[2]) + fig(hl[3]);
+  var hlTiles = hl.map(function (h, i) {
+    return '<div class="hl"><span class="hl-n">' + (i + 1) + '</span><div><b>' + e(h.title) + '</b><span>' + e(h.text) + '</span></div></div>';
+  }).join('');
+  var tourUrl = d.helpSite + '#tour', demoUrl = d.helpSite + 'demo/';
+
   var mast = '<header class="mast"><div class="brand">' + logo + '<span>' + e(d.orgName) + '</span><span class="x">×</span><span>MASA</span></div>' +
     '<span class="mast-tag">' + e(d.programName) + '</span></header>';
 
@@ -6497,18 +6704,33 @@ function renderFlyer_() {
     '.std small{display:block;color:var(--muted);font-size:12px}' +
     '.cert{margin:16px 0;border:2px solid var(--gold);background:var(--gold-tint);border-radius:12px;padding:12px 16px}' +
     '.cert h3{font-size:18px}.cert p{margin:4px 0}.cert .fine{font-size:12px;color:var(--muted)}' +
-    '.feats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feat li{font-size:13.5px}' +
+    '.feats{columns:2;column-gap:22px}.feat{break-inside:avoid-column;margin-bottom:12px}.feat li{font-size:13.5px;break-inside:avoid}' +
     '.trust{background:var(--brand-tint);border-radius:12px;padding:12px 16px;margin-top:16px}.trust h4{color:var(--brand-deep);margin-bottom:4px;font-size:14px}.trust li{font-size:13px}' +
     '.start{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}' +
     '.start b{color:var(--ink)}.start a{color:var(--brand)}' +
-    '@media (max-width:700px){.hero,.phases,.opts,.badges,.feats{grid-template-columns:1fr}.pipeline{flex-direction:column}.arrow{transform:rotate(90deg);align-self:center}.sheet{padding:24px 18px}}' +
+    // The showcase sheet
+    '.show-hero{display:grid;grid-template-columns:1fr 1.25fr;gap:22px;align-items:center;padding:18px 0 14px}' +
+    '.show-hero h1{font-size:38px;line-height:1.05;font-weight:600}.show-hero .lead{font-size:16px}' +
+    '.cta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.cta a{font:600 14px var(--display);border-radius:10px;padding:9px 14px;text-decoration:none;border:1px solid var(--brand);color:var(--brand)}' +
+    '.cta a.go{background:var(--gold);border-color:var(--gold);color:var(--ink)}' +
+    '.shot{margin:0}.shot img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 18px rgba(24,33,61,.14)}' +
+    '.shot figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}.shot figcaption b{color:var(--ink)}' +
+    '.shot.big figcaption{font-size:13px}.shots3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 16px}' +
+    '.hls{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.hl{display:flex;gap:10px;align-items:flex-start}' +
+    '.hl-n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 12.5px var(--display);background:var(--brand-tint);color:var(--brand-deep)}' +
+    '.hl b{display:block;font-family:var(--display);font-size:14.5px}.hl span{display:block;font-size:13px;color:var(--muted)}' +
+    '.ease{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.ease div{background:var(--gold-tint);border-radius:10px;padding:10px 12px;font-size:13px}' +
+    '.ease b{display:block;font:600 15px var(--display);color:var(--gold-ink)}' +
+    '@media (max-width:700px){.feats{columns:1}.hero,.phases,.opts,.badges,.show-hero,.shots3,.hls,.ease{grid-template-columns:1fr}.pipeline{flex-direction:column}.arrow{transform:rotate(90deg);align-self:center}.sheet{padding:24px 18px}}' +
     '@page{size:letter;margin:.35in}@media print{body{background:#fff;padding:0}.toolbar{display:none}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}' +
-    '.sheet+.sheet{break-before:page}.phase,.cert,.trust,.opt,.feat{break-inside:avoid}' +
+    '.sheet+.sheet{break-before:page}.phase,.cert,.trust,.opt,.feat,.shot,.hl{break-inside:avoid}.show-hero h1{font-size:32px}.shot img{box-shadow:none}' +
     // Printed: a little tighter so each sheet fits on one letter page (Jost, the app's font, sets wider than a text face).
     'body{font-size:12.5px;line-height:1.36}.hero{padding:14px 0 10px}.hero h1{font-size:28px}.lead{font-size:13.5px}.stat{padding:8px 10px}.stat b{font-size:22px}' +
     '.pipeline{margin:4px 0 12px}h2{font-size:17px;margin:2px 0 8px}.phase{padding:8px 10px}.phase p{font-size:12.5px;margin-bottom:4px}' +
     '.std li{margin:3px 0}li{margin:2px 0}.cert{margin:10px 0;padding:9px 14px}.cert .fine{font-size:11px}.feat li{font-size:12.5px}' +
-    '.trust{margin-top:10px;padding:9px 14px}.trust li{font-size:12px}.start{margin-top:10px;padding-top:8px}}';
+    '.trust{margin-top:10px;padding:9px 14px}.trust li{font-size:12px}.start{margin-top:10px;padding-top:8px}' +
+    '.feats{columns:3;column-gap:16px}.feat{break-inside:auto}.feat li{font-size:11.5px;line-height:1.3}.feat h4{font-size:12px}' +
+    '.show-hero{padding:10px 0 8px}.shots3{margin:2px 0 10px}.hls{gap:6px 16px}.ease{margin-top:10px}.phases{gap:7px}.phase h3{font-size:16px;margin:1px 0 3px}}';
 
   var contact = d.supportEmail ? 'Questions: <a href="mailto:' + e(d.supportEmail) + '">' + e(d.supportEmail) + '</a>' : '';
   var appLink = d.webAppUrl ? '<a href="' + e(d.webAppUrl) + '" target="_top">Sign in to the pathway</a>' : '';
@@ -6522,6 +6744,18 @@ function renderFlyer_() {
       (appLink ? appLink.replace('<a ', '<a class="back" ') + ' ' : '') + '<button type="button" onclick="window.print()">Print or save as PDF</button></span></div>' +
 
     '<main><section class="sheet">' + mast +
+      '<div class="show-hero"><div><p class="eyebrow">Leadership development from ' + e(d.orgName) + ' and MASA</p><h1>Leadership growth, made simple.</h1>' +
+        '<p class="lead">The pathway, sessions, courses, coaching, hours, badges, and the board report, together in one place that is easy to use from the very first sign-in.</p>' +
+        '<p class="cta"><a class="go" href="' + e(tourUrl) + '" target="_blank" rel="noopener">▶ Watch the 2-minute tour</a><a href="' + e(demoUrl) + '" target="_blank" rel="noopener">Explore the demo</a></p></div>' +
+        fig(hl[0], 'big') + '</div>' +
+      '<div class="shots3">' + showShots + '</div>' +
+      '<h2>Why leaders like using it<small>Every screen shown with sample data</small></h2><div class="hls">' + hlTiles + '</div>' +
+      '<div class="ease"><div><b>One sign-in</b>Email and a password you choose; one emailed link the first time.</div>' +
+        '<div><b>Help on every screen</b>Show me buttons, a printable guide, and short videos with captions.</div>' +
+        '<div><b>Any device</b>Works in the browser on a computer, tablet, or phone. Nothing to install.</div></div>' +
+    '</section>' +
+
+    '<section class="sheet">' + mast +
       '<div class="hero"><div><p class="eyebrow">MASA leadership pipeline · Pathway 2</p><h1>New/Early Career Superintendent Pathway</h1>' +
         '<p class="lead">A guided path for Missouri superintendents from the point of hire through Year 3: 19 Authentic Learning Experiences tied to the DESE performance indicators, the Superintendent Leadership Academy or standalone sessions in Years 2 and 3, coaching and mentoring, and badges aligned to the DESE superintendent standards.</p></div>' +
         '<div class="stats">' + stats + '</div></div>' +
@@ -6537,9 +6771,12 @@ function renderFlyer_() {
         '<div class="opt"><h4>Phase badges</h4><ul>' + phaseBadges + '</ul></div></div>' +
       '<div class="cert"><h3>' + e(d.certificate.name) + '</h3><p>Awarded by ' + e(d.certificate.issuers) + ' for ' + e(d.certificate.recognizes) + '.</p>' +
         '<p class="fine">' + e(d.certificate.disclaimer) + ' ' + e(d.certificate.alignment) + '</p></div>' +
-      '<h2>What the platform does</h2><div class="feats">' + features + '</div>' +
       '<div class="trust"><h4>Privacy and trust</h4><ul>' + trust + '</ul></div>' +
       '<div class="start"><span><b>Getting started:</b> superintendents get a link by email to set their password, then sign in with their email address. ' + contact + '</span><span>' + appLink + '</span></div>' +
+    '</section>' +
+
+    '<section class="sheet">' + mast +
+      '<h2 style="margin-top:14px">What the platform does</h2><div class="feats">' + features + '</div>' +
     '</section></main></body></html>';
 }
 
@@ -7084,6 +7321,7 @@ function appPerson_(s, viewer, rel, ctx, align, signIns, subs, enrolls) {
   return { name: s.Name, email: email, district: s.District, title: s.Title || 'Superintendent', active: isTrue_(s.Active,true), sessionsOnly: isSessionsOnly_(s),
     startDate: a.pathway ? fmtDate_(s['Start Date']) : '', startDateInput:a.full?ymd_(s['Start Date']):'', year1: a.full ? ymd_(s['Year 1 Starts']) : '', coach: a.pathway ? s.Coach : '', mentor: a.pathway ? s.Mentor : '',
     coachEmail: a.full ? String(s['Coach Email'] || '') : '', mentorEmail: a.full ? String(s['Mentor Email'] || '') : '',
+    coachBooking: a.pathway ? bookingLinkOf_(s['Coach Email']) : '', mentorBooking: a.pathway ? bookingLinkOf_(s['Mentor Email']) : '',
     board: a.full ? (conns.filter(function(c){return c.role==='board';})[0] || null) : null,
     lastSignIn: signIns[email] || '', certificateAwarded: a.pathway ? fmtDate_(s['Certificate Awarded']) : '',
     progress: a.pathway ? (a.notes ? (ctx.progress[email] || {}) : withoutNotes_(ctx.progress[email])) : {},
@@ -7112,6 +7350,45 @@ function updatePersonName(email,name) {
   });
   log_(v.email,email,'Person name updated','Display name');
   return listAccounts();
+}
+
+/* ------------------------------------------------------------------ */
+/* Coach and mentor booking links                                      */
+/* ------------------------------------------------------------------ */
+
+/** A coach's or mentor's own scheduling link (Calendly, Google Calendar booking page, Microsoft Bookings…), or ''. */
+function bookingLinkOf_(email) {
+  email = norm_(email);
+  if (!email) return '';
+  var map = memo_('bookingLinks', function () {
+    var out = {};
+    readTable_(SHEETS.ACCOUNTS).forEach(function (r) { var u = String(r['Booking Link'] || '').trim(); if (u && isTrue_(r.Active, true)) out[norm_(r.Email)] = u; });
+    return out;
+  });
+  return map[email] || '';
+}
+/** Signed in: your booking link (shown to the superintendents you coach or mentor). */
+function getBookingLink() {
+  var v = viewer_();
+  if (!v.email || v.isVisitor) throw new Error('Sign in with your own account first.');
+  var r = readTable_(SHEETS.ACCOUNTS).filter(function (x) { return norm_(x.Email) === v.email; })[0];
+  return { url: r ? String(r['Booking Link'] || '') : '' };
+}
+/** Signed in: save (or clear, with '') your booking link. Only https links. */
+function setBookingLink(url) {
+  var v = viewer_();
+  if (!v.email || v.isVisitor || v.isDemoLogin) throw new Error('The demo is view-only. Sign in with your own account to make changes.');
+  url = String(url || '').trim();
+  if (url && !/^https:\/\/[^\s<>"']+$/i.test(url)) throw new Error('Use a link that starts with https://');
+  if (url.length > 500) throw new Error('That link is too long.');
+  withLock_(function () {
+    var rows = readTable_(SHEETS.ACCOUNTS), r = rows.filter(function (x) { return norm_(x.Email) === v.email; })[0];
+    if (!r) throw new Error('No account for ' + v.email + '.');
+    r['Booking Link'] = url;
+    writeTable_(SHEETS.ACCOUNTS, HEADERS.ACCOUNTS, rows);
+  });
+  log_(v.email, v.email, url ? 'Booking link saved' : 'Booking link removed', '');
+  return { url: url };
 }
 
 </script>
@@ -7676,6 +7953,7 @@ function getCourse(code, subjectEmail) {
     submissions: a.subject && a.notes ? courseSubmissionsFor_(a.subject, c.code) : [],
     quizAttempts: a.subject && a.notes ? quizAttemptsFor_(a.subject, c.code, false) : [],
     notifyOff: a.learner ? notifyOff_(a.viewer.email, c.code) : false,
+    checkin: a.learner && !a.viewer.isVisitor ? checkinInfo_(c, a.viewer.email) : null,
     today: today
   };
   if (!settings.published && !seeAll) {
@@ -11966,6 +12244,8 @@ function getSiteSettings() {
   try { quota = MailApp.getRemainingDailyQuota(); } catch (e) { quota = null; }
   return { participantEmails: participantEmailsOn_(), adminSummary: adminSummaryOn_(), surveyCredit: surveyCreditOn_(),
     completionApproval: isTrue_(s.COMPLETION_APPROVAL, true), seatLimit: defaultSeatLimit_(), demoMode: isTrue_(s.DEMO_MODE),
+    waitlistCutoff: waitlistCutoffHours_(), pdHoursGoal: Number(s.PD_HOURS_GOAL) > 0 ? Number(s.PD_HOURS_GOAL) : 30,
+    mentoringGoal: Number(s.MENTORING_HOURS_GOAL) > 0 ? Number(s.MENTORING_HOURS_GOAL) : 10,
     running: { reminders: fns.indexOf('sessionReminders') > -1, summary: fns.indexOf('weeklyAdminSummary') > -1 }, quota: quota };
 }
 function saveSiteSettings(f) {
@@ -11973,11 +12253,19 @@ function saveSiteSettings(f) {
   f = f || {};
   var seats = Math.round(Number(f.seatLimit));
   if (!(seats >= 1 && seats <= 1000)) throw new Error('Seats per session time: 1 to 1,000.');
+  var cutoff = f.waitlistCutoff === undefined ? waitlistCutoffHours_() : Math.round(Number(f.waitlistCutoff));
+  if (!(cutoff >= 0 && cutoff <= 168)) throw new Error('Close the waitlist 0 to 168 hours before a session.');
+  var goal = f.pdHoursGoal === undefined ? '' : Number(f.pdHoursGoal), mgoal = f.mentoringGoal === undefined ? '' : Number(f.mentoringGoal);
+  if (goal !== '' && !(goal >= 1 && goal <= 200)) throw new Error('Yearly hours goal: 1 to 200.');
+  if (mgoal !== '' && !(mgoal >= 1 && mgoal <= 200)) throw new Error('Mentoring hours goal: 1 to 200.');
   setSettingValue_('PARTICIPANT_EMAILS', !!f.participantEmails);
   setSettingValue_('ADMIN_WEEKLY_SUMMARY', !!f.adminSummary);
   setSettingValue_('SURVEY_CREDIT', !!f.surveyCredit);
   setSettingValue_('COMPLETION_APPROVAL', !!f.completionApproval);
   setSettingValue_('DEFAULT_SEAT_LIMIT', seats);
+  setSettingValue_('WAITLIST_CUTOFF_HOURS', cutoff, 'Hours before a session when the waitlist stops moving people into open seats (0 = until it starts).');
+  if (goal !== '') setSettingValue_('PD_HOURS_GOAL', goal, 'Professional learning hours a school year (Hours tab summary). Missouri: 30.');
+  if (mgoal !== '') setSettingValue_('MENTORING_HOURS_GOAL', mgoal, 'First-year mentoring hours (Hours tab record).');
   syncEngageTriggers_();
   log_(v.email, 'Site settings', 'Changed', JSON.stringify({ participantEmails: !!f.participantEmails, adminSummary: !!f.adminSummary, surveyCredit: !!f.surveyCredit, completionApproval: !!f.completionApproval, seats: seats }));
   return getSiteSettings();
@@ -12058,16 +12346,30 @@ function enrollOne_(c, who, time, by, opts) {
   return res;
 }
 
-/** After a seat opens: the first person waiting for that time is enrolled and told. */
+/** Hours before a session when the waitlist stops promoting (WAITLIST_CUTOFF_HOURS, default 12; 0 = until it starts). */
+function waitlistCutoffHours_() {
+  var v = getSettings_().WAITLIST_CUTOFF_HOURS;
+  return v === '' || v === undefined || v === null || isNaN(Number(v)) ? 12 : Math.max(0, Math.round(Number(v)));
+}
+/** True once a session time is too close for a waitlist promotion to help (LearnUpon closes its waitlists the same way). */
+function waitlistClosed_(c, time, now) {
+  var w = sessionWindow_(c, time);
+  if (!w) return false;
+  var start = w.allDay ? Utilities.parseDate(c.sessionDate + ' 08:00', tz_() || ENGAGE_TZ_FALLBACK, 'yyyy-MM-dd HH:mm') : w.start;
+  return start.getTime() - (now || new Date()).getTime() < waitlistCutoffHours_() * 3600000;
+}
+
+/** After a seat opens: the first person waiting for that time is enrolled and told (unless the session is too close). */
 function promoteWaitlist_(c, time) {
   var promoted = null;
+  if (waitlistClosed_(c, time)) return null;
   withLock_(function () {
     var rows = readTable_(SHEETS.ENROLL);
     if ((seatsTaken_(c.code, rows)[time] || 0) >= seatLimit_(c)) return;
     var next = rows.filter(function (x) { return String(x.Code) === c.code && String(x.Status) === 'Waitlisted' && clockText_(x.Time) === time; })
       .sort(function (a, b) { return new Date(a['Enrolled On']) - new Date(b['Enrolled On']); })[0];
     if (!next) return;
-    next.Status = 'Enrolled'; next['Enrolled On'] = new Date();
+    next.Status = 'Enrolled'; next['Enrolled On'] = new Date(); next['Enrolled By'] = 'Waitlist';
     writeTable_(SHEETS.ENROLL, HEADERS.ENROLL, rows);
     promoted = norm_(next.Email);
   });
@@ -12286,6 +12588,41 @@ function sessionRemindersRun_(now) {
   return { sent: count };
 }
 
+/**
+ * Administrators: a practice run of the session reminders. Lists who would get which reminder over the next `days`
+ * days (default 7) and whether it would actually go out, without sending anything. Lets an administrator check the
+ * emails before turning participant emails on (the idea of Brightspace's "practice run" for its automated emails).
+ */
+function previewReminders(days) {
+  assertAdmin_();
+  days = Math.min(31, Math.max(1, Math.round(Number(days)) || 7));
+  var tz = tz_() || ENGAGE_TZ_FALLBACK, now = new Date(), today = Utilities.formatDate(now, tz, 'yyyy-MM-dd'), last = addDaysYmd_(today, days);
+  var on = participantEmailsOn_(), demo = isTrue_(getSettings_().DEMO_MODE);
+  var sent = {};
+  (tabByName_(SHEETS.REMINDERS) ? readTable_(SHEETS.REMINDERS) : []).forEach(function (r) { sent[String(r.Key)] = true; });
+  var en = enrollmentsAll_(), names = nameIndex_(), rows = [];
+  var fmt = function (d) { return Utilities.formatDate(d, tz, 'EEE MMM d, h:mm a'); };
+  allCourses_().filter(function (c) { return (c.enrollToTake || c.area === 'Business') && c.sessionDate && c.sessionDate >= today && c.sessionDate <= last; }).forEach(function (c) {
+    Object.keys(en).forEach(function (email) {
+      var x = en[email][c.code];
+      if (!x) return;
+      var w = sessionWindow_(c, x.time);
+      var plan = [{ kind: 'day', at: Utilities.parseDate(addDaysYmd_(c.sessionDate, -1) + ' 09:00', tz, 'yyyy-MM-dd HH:mm'), subject: 'Tomorrow: ' + c.title }];
+      if (w && !w.allDay) plan.push({ kind: 'hour', at: new Date(w.start.getTime() - 60 * 60000), subject: 'Starting soon: ' + c.title });
+      if (hasSurvey_(c) && c.area !== 'Business') plan.push({ kind: 'survey', at: w && !w.allDay ? w.end : Utilities.parseDate(c.sessionDate + ' 17:00', tz, 'yyyy-MM-dd HH:mm'), subject: 'Take the survey for ' + c.title, ifNotDone: true });
+      plan.forEach(function (p) {
+        if (p.at < now && p.kind !== 'survey') return;
+        var key = [p.kind, c.code, email, c.sessionDate].join('|');
+        var why = sent[key] ? 'Already sent' : isSampleEmail_(email) ? 'Sample person: never emailed' : demo ? 'Demo mode is on' : !on ? 'Participant emails are off' : '';
+        rows.push({ at: p.at.getTime(), when: fmt(p.at), email: email, name: names[email] || email, kind: p.kind, subject: p.subject + (p.ifNotDone ? ' (only if the survey isn’t turned in)' : ''),
+          send: !why, why: why || 'Would send' });
+      });
+    });
+  });
+  rows.sort(function (a, b) { return a.at - b.at || a.name.localeCompare(b.name); });
+  return { days: days, participantEmails: on, demo: demo, total: rows.length, sending: rows.filter(function (r) { return r.send; }).length, rows: rows.slice(0, 500) };
+}
+
 /* ------------------------------------------------------------------ */
 /* Personal calendar feed and add-to-calendar                          */
 /* ------------------------------------------------------------------ */
@@ -12380,7 +12717,7 @@ function getClassSummaries() {
   if (tabByName_(SHEETS.QUIZ_ATTEMPTS)) readTable_(SHEETS.QUIZ_ATTEMPTS).forEach(function (r) { if (want[String(r.Code)] && /needs grading/i.test(String(r.Status)) && real(r.Email)) out[String(r.Code)].toGrade++; });
   if (tabByName_(SHEETS.SURVEY)) readTable_(SHEETS.SURVEY).forEach(function (r) { var k = String(r.Code); if (want[k] && real(r.Email)) { out[k].surveys++; if (ymd_(r.Submitted) >= weekAgo) out[k].surveysWeek++; } });
   readTable_(SHEETS.ENROLL).forEach(function (r) { var k = String(r.Code); if (!want[k] || !real(r.Email)) return; if (String(r.Status) === 'Enrolled') out[k].enrolled++; if (String(r.Status) === 'Waitlisted') out[k].waitlisted++; });
-  if (tabByName_(SHEETS.ATTENDANCE)) readTable_(SHEETS.ATTENDANCE).forEach(function (r) { var k = String(r.Code); if (want[k] && /^present$/i.test(String(r.Status))) out[k].attendance++; });
+  if (tabByName_(SHEETS.ATTENDANCE)) readTable_(SHEETS.ATTENDANCE).forEach(function (r) { var k = String(r.Code); if (want[k] && /^(present|late)$/i.test(String(r.Status))) out[k].attendance++; });
   return out;
 }
 
@@ -12444,11 +12781,14 @@ function sendMessages_(v, emails, subject, body, courseTitle, logCode) {
   return { sent: sent, skipped: skipped };
 }
 
-/** Staff: roll call for a session (status Present, Absent, or '' to clear). For records; credit still comes from the survey. */
+/** Roll-call statuses (Moodle's attendance tool has the same idea). Present and Late count as attended. */
+var ATTENDANCE_STATUSES = ['Present', 'Late', 'Excused', 'Absent', 'Watched recording'];
+
+/** Staff: roll call for a session (one of ATTENDANCE_STATUSES, or '' to clear). For records; credit still comes from the survey. */
 function setAttendance(code, email, status) {
   var t = assertCanTeach_(code), c = t.course;
   email = norm_(email);
-  if (['Present', 'Absent', ''].indexOf(String(status)) === -1) throw new Error('Mark Present or Absent.');
+  if (ATTENDANCE_STATUSES.concat(['']).indexOf(String(status)) === -1) throw new Error('Mark ' + ATTENDANCE_STATUSES.join(', ') + '.');
   if (!participantsOf_(c.code).some(function (p) { return p.email === email; })) throw new Error(email + ' isn’t taking this class.');
   var date = c.sessionDate || todayYmd_(), time = ((enrollmentsAll_()[email] || {})[c.code] || {}).time || '';
   withLock_(function () {
@@ -12460,7 +12800,73 @@ function setAttendance(code, email, status) {
   log_(t.viewer.email, email, 'Attendance', c.code + ' · ' + (status || 'cleared'));
   return getTeaching(c.code);
 }
-/** { email: 'Present' | 'Absent' } for a course's session date. */
+/**
+ * Self check-in for a session (in-person regional meetings, the conference, any live session). Staff show a six-character
+ * code, or its QR code, during the session; each person taking it types the code on the class page (or scans the QR code)
+ * and is marked Present, or Late from 15 minutes after the start. The code works from 30 minutes before the session until
+ * an hour after it ends (all day for an all-day session) and changes for each session date. Credit still comes from the
+ * survey; this is the roll call, done by the participants.
+ */
+var CHECKIN_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function checkinKey_(c) { return 'checkin_' + String(c.code).replace(/\s+/g, '') + '_' + (c.sessionDate || ''); }
+function checkinWindow_(c, time) {
+  var w = sessionWindow_(c, time);
+  if (!w) return null;
+  var tz = tz_() || ENGAGE_TZ_FALLBACK;
+  if (w.allDay) return { opens: Utilities.parseDate(c.sessionDate + ' 00:00', tz, 'yyyy-MM-dd HH:mm'), closes: Utilities.parseDate(c.sessionDate + ' 23:59', tz, 'yyyy-MM-dd HH:mm'), start: null };
+  return { opens: new Date(w.start.getTime() - 30 * 60000), closes: new Date(w.end.getTime() + 60 * 60000), start: w.start };
+}
+/** Staff: the check-in code for a course's session date (made on first request). */
+function getCheckinCode(code, renew) {
+  var t = assertCanTeach_(code), c = t.course;
+  if (!c.sessionDate) throw new Error('Set the session date first; the code works on that day.');
+  var props = PropertiesService.getScriptProperties(), key = checkinKey_(c), pin = props.getProperty(key);
+  if (!pin || renew) {
+    pin = '';
+    for (var i = 0; i < 6; i++) pin += CHECKIN_ALPHABET.charAt(Math.floor(Math.random() * CHECKIN_ALPHABET.length));
+    props.setProperty(key, pin);
+    log_(t.viewer.email, c.code, renew ? 'Check-in code changed' : 'Check-in code made', c.sessionDate);
+  }
+  var win = checkinWindow_(c, (c.times || [])[0]), tz = tz_() || ENGAGE_TZ_FALLBACK, fmt = function (d) { return Utilities.formatDate(d, tz, 'h:mm a'); };
+  var last = c.times && c.times.length > 1 ? checkinWindow_(c, c.times[c.times.length - 1]) : win;
+  return { code: c.code, title: c.title, pin: pin, date: c.sessionDate, url: siteUrl_() + '?checkin=' + encodeURIComponent(c.code) + '&pin=' + pin,
+    opens: win ? fmt(win.opens) : '', closes: last ? fmt(last.closes) : '' };
+}
+/** For the class page: is check-in open now for this person, and are they already marked? null when there is nothing to show. */
+function checkinInfo_(c, email) {
+  if (!c.sessionDate || c.sessionDate !== todayYmd_()) return null;
+  if (!PropertiesService.getScriptProperties().getProperty(checkinKey_(c))) return null;
+  var time = ((enrollmentsAll_()[email] || {})[c.code] || {}).time || '', win = checkinWindow_(c, time), now = new Date();
+  var status = attendanceFor_(c)[email] || '';
+  if (!win || (!status && (now < win.opens || now > win.closes))) return null;
+  return { open: now >= win.opens && now <= win.closes, status: status };
+}
+/** Signed in: check yourself in to a session with its code. */
+function checkIn(code, pin) {
+  var v = viewer_();
+  if (!v.email || v.isVisitor) throw new Error('Sign in with your own account to check in.');
+  var c = courseByCode_(code);
+  pin = String(pin || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  var want = c.sessionDate ? PropertiesService.getScriptProperties().getProperty(checkinKey_(c)) : '';
+  if (!want || pin !== want) throw new Error('That code doesn’t match. Check the code shown in the room and try again.');
+  if (!participantsOf_(c.code).some(function (p) { return p.email === v.email; })) throw new Error('You aren’t taking ' + c.title + '. Enroll first, or ask the session leader to mark you.');
+  var time = ((enrollmentsAll_()[v.email] || {})[c.code] || {}).time || '', win = checkinWindow_(c, time), now = new Date();
+  if (!win || now < win.opens) throw new Error('Check-in opens 30 minutes before the session.');
+  if (now > win.closes) throw new Error('Check-in for this session has closed. Ask the session leader to mark you.');
+  var status = win.start && now.getTime() > win.start.getTime() + 15 * 60000 ? 'Late' : 'Present';
+  withLock_(function () {
+    var rows = tabByName_(SHEETS.ATTENDANCE) ? readTable_(SHEETS.ATTENDANCE) : [];
+    var had = rows.filter(function (r) { return norm_(r.Email) === v.email && String(r.Code) === c.code && ymd_(r['Session Date']) === c.sessionDate; })[0];
+    if (had && /^(present|late)$/i.test(String(had.Status))) { status = String(had.Status); return; }
+    rows = rows.filter(function (r) { return r !== had; });
+    rows.push({ 'Email': v.email, 'Code': c.code, 'Session Date': toSheetDate_(c.sessionDate), 'Time': time, 'Status': status, 'Marked By': 'Self check-in', 'Marked On': now });
+    writeTable_(SHEETS.ATTENDANCE, HEADERS.ATTENDANCE, rows);
+  });
+  log_(v.email, v.email, 'Checked in', c.code + ' · ' + status);
+  return { code: c.code, title: c.title, status: status };
+}
+
+/** { email: status } for a course's session date (ATTENDANCE_STATUSES). */
 function attendanceFor_(c) {
   var out = {}, date = c.sessionDate || todayYmd_();
   if (!tabByName_(SHEETS.ATTENDANCE)) return out;
@@ -12806,6 +13212,17 @@ function sandboxSignIn_(role) {
         <li><span class="dot-ic ph-1"></span><div><b>New/Early Career Superintendent Pathway</b><span>From hire through Year 3, with completion badges, a certificate of completion, and a report for your board’s evaluation.</span></div></li>
         <li><span class="dot-ic ph-4"></span><div><b>Business leadership training</b><span>Leadership development and apprenticeship courses for TQC’s business clients.</span></div></li>
       </ul>
+      <!-- The narrated tour (dev/video/make-tour.js, on the help site) and a few highlights from the flyer -->
+      <button class="tour-cta" type="button" id="tourBtn" hidden>
+        <span class="tour-play" aria-hidden="true"></span>
+        <span><b>Watch the 2-minute tour</b><small>See how it all works, start to finish. Captions included.</small></span>
+      </button>
+      <ul class="login-why" id="loginWhy">
+        <li><b>Always know what’s next</b><span>Your pathway shows the one thing to do now, and what is still left.</span></li>
+        <li><b>Hours that add themselves up</b><span>Yearly totals and a mentoring record, ready to print.</span></li>
+        <li><b>Proof of growth you can share</b><span>Badges with scannable proof pages, and a report by standard.</span></li>
+        <li><b>Help on every screen</b><span>Show me buttons and short videos, with captions.</span></li>
+      </ul>
       <p class="tagline">Grow. Transform. Succeed.</p>
     </div>
     <div class="login-panel">
@@ -12857,6 +13274,12 @@ function sandboxSignIn_(role) {
       </div>
     </div>
   </section>
+
+  <dialog class="tour-dlg" id="tourDlg" aria-label="A two-minute tour of the TQC Leadership Roadmap">
+    <div class="tour-dlg-head"><b>A two-minute tour</b><button class="btn btn-ghost btn-sm" type="button" id="tourClose">Close</button></div>
+    <video id="tourVideo" controls playsinline crossorigin="anonymous" preload="none"></video>
+    <p class="fine" id="tourNote">Shown with sample data. <a id="tourLink" href="#" target="_blank" rel="noopener">Open it on the help site</a> for the transcript and the how-to videos.</p>
+  </dialog>
 
   <div id="portal" hidden>
     <div class="preview-bar" id="previewBar" hidden></div>
@@ -13067,9 +13490,19 @@ window.HELP_TOPICS = [
     steps: ['Open **Hours** to see category totals and the log of dates, phases, hours, and approval status.',
       'Approved hours count toward phase badges; pending hours wait for a program administrator. Notes are shown only to authorized roles.',
       '**Log hours** appears only when your role can submit entries. Mentors submit Mentoring hours only; MASA staff and public demo visitors view the totals without submitting.'] },
+  { id: 'pd-hours-year', video: 'hours', roles: ['sup', 'coach'], title: 'Your school-year hours and first-year mentoring record', fig: 'hours', requires: ['getHoursLog', 'pdHoursSummary_'],
+    show: { view: 'hours', target: '.pdyear', tip: 'This school year’s total, and the first-year mentoring record.' },
+    steps: ['The top of **Hours** adds up your approved hours for this school year (July through June) toward the yearly goal: 30 hours unless the program sets another. Finished courses count on the date you finished them.',
+      '**First-year mentoring** lists each approved mentoring session from Onboarding through the end of Year 1, with the date, hours, and whether it was in person, virtual, or by phone. When logging Coaching or Mentoring, pick **How you met**.',
+      'Click **Print hours summary** for a page to keep for your district’s files. It is a program record from MASA and The Quality Coach, not issued or endorsed by DESE.',
+      '**Earlier years** shows the totals for past school years.'] },
   { id: 'public-catalog', roles: ['all'], title: 'Course catalog and PD calendar', requires: ['catalogPage_'],
     steps: ['Open **Course catalog and PD calendar** from the sign-in page or the Course Catalog tab. Anyone can open it; it shows no one’s data.',
       'It lists every session with its date and time when set, whether it is virtual or in person, the Superintendent Leadership Academy, and all 19 Authentic Learning Experiences (ALEs) by stage. Filter by stage or delivery, or print it.'] },
+  { id: 'watch-tour', roles: ['all'], title: 'Watch the 2-minute tour, and the Start here videos', requires: [],
+    steps: ['On the sign-in page, click **Watch the 2-minute tour** for a narrated walk through the whole platform, with captions. Everything shown is sample data.',
+      'The help site has **Start here** videos for each role (superintendents, coaches and mentors, MASA staff, and administrators). Click **Play in order** to watch them one after another; each video has captions and a transcript.',
+      'In the app, **Help** › **Start here** opens the videos for your role.'] },
   { id: 'feedback', roles: ['all'], title: 'Send feedback about the site', requires: ['submitFeedback'],
     steps: ['Click **Feedback** at the top of any page. Rate how well the site works, say what is working and what should change, and click **Send feedback**.',
       'Program administrators read it to decide what to change after the pilot.'] },
@@ -13124,6 +13557,13 @@ window.HELP_TOPICS = [
   { id: 'calendar-feed', roles: ['sup'], title: 'Put your sessions in your own calendar', requires: ['getCalendarLink', 'calendarFeed_'],
     steps: ['Each enrollment email has a calendar invite. On a class page, **Add to Google Calendar** or **Outlook / Apple (.ics)** adds that session.',
       'To have every session you enroll in appear automatically, open **Calendar** and click **Add my sessions to my calendar**, then subscribe to the private link in Google Calendar, Outlook, or your phone.'] },
+  { id: 'checkin', roles: ['sup'], title: 'Check in to a live session with a code', requires: ['checkIn'],
+    steps: ['During a live session the instructor shows a short check-in code and a QR code. Scan the QR code with your phone, or open the class page and type the code under **Check in**.',
+      'Check-in opens 30 minutes before the start and closes an hour after the end. Checking in more than 15 minutes after the start is recorded as **Late**.',
+      'You must be enrolled in the session. Checking in marks attendance only; take the session survey for pathway credit as usual.'] },
+  { id: 'booking', roles: ['sup', 'coach'], title: 'Book time with your coach or mentor', requires: ['setBookingLink', 'bookingLinkOf_'],
+    steps: ['Superintendents: when your coach or mentor has added a booking link, **Book time with your coach** (or mentor) appears on your pathway. It opens their calendar page in a new tab.',
+      'Coaches and mentors: click the key button (top of the screen) and fill in **Your booking link** with your scheduling page (for example a Google Calendar booking page or Calendly). It must start with https://. Leave it blank to remove it.'] },
   { id: 'badge-share', roles: ['sup'], title: 'Share a badge or your certificate (LinkedIn)', requires: ['shareBadge', 'verifyPage_'],
     steps: ['On **Badges**, click **Share** under an earned badge. You get a link anyone can open to check it (your name, the badge, and the date only), and **Add to my LinkedIn profile**.',
       'It is professional learning recognition from MASA and The Quality Coach, not a state credential. **Stop sharing** turns the link off.'] },
@@ -13316,11 +13756,15 @@ window.HELP_TOPICS = [
   { id: 'admin-approvals', video: 'admin-roster', roles: ['admin'], title: 'Approve sessions, hours, and substitutions', fig: 'approvals', requires: ['getApprovals', 'decideCompletion', 'decideHours', 'decideSubstitution'],
     show: { view: 'roster', target: '#approvals', tip: 'Approve or decline here.' },
     steps: ['**Waiting for approval** (top of the roster) lists sessions marked complete, hours logged, and requests to count other learning (substitutions).',
-      'Click **Approve** or **Decline** (a decline asks for a short reason the superintendent will see). Approved items count right away.'] },
+      'Click **Approve** or **Decline** (a decline asks for a short reason the superintendent will see). Approved items count right away.',
+      '**Ask for more** sends an item back with a note instead of declining it; the superintendent sees **More information requested** and can resubmit.',
+      'Made a mistake? Click **Undo** on the message that appears right after a decision; it puts the item back on the list.'] },
   { id: 'admin-attendance', video: 'admin-roster', roles: ['admin'], title: 'Record attendance for a session', requires: ['recordAttendance'],
     show: { view: 'roster', target: '[data-act="attendance"]', tip: 'Record attendance for a whole session.' },
     steps: ['On the roster, click **Record attendance**, pick the session and date, check who attended, and click **Save attendance**.',
-      'Everyone checked gets credit at once. To credit one person, open their pathway and click **Grant credit** on the event.'] },
+      'Everyone checked gets credit at once. To credit one person, open their pathway and click **Grant credit** on the event.',
+      'On a class’s **People** page, each person has a status: **Present**, **Late**, **Excused**, **Absent**, or **Watched recording**. Present and Late count as attending.',
+      'Click **Show the check-in code** to put a code and QR code on screen; people check themselves in from their phones. **Make a new code** replaces it.'] },
   { id: 'admin-add', video: 'admin-roster', roles: ['admin'], title: 'Add a superintendent', requires: ['addSuperintendent'],
     show: { view: 'roster', target: '[data-act="add"]', tip: 'Add a superintendent here.' },
     steps: ['On the roster, click **Add superintendent**. **Full name** and **Email** are required; add the **District** too.',
@@ -13365,7 +13809,9 @@ window.HELP_TOPICS = [
     steps: ['Open **Program › Site settings**.',
       '**Emails to participants** (off until you turn it on): enrollment confirmations with a calendar invite, reminders the day before and about an hour before each session with the Zoom link, and an evening reminder to take the session survey.',
       '**Weekly summary for administrators** (off until you turn it on): a Monday email with approvals waiting, this week’s sessions and enrollment, people who have never signed in, and surveys not yet turned in.',
-      '**A session survey gives credit at once** (on): you can still remove or grant credit on anyone’s pathway. **Seats per session time** (100): past it, people join a waitlist and are enrolled automatically when a seat opens.'] },
+      '**A session survey gives credit at once** (on): you can still remove or grant credit on anyone’s pathway. **Seats per session time** (100): past it, people join a waitlist and are enrolled automatically when a seat opens.',
+      '**Waitlist closes** (12 hours before the session): after that, an open seat is not filled from the waitlist. **Yearly hours goal** (30) and **First-year mentoring goal** (10) set the targets on the Hours tab.',
+      '**Practice run** lists every reminder the next 7 days would send, to whom, and why (or why not), without sending anything.'] },
   { id: 'admin-roster-bulk', roles: ['admin'], title: 'Filter the roster and act on many people at once', requires: ['enrollMany', 'messagePeople', 'sendSignInLinks'],
     show: { view: 'roster', target: '#bulkBar', tip: 'Select people, then enroll, message, or send sign-in links.' },
     steps: ['On the roster, use **Show** to filter: a phase, people not enrolled in an upcoming session, people who have never signed in, or people with items waiting for approval. **CSV** downloads what is shown.',
@@ -13438,6 +13884,2310 @@ window.HELP_TOPICS = [
       '**Going live**: when the demo is over, the owner picks **Growth Roadmap → Go live**. It lists what will change, saves a backup first, removes every sample person (the @example.org addresses) and their sample records from every tab, turns off **Explore the demo**, and turns on the weekly backup and daily course reminders. Real people, accounts, and courses are not changed. The demo logins (DEMO_LOGINS on Settings) keep working: each one sees only its own sample superintendent, and no real person ever sees a sample one. Clear DEMO_LOGIN_PASSWORD to turn them off. It then offers to remove the sample course content the demo added; anything a real person has work in is kept.',
       '**Health check**: add **?page=health** to the end of the web app link to see whether everything is working (tabs, administrators, catalog, last backup, scheduled jobs, Drive folders, emails left today). It needs no sign-in and shows OK / Check / Problem only, never names or data.'] }
 ];
+</script>
+
+  <!-- QrCode.html: draws QR codes in the page (session check-in codes, and the verify link on printed certificates and
+     proof-of-growth pages). It is Kazuhiko Arase's "QR Code Generator for JavaScript" (MIT licence, notice below), copied in
+     unchanged so the app needs no outside service; window.qrSvg at the end is ours. -->
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+/** An SVG QR code for text (a link): black on white with a quiet zone, `size` pixels square (default 160). */
+window.qrSvg = function (text, size) {
+  var q = qrcode(0, 'M');
+  q.addData(String(text || ''), 'Byte');
+  q.make();
+  var n = q.getModuleCount(), m = 4, total = n + m * 2, path = [];
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) path.push('M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="' + (size || 160) + '" height="' + (size || 160) + '" role="img" aria-label="QR code" shape-rendering="crispEdges">' +
+    '<rect width="100%" height="100%" fill="#fff"/><path fill="#000" d="' + path.join('') + '"/></svg>';
+};
 </script>
 
   <script>
@@ -13631,6 +16381,18 @@ window.HELP_TOPICS = [
   }
   var $app = document.getElementById('app');
 
+  /** A toast with one button (e.g. Undo), shown a little longer so there is time to click it. */
+  function toastAction(msg, label, fn) {
+    var t = document.getElementById('toast');
+    t.textContent = msg + ' ';
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'toast-btn'; b.textContent = label;
+    b.addEventListener('click', function () { t.className = 'toast'; fn(); });
+    t.appendChild(b);
+    t.className = 'toast show';
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.className = 'toast'; }, 9000);
+  }
   function toast(msg, isErr) {
     var t = document.getElementById('toast');
     t.textContent = msg;
@@ -14159,18 +16921,21 @@ window.HELP_TOPICS = [
           ' <span class="muted small">· ' + esc(fmtDay(x.date)) + (x.hours ? ' · ' + esc(hrs(x.hours)) : '') + '</span>' +
           (x.reflection ? '<p class="muted small">' + esc(x.reflection) + '</p>' : '') + '</div>' +
           '<div class="row-actions"><button class="btn btn-primary btn-sm" type="button" data-act="ap-done" data-email="' + esc(x.email) + '" data-code="' + esc(x.code) + '" data-ok="1"' + dis(x.canDecide) + '>Approve</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-act="ap-done" data-email="' + esc(x.email) + '" data-code="' + esc(x.code) + '" data-ok="return"' + dis(x.canDecide) + '>Ask for more</button>' +
           '<button class="btn btn-ghost btn-sm" type="button" data-act="ap-done" data-email="' + esc(x.email) + '" data-code="' + esc(x.code) + '" data-ok=""' + dis(x.canDecide) + '>Decline</button></div></div>';
       }).join('') +
       ap.hours.map(function (h) {
         return '<div class="ap-row"><div><b>' + esc(h.name) + '</b> logged <b>' + esc(hrs(h.hours)) + '</b> of ' + esc(h.category) + ' <span class="muted small">· ' + esc(h.phaseName) + ' · ' + esc(fmtDay(h.date)) + '</span>' +
           (h.description ? '<p class="muted small">' + esc(h.description) + '</p>' : '') + '</div>' +
           '<div class="row-actions"><button class="btn btn-primary btn-sm" type="button" data-act="ap-hours" data-id="' + esc(h.id) + '" data-ok="1"' + dis(h.canDecide) + '>Approve</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-act="ap-hours" data-id="' + esc(h.id) + '" data-ok="return"' + dis(h.canDecide) + '>Ask for more</button>' +
           '<button class="btn btn-ghost btn-sm" type="button" data-act="ap-hours" data-id="' + esc(h.id) + '" data-ok=""' + dis(h.canDecide) + '>Decline</button></div></div>';
       }).join('') +
       ap.substitutions.map(function (x) {
         return '<div class="ap-row"><div><b>' + esc(x.name) + '</b> asked to count other learning for <span class="chip chip-mono">' + esc(x.code) + '</span> ' + esc(x.title) +
           (x.hours ? ' <span class="muted small">(' + esc(hrs(x.hours)) + ')</span>' : '') + ' <span class="muted small">· ' + esc(x.requested) + '</span><p class="small">' + esc(x.evidence) + '</p></div>' +
           '<div class="row-actions"><button class="btn btn-primary btn-sm" type="button" data-act="ap-sub" data-id="' + esc(x.id) + '" data-ok="1"' + dis(x.canDecide) + '>Approve</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-act="ap-sub" data-id="' + esc(x.id) + '" data-ok="return"' + dis(x.canDecide) + '>Ask for more</button>' +
           '<button class="btn btn-ghost btn-sm" type="button" data-act="ap-sub" data-id="' + esc(x.id) + '" data-ok=""' + dis(x.canDecide) + '>Decline</button></div></div>';
       }).join('') + '</section>';
   }
@@ -14179,19 +16944,44 @@ window.HELP_TOPICS = [
    * save fails. Rows whose decision is still being saved stay hidden when another reply redraws the list, and a list
    * from a call that started before a newer one is ignored.
    */
-  var AP = { pending: {}, done: {}, seq: 0 };
+  var AP = { pending: {}, done: {}, seq: 0, undo: [], undoAt: 0 };
+  /** Puts the decisions just made back on the waiting list (after their saves finish). */
+  function undoDecisions() {
+    var list = (AP.undo || []).slice();
+    AP.undo = [];
+    if (!list.length) return;
+    var wait = function () { return list.some(function (x) { return AP.pending[x.key]; }) ? new Promise(function (r) { setTimeout(r, 300); }).then(wait) : Promise.resolve(); };
+    wait().then(function () {
+      return list.reduce(function (p, x) { return p.then(function () { return api('undoDecision', x.kind, x.id, x.email, x.code).then(function (res) { delete AP.done[x.key]; return res; }); }); }, Promise.resolve());
+    }).then(function (res) {
+      if (!res) return;
+      AP.hold = true;
+      try { applyReply(res.partial ? res : res.data); } finally { AP.hold = false; }
+      loadApprovals(res.approvals);
+      toast(list.length === 1 ? 'Undone: it’s back on the waiting list.' : 'Undone: ' + list.length + ' items are back on the waiting list.');
+    }, fail);
+  }
   function apKey(el) { return el.dataset.act + '|' + (el.dataset.id || (el.dataset.email + '|' + el.dataset.code)); }
   function decide(el, quiet) {
-    var ok = !!el.dataset.ok, note = '';
-    if (!quiet && (el.dataset.act === 'ap-sub' || (el.dataset.act === 'ap-done' && !ok))) { note = prompt(ok ? 'Optional note:' : 'Why isn’t this being approved? (The superintendent sees this.)', ''); if (note === null) return; }
+    var back = el.dataset.ok === 'return', ok = back ? 'return' : !!el.dataset.ok, note = '';
+    if (back) {
+      note = prompt('What more information is needed? The superintendent sees this and can send it again.', '');
+      if (note === null) return;
+      if (!note.trim()) { toast('Say what more information is needed.', true); return; }
+    } else if (!quiet && (el.dataset.act === 'ap-sub' || (el.dataset.act === 'ap-done' && !ok))) { note = prompt(ok ? 'Optional note:' : 'Why isn’t this being approved? (The superintendent sees this.)', ''); if (note === null) return; }
     var key = apKey(el), row = el.closest('.ap-row');
     if (AP.pending[key]) return;
     AP.pending[key] = true;
     if (row) row.hidden = true;
-    var call = el.dataset.act === 'ap-hours' ? api('decideHours', el.dataset.id, ok)
+    var call = el.dataset.act === 'ap-hours' ? api('decideHours', el.dataset.id, ok, note)
       : el.dataset.act === 'ap-done' ? api('decideCompletion', el.dataset.email, el.dataset.code, ok, note)
       : api('decideSubstitution', el.dataset.id, ok, note);
-    toast(ok ? 'Approved.' : 'Declined.');
+    // Undo: the toast offers it for every decision made in the last few seconds (a bulk approve is one Undo).
+    var item = { kind: el.dataset.act === 'ap-hours' ? 'hours' : el.dataset.act === 'ap-sub' ? 'sub' : 'done', id: el.dataset.id || '', email: el.dataset.email || '', code: el.dataset.code || '', key: key };
+    if (!AP.undo || Date.now() - AP.undoAt > 3000) AP.undo = [];
+    AP.undo.push(item); AP.undoAt = Date.now();
+    var n = AP.undo.length;
+    toastAction((back ? 'Sent back for more information' : ok ? 'Approved' : 'Declined') + (n > 1 ? ' (' + n + ' items)' : '') + '.', 'Undo', undoDecisions);
     call.then(function (res) {
       delete AP.pending[key];
       AP.done[key] = Date.now();
@@ -14220,7 +17010,7 @@ window.HELP_TOPICS = [
     }
     // My Pathway: where you are, the one next step, what's coming up, and the open phase. Badges, Hours, Evaluation, and
     // Standards Alignment have their own tabs; here they are short summary cards that open those tabs.
-    $app.innerHTML = (viewer().canEdit ? '<p><button class="btn btn-ghost" data-act="edit-profile" data-email="'+esc(sup.email)+'">Edit profile and assignments</button></p>' : '') + welcomeHtml() + sessionsOnlyHtml(sup) +
+    $app.innerHTML = (viewer().canEdit ? '<p><button class="btn btn-ghost" data-act="edit-profile" data-email="'+esc(sup.email)+'">Edit profile and assignments</button></p>' : '') + welcomeHtml() + sessionsOnlyHtml(sup) + seatOpenedHtml(sup) +
       nextStepHtml(sup, sum) + profileHtml(sup, sum) + comingUpHtml(sup, phoneWidth() ? 3 : 4) + phaseStripHtml(sup, sum) +
       // On a phone the full list of this phase's events folds away under one line, so the page stays short.
       (phoneWidth() ? '<details class="card section phone-fold"' + (S.phoneFoldOpen ? ' open' : '') + ' id="phoneFold"><summary>' + icon('map') + ' Everything in ' + esc(((sum.P.phases.filter(function (p) { return p.level === (S.phaseOpen || sum.P.current || 1); })[0]) || {}).name || 'this phase') + '</summary>' + phaseDetailHtml(sup, sum, true) + '</details>'
@@ -14230,6 +17020,16 @@ window.HELP_TOPICS = [
   }
 
   /** Sessions only: a note that they pick their sessions (any year) and aren't working toward the pathway certificate. */
+  /** A seat opened: upcoming sessions this person was moved into from the waitlist (the email may be off). */
+  function seatOpenedHtml(sup) {
+    var en = sup.enrolled || {}, today = S.data.today, seen = {};
+    try { seen = JSON.parse(localStorage.getItem('tqcSeatSeen') || '{}'); } catch (e) { seen = {}; }
+    var list = Object.keys(en).filter(function (code) { var c = courseByCode(code); return en[code].by === 'Waitlist' && c && (!c.sessionDate || c.sessionDate >= today) && !seen[sup.email + '|' + code]; });
+    if (!list.length) return '';
+    return '<section class="card section note-card seat-opened"><h2>' + icon('check') + ' A seat opened</h2><p>' + (sup.relation === 'self' ? 'You’re' : esc(sup.name) + ' is') + ' now enrolled in ' +
+      list.map(function (code) { var c = courseByCode(code); return '<button class="linkish" type="button" data-act="course" data-code="' + esc(code) + '">' + esc(c.title) + '</button>' + (c.sessionDate ? ' (' + esc(fmtDay(c.sessionDate)) + (en[code].time ? ', ' + esc(en[code].time) : '') + ')' : ''); }).join(', ') +
+      ', from the waitlist.</p><button class="btn btn-ghost btn-sm" type="button" data-act="seat-seen" data-codes="' + esc(list.join('|')) + '" data-email="' + esc(sup.email) + '">Got it</button></section>';
+  }
   function sessionsOnlyHtml(sup) {
     if (!sup.sessionsOnly) return '';
     var self = sup.relation === 'self';
@@ -14365,6 +17165,19 @@ window.HELP_TOPICS = [
   }
 
   /* Profile and the leadership pipeline */
+  /** Coaches, mentors, and administrators can set a booking link. */
+  function coachesAnyone() {
+    var V = viewer(), D = S.data || {};
+    if (!D.viewer || D.viewer.isVisitor || D.viewer.isDemoLogin) return false;
+    return !!V.canEdit || (D.superintendents || []).some(function (x) { return x.relation === 'coach' || x.relation === 'mentor'; });
+  }
+  /** "Book time" buttons: the coach's and mentor's own scheduling links (each sets theirs under Change password). */
+  function bookingHtml(sup) {
+    var b = [];
+    if (sup.coachBooking) b.push('<a class="btn btn-ghost btn-sm" href="' + esc(sup.coachBooking) + '" target="_blank" rel="noopener">' + icon('calendar') + ' Book time with ' + (sup.relation === 'self' ? 'your coach' : 'the coach') + '</a>');
+    if (sup.mentorBooking) b.push('<a class="btn btn-ghost btn-sm" href="' + esc(sup.mentorBooking) + '" target="_blank" rel="noopener">' + icon('calendar') + ' Book time with ' + (sup.relation === 'self' ? 'your mentor' : 'the mentor') + '</a>');
+    return b.length ? '<div class="booking-row">' + b.join('') + '</div>' : '';
+  }
   function profileHtml(sup, sum) {
     var P = sum.P, cur = sum.cur;
     var pipe = (S.data.pipeline || []).map(function (p) {
@@ -14390,7 +17203,8 @@ window.HELP_TOPICS = [
         '<div class="avatar">' + esc(initials(sup.name)) + '</div>' +
         '<div><h3>' + esc(sup.name) + '</h3><div class="meta">' + esc(sup.title) + '</div><div class="district">' + esc(sup.district) + '</div>' +
           (sup.startDate ? '<div class="meta" style="font-size:12.5px">Started ' + esc(sup.startDate) + '</div>' : '') +
-          (sup.coach || sup.mentor ? '<div class="meta" style="font-size:12.5px">' + (sup.coach ? 'Coach: ' + esc(sup.coach) : '') + (sup.coach && sup.mentor ? ' · ' : '') + (sup.mentor ? 'Mentor: ' + esc(sup.mentor) : '') + '</div>' : '') + '</div>' +
+          (sup.coach || sup.mentor ? '<div class="meta" style="font-size:12.5px">' + (sup.coach ? 'Coach: ' + esc(sup.coach) : '') + (sup.coach && sup.mentor ? ' · ' : '') + (sup.mentor ? 'Mentor: ' + esc(sup.mentor) : '') + '</div>' : '') +
+          bookingHtml(sup) + '</div>' +
         '<div class="standing"><small>Where you are</small><span class="pill ' + standingClass(P) + '">' + esc(standingLabel(P)) + '</span></div>' +
       '</div>' +
       '<div class="card total">' +
@@ -14475,10 +17289,12 @@ window.HELP_TOPICS = [
       }
       else if (mayReport) {
         if (enrollState(c, sup) === 'enrolled') right += '<span class="chip st ok">' + icon('check') + ' Enrolled</span>';
-        if (e.reported === 'Declined') right += '<span class="chip st warn" title="' + esc(((sup.progress || {})[c.code] || {}).note || '') + '">Not approved yet</span>';
+        if (e.reported === 'Declined') { var dn = String(((sup.progress || {})[c.code] || {}).note || ''), more = /More information requested: (.*)/.exec(dn);
+          right += '<span class="chip st warn" title="' + esc(dn) + '">' + (more ? 'More information requested' : 'Not approved yet') + '</span>' + (more ? '<span class="small ap-note">' + esc(more[1]) + '</span>' : ''); }
         right += '<button class="btn btn-gold btn-sm" data-act="report" data-code="' + esc(c.code) + '">' + icon('check') + ' ' + (e.reported === 'Declined' ? 'Mark complete again' : 'Mark complete') + '</button>';
       } else if (!e.percent) right += '<span class="status lock">' + (c.kind === 'external' ? 'Credited by your coach' : 'Not started') + '</span>';
       if (e.sub === 'Pending') right += '<span class="chip st info">Other learning in review</span>';
+      else if (e.sub === 'Returned') right += '<span class="chip st warn" title="' + esc(e.subNote || '') + '">More information requested</span>' + (e.subNote ? '<span class="small ap-note">' + esc(e.subNote) + '</span>' : '');
       else if (self && c.kind !== 'support' && e.reported !== 'Pending') more.push('<button type="button" role="menuitem" data-act="sub-request" data-code="' + esc(c.code) + '">' + icon('refresh') + ' Count other learning</button>');
       if (coach) right += '<button class="btn btn-ghost btn-sm" data-act="grant" data-code="' + esc(c.code) + '" title="Mark complete (attended, or finished elsewhere)">' + icon('check') + ' Grant credit</button>';
     }
@@ -14620,9 +17436,9 @@ window.HELP_TOPICS = [
         esc(c.kind === 'support' ? (e.loggedCount !== null && e.loggedCount !== undefined && c.count ? e.loggedCount + ' attended' : '') + (e.loggedHours !== null && e.loggedHours !== undefined ? (c.count ? ', ' : '') + e.loggedHours + ' hours logged' : '') : (e.completedOn || '')) +
         '</td><td>' + esc(c.evidence || '') + '</td><td>' + esc((c.evalIndicators || []).map(function (x) { return x.id; }).join(', ')) + '</td></tr>';
     }).join('');
-    var win = window.open('', '_blank');
-    if (!win) { toast('Allow pop-ups for this site to open the proof of growth page.'); return; }
-    win.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><title>Proof of growth · ' + esc(title) + ' · ' + esc(sup.name) + '</title><style>' +
+    var bkey = kind === 'series' ? 'series-' + id : kind === 'phase' ? 'phase-' + id : 'certificate';
+    var earnedIt = kind === 'series' ? !!((P.series || []).filter(function (y) { return y.id === id; })[0] || {}).complete : kind === 'phase' ? !!(P.phases.filter(function (y) { return String(y.level) === String(id); })[0] || {}).complete : !!P.complete;
+    printWithQr(earnedIt ? sup : Object.assign({}, sup, { relation: 'other' }), bkey, 'Allow pop-ups for this site to open the proof of growth page.', function (qr) { return '<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><title>Proof of growth · ' + esc(title) + ' · ' + esc(sup.name) + '</title><style>' +
       'body{font:14px/1.45 Arial,sans-serif;color:#1d2a3a;margin:32px}h1{font:600 24px Georgia,serif;margin:4px 0}.k{font:600 12px Arial;letter-spacing:.14em;text-transform:uppercase;color:#1d4f91}' +
       'table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border-bottom:1px solid #ccd;padding:6px;text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;color:#556}' +
       'ul{margin:4px 0 0 18px;padding:0}.f{font-size:11px;color:#556;margin-top:20px}@media print{body{margin:0}}</style></head><body>' +
@@ -14631,9 +17447,8 @@ window.HELP_TOPICS = [
       (about ? '<p>' + esc(about) + '</p>' : '') +
       '<table><thead><tr><th><abbr title="Authentic Learning Experience">ALE</abbr></th><th>Learning completed</th><th>Completed</th><th>Evidence produced</th><th>Indicators</th></tr></thead><tbody>' + (rows || '<tr><td colspan="5">Nothing completed yet.</td></tr>') + '</tbody></table>' +
       (ids.length ? '<p><b>DESE Superintendent Performance Indicators addressed</b></p><ul>' + ids.map(function (i) { return '<li><b>' + esc(i) + '</b> ' + esc((D.indicators || {})[i] || '') + '</li>'; }).join('') + '</ul>' : '') +
-      '<p class="f">Prepared ' + esc(fmtDay(D.today)) + ' from the ' + esc(D.settings.programName) + '. ' + esc(C.disclaimer || '') + ' Indicator alignment is the program’s, from the ' + 'Superintendent Evaluation Manual (MSBA, DESE, and MASA, 2025); the manual does not rate courses.</p>' +
-      '<script>window.onload=function(){window.print()}<\/script><\/body><\/html>');
-    win.document.close();
+      qr + '<p class="f">Prepared ' + esc(fmtDay(D.today)) + ' from the ' + esc(D.settings.programName) + '. ' + esc(C.disclaimer || '') + ' Indicator alignment is the program’s, from the ' + 'Superintendent Evaluation Manual (MSBA, DESE, and MASA, 2025); the manual does not rate courses.</p>' +
+      '<script>window.onload=function(){window.print()}<\/script><\/body><\/html>'; });
   }
 
   /* Admins: which DESE performance indicators the program's sessions, badges, and requirements cover, and the gaps. */
@@ -14665,9 +17480,7 @@ window.HELP_TOPICS = [
   /* The MASA/TQC Pathway Certificate of Completion as a printable page (opens in a new window; print or save as PDF from there). */
   function printCertificate(sup) {
     var C = S.data.certificate || {};
-    var win = window.open('', '_blank');
-    if (!win) { toast('Allow pop-ups for this site to print the certificate.'); return; }
-    win.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><title>' + esc(C.name) + ' · ' + esc(sup.name) + '</title><style>' +
+    printWithQr(sup, 'certificate', 'Allow pop-ups for this site to print the certificate.', function (qr) { return '<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><title>' + esc(C.name) + ' · ' + esc(sup.name) + '</title><style>' +
       '@page{size:landscape;margin:0.5in}body{font-family:Georgia,serif;color:#1d2a3a;margin:0}' +
       '.c{border:6px double #1d4f91;padding:48px 56px;text-align:center;min-height:6.2in;box-sizing:border-box}' +
       '.k{font:600 13px/1.4 Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#1d4f91}' +
@@ -14679,10 +17492,26 @@ window.HELP_TOPICS = [
       '<h1>' + esc(C.name) + '</h1><div class="sub">Completion of a series of professional learning trainings</div>' +
       '<div class="n">' + esc(sup.name) + '</div><div class="d">' + esc([sup.title, sup.district].filter(Boolean).join(', ')) + '</div>' +
       '<p class="r">is recognized by ' + esc(C.issuers) + ' for ' + esc(C.recognizes) + '.</p>' +
-      '<div class="d">Awarded ' + esc(sup.certificateAwarded || S.data.today || '') + '</div>' +
+      '<div class="d">Awarded ' + esc(sup.certificateAwarded || S.data.today || '') + '</div>' + qr +
       '<p class="f">' + esc(C.disclaimer) + '<br>' + esc(C.alignment) + '</p>' +
-      '</div><script>window.onload=function(){window.print()}<\/script><\/body><\/html>');
-    win.document.close();
+      '</div><script>window.onload=function(){window.print()}<\/script><\/body><\/html>'; });
+  }
+  /**
+   * Prints a page in a new window, optionally with a QR code to the badge's public check page (shareBadge turns that page on:
+   * name, badge, and date only). Only for your own earned badges; otherwise, or if sharing fails, it prints without one.
+   */
+  function printWithQr(sup, key, popupMsg, html) {
+    var V0 = S.data.viewer || {}, earned = sup.relation === 'self' && !V0.isVisitor && !V0.isDemoLogin;
+    var withQr = earned && window.qrSvg && confirm('Add a QR code so anyone can check this online?\n\nIt turns on a public check page showing your name, the badge, and the date only. Choose Cancel to print without it.');
+    var win = window.open('', '_blank');
+    if (!win) { toast(popupMsg); return; }
+    var write = function (url) {
+      var qr = url ? '<div class="qr" style="margin:16px auto 0;text-align:center;font:11px/1.4 Arial,sans-serif;color:#556">' + window.qrSvg(url, 96) + '<div>Check it: ' + esc(url) + '</div></div>' : '';
+      win.document.open(); win.document.write(html(qr)); win.document.close();
+    };
+    if (!withQr) { write(''); return; }
+    win.document.write('<p style="font:16px Arial,sans-serif;margin:40px">Preparing…</p>');
+    api('shareBadge', key).then(function (r) { write(r.url); }, function () { write(''); });
   }
 
   /* Hours: totals and the log */
@@ -14704,17 +17533,65 @@ window.HELP_TOPICS = [
       return '<button type="button" class="chip linkchip" data-act="course" data-code="' + esc(c.code) + '" title="' + esc(c.title) + '">ALE ' + c.ale + ' · ' + esc(c.title) + '</button>';
     }).join(' ') + '</div>';
   }
+  /** This school year's professional learning hours toward the yearly goal (30), and the first-year mentoring record. */
+  function pdYearHtml(sm) {
+    if (!sm || !sm.years || !sm.years.length) return '';
+    var y = sm.years[0], m = sm.mentoring || {}, pctOf = function (a, b) { return Math.min(100, Math.round((a / (b || 1)) * 100)); };
+    var bar = function (got, goal) { return '<span class="bar" aria-hidden="true"><span class="fill" style="--f:' + (got >= goal ? 'var(--acc-fill)' : 'var(--brand-fill)') + ';width:' + pctOf(got, goal) + '%"></span></span>'; };
+    var older = sm.years.slice(1).filter(function (x) { return x.hours > 0; }).map(function (x) {
+      return '<span class="chip' + (x.met ? ' st ok' : '') + '">' + esc(x.label) + ': <b>' + hrs(x.hours) + '</b></span>';
+    }).join(' ');
+    return '<div class="pdyear grid-2">' +
+      '<div class="pdy-card"><div class="row"><b>' + icon('clock') + ' ' + esc(y.label) + ' school year</b><span class="muted small">' + hrs(y.hours) + ' of ' + hrs(sm.goal) + '</span></div>' + bar(y.hours, sm.goal) +
+        '<p class="small muted">' + (y.met ? 'Goal met. ' : hrs(Math.max(0, Math.round((sm.goal - y.hours) * 100) / 100)) + ' to go. ') + 'Sessions and courses you finish (' + hrs(y.events) + ') plus approved logged hours (' + hrs(y.logged) + '). Missouri asks for ' + hrs(sm.goal) + ' of professional learning a year in your PD plan.</p>' +
+        (older ? '<div class="small">Earlier years: ' + older + '</div>' : '') + '</div>' +
+      (m.starts ? '<div class="pdy-card"><div class="row"><b>' + icon('users') + ' First-year mentoring</b><span class="muted small">' + hrs(m.hours) + ' of ' + hrs(m.goal) + '</span></div>' + bar(m.hours, m.goal) +
+        '<p class="small muted">' + (m.sessions.length ? m.sessions.length + ' mentoring session' + (m.sessions.length === 1 ? '' : 's') + ' logged' : 'No mentoring logged yet') + ' from hire through Year 1 (' + esc(fmtDay(m.starts)) + ' to ' + esc(fmtDay(m.ends)) + '). ' +
+        'Your mentor logs each meeting on this tab.</p></div>' : '') +
+      '</div><p class="pdy-actions"><button class="btn btn-ghost btn-sm" type="button" data-act="print-hours">' + icon('file') + ' Print hours summary</button>' +
+      '<span class="muted small"> ' + esc(sm.disclaimer) + '</span></p>';
+  }
+  /** A printable page: each school year's hours (sessions and logged hours) and the first-year mentoring record. */
+  function printHoursSummary(sup) {
+    var hs = S.hoursSummary, sm = hs && hs.email === sup.email ? hs.summary : null;
+    if (!sm) { toast('Open the Hours tab first, then print.'); return; }
+    var years = sm.years.filter(function (y) { return y.hours > 0 || y.current; }).map(function (y) {
+      return '<h2>' + esc(y.label) + ' school year: ' + esc(hrs(y.hours)) + ' of ' + esc(hrs(sm.goal)) + (y.met ? ' (goal met)' : '') + '</h2>' +
+        (y.lines.length ? '<table><thead><tr><th>Date</th><th>Learning</th><th>Hours</th></tr></thead><tbody>' + y.lines.map(function (l) {
+          return '<tr><td>' + esc(fmtDay(l.date)) + '</td><td>' + esc(l.what) + '</td><td class="n">' + l.hours + '</td></tr>';
+        }).join('') + '</tbody></table>' : '<p>Nothing recorded yet this school year.</p>');
+    }).join('');
+    var m = sm.mentoring || {};
+    var ment = m.starts ? '<h2>First-year mentoring: ' + esc(hrs(m.hours)) + ' of ' + esc(hrs(m.goal)) + '</h2><p>From hire through Year 1: ' + esc(fmtDay(m.starts)) + ' to ' + esc(fmtDay(m.ends)) + '</p>' +
+      (m.sessions.length ? '<table><thead><tr><th>Date</th><th>Mentor</th><th>Format</th><th>Hours</th><th>ALEs</th></tr></thead><tbody>' + m.sessions.map(function (x) {
+        return '<tr><td>' + esc(fmtDay(x.date)) + '</td><td>' + esc(x.by) + '</td><td>' + esc(x.format || '') + '</td><td class="n">' + x.hours + '</td><td>' + esc(x.ales || '') + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<p>No mentoring sessions logged yet.</p>') : '';
+    var win = window.open('', '_blank');
+    if (!win) { toast('Allow pop-ups for this site to open the hours summary.'); return; }
+    win.document.write('<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="light"><title>Professional learning hours · ' + esc(sup.name) + '</title><style>' +
+      'body{font:14px/1.45 Arial,sans-serif;color:#1d2a3a;margin:32px}h1{font:600 24px Georgia,serif;margin:4px 0}h2{font:600 16px Arial;margin:22px 0 4px}.k{font:600 12px Arial;letter-spacing:.14em;text-transform:uppercase;color:#1d4f91}' +
+      'table{border-collapse:collapse;width:100%;margin:6px 0}th,td{border-bottom:1px solid #ccd;padding:5px 6px;text-align:left;vertical-align:top}th{font-size:12px;text-transform:uppercase;color:#556}td.n{text-align:right}' +
+      '.f{font-size:11px;color:#556;margin-top:24px}@media print{body{margin:0}}</style></head><body>' +
+      '<div class="k">Missouri Association of School Administrators · The Quality Coach</div><h1>Professional learning hours</h1>' +
+      '<p><b>' + esc(sup.name) + '</b>' + (sup.district ? ', ' + esc(sup.district) : '') + ' · ' + esc(S.data.settings.programName || '') + '</p>' +
+      years + ment +
+      '<p class="f">Prepared ' + esc(fmtDay(S.data.today)) + '. ' + esc(sm.disclaimer) + ' Hours are counted when sessions and courses are finished and when logged hours are approved.</p>' +
+      '<script>window.onload=function(){window.print()}<\/script><\/body><\/html>');
+    win.document.close();
+  }
   function loadHoursLog() {
     var el = document.querySelector('[data-hours-log]');
     if (!el) return;
     var email = el.dataset.hoursLog;
     api('getHoursLog', email === S.data.viewer.email ? '' : email).then(function (log) {
       if (!el.isConnected) return;
-      el.innerHTML = log.entries.length ? '<div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Category</th><th>Phase</th><th>Hours</th><th>ALEs</th><th>Status</th><th>Notes</th></tr></thead><tbody>' +
+      S.hoursSummary = { email: email, summary: log.summary };
+      el.innerHTML = pdYearHtml(log.summary) + (log.entries.length ? '<div class="table-wrap"><table class="data"><thead><tr><th>Date</th><th>Category</th><th>Phase</th><th>Hours</th><th>ALEs</th><th>Status</th><th>Notes</th></tr></thead><tbody>' +
         log.entries.slice(0, 12).map(function (h) {
           return '<tr><td class="nowrap">' + esc(fmtDay(h.date)) + '</td><td>' + esc(h.category) + '</td><td>' + esc(h.phaseName) + '</td><td class="num">' + h.hours + '</td><td class="nowrap">' + esc(h.ales || '') + '</td>' +
-            '<td><span class="chip st ' + (h.status === 'Approved' ? 'ok' : h.status === 'Pending' ? 'info' : 'warn') + '">' + esc(h.status) + '</span></td><td class="muted small">' + (h.notesHidden ? '<i>Private note</i>' : esc(h.description)) + '</td></tr>';
-        }).join('') + '</tbody></table></div>' : '';
+            '<td><span class="chip st ' + (h.status === 'Approved' ? 'ok' : h.status === 'Pending' ? 'info' : 'warn') + '">' + esc(h.status) + '</span></td><td class="muted small">' + (h.notesHidden ? '<i>Private note</i>' : esc(h.description)) +
+            (h.decisionNote ? '<div class="small"><b>' + (h.status === 'Returned' ? 'More information requested: ' : 'Note: ') + '</b>' + esc(h.decisionNote) + '</div>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' : '');
     }, function () {});
   }
 
@@ -14776,12 +17653,13 @@ window.HELP_TOPICS = [
         var e = P.events && P.events[c.code];
         return '<label class="check"><input type="checkbox" name="ale" value="' + c.ale + '"> ALE ' + c.ale + ' <span class="muted small">' + esc(c.title) + (e && e.done ? ' · done' : '') + '</span></label>';
       }).join('') + '</div></fieldset>' +
+      '<label id="fmtPick">How you met<select name="format"><option value="">Choose…</option><option>In person</option><option>Virtual</option><option>Phone</option></select></label>' +
       '<label>Notes<input name="description" maxlength="300" placeholder="e.g. Monthly coaching call, Southeast regional meeting"></label>' +
       '<p class="muted small">' + (asCoach && !waits ? 'Hours you log are approved right away.' : 'An administrator approves these hours before they count.') +
         ' Notes are seen by the superintendent, their coach, and program administrators. Don\'t include student names or other information that identifies a student.</p>' +
       '<p class="form-error" id="hoursError"></p><div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="dlg-close">Cancel</button><button class="btn btn-primary" type="submit">Log hours</button></div></form>');
     var f = document.getElementById('hoursForm');
-    var aleBox = function () { document.getElementById('alePick').hidden = !/Coaching|Mentoring/.test(f.elements.category.value); };
+    var aleBox = function () { var cm = /Coaching|Mentoring/.test(f.elements.category.value); document.getElementById('alePick').hidden = !cm; document.getElementById('fmtPick').hidden = !cm; };
     f.elements.category.addEventListener('change', aleBox);
     aleBox();
     f.addEventListener('submit', function (e) {
@@ -14789,7 +17667,7 @@ window.HELP_TOPICS = [
       var btn = f.querySelector('[type=submit]');
       btn.disabled = true;
       api('logHours', { email: asCoach ? sup.email : '', category: f.elements.category.value, hours: f.elements.hours.value, date: f.elements.date.value,
-        phase: f.elements.phase.value, description: f.elements.description.value,
+        phase: f.elements.phase.value, description: f.elements.description.value, format: document.getElementById('fmtPick').hidden ? '' : f.elements.format.value,
         ales: document.getElementById('alePick').hidden ? [] : Array.prototype.map.call(f.querySelectorAll('input[name=ale]:checked'), function (x) { return Number(x.value); }) })
         .then(function (res) { closeDlg(); toast(asCoach && !waits ? 'Hours logged.' : 'Hours sent for approval.'); return res && res.partial ? res : api('getAppData'); })
         .then(function (data) { if (data) applyReply(data); }, function (x) { btn.disabled = false; document.getElementById('hoursError').textContent = x.message || String(x); });
@@ -15070,7 +17948,20 @@ window.HELP_TOPICS = [
       '<label>New password<input name="next" type="password" required minlength="10" autocomplete="new-password"></label>' +
       '<label>Type it again<input name="confirm" type="password" required minlength="10" autocomplete="new-password"></label>' +
       '<p class="muted small">At least 10 characters, with at least one letter and one number, and not a common word like “password”. Forgot it? Sign out and use “First time here, or forgot your password?”.</p>' +
-      '<p class="form-error" id="cpError"></p><div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="dlg-close">Cancel</button><button class="btn btn-primary" type="submit">Change password</button></div></form>');
+      '<p class="form-error" id="cpError"></p><div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="dlg-close">Cancel</button><button class="btn btn-primary" type="submit">Change password</button></div></form>' +
+      (coachesAnyone() ? '<form id="bkForm" class="bk-form"><h3>' + icon('calendar') + ' Your booking link</h3><p class="muted small">Coaches and mentors: paste your scheduling page (Calendly, a Google Calendar booking page, Microsoft Bookings). The superintendents you work with get a “Book time” button on their pathway.</p>' +
+        '<label>Link<input name="url" type="url" placeholder="https://calendly.com/your-name" maxlength="500"></label><p class="form-error" id="bkError"></p>' +
+        '<div class="dialog-actions"><button class="btn btn-primary" type="submit">Save link</button></div></form>' : ''));
+    var bk = document.getElementById('bkForm');
+    if (bk) {
+      api('getBookingLink').then(function (r) { if (bk.isConnected) bk.elements.url.value = r.url || ''; }, function () {});
+      bk.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var b2 = bk.querySelector('[type=submit]'); b2.disabled = true;
+        api('setBookingLink', bk.elements.url.value).then(function (r) { b2.disabled = false; toast(r.url ? 'Booking link saved.' : 'Booking link removed.'); },
+          function (x) { b2.disabled = false; document.getElementById('bkError').textContent = x.message || String(x); });
+      });
+    }
     var f = document.getElementById('cpForm');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -15184,9 +18075,16 @@ window.HELP_TOPICS = [
     return '<section class="card section help-intro"><h2 class="class-title">' + icon('book') + ' How-to guide</h2>' +
       '<p class="muted">Step-by-step help for ' + (signedIn ? 'what you can do here' : 'signing in') + '. The pictures are drawn from the live site, so they always match what you see. ' +
       (signedIn ? 'Click <b>Show me</b> to jump to the real button, or <b>Watch</b> for a short video.' : 'Sign in to see the full guide.') + '</p>' +
-      (helpSite() ? '<p class="help-links"><a class="btn btn-ghost btn-sm" href="' + esc(helpSite()) + '" target="_blank" rel="noopener">▶ All how-to videos</a> ' +
+      (helpSite() ? '<p class="help-links"><a class="btn btn-primary btn-sm" href="' + esc(helpSite() + '#start-' + helpStartRole(signedIn)) + '" target="_blank" rel="noopener">▶ Start here: videos for you, in order</a> ' +
+        '<a class="btn btn-ghost btn-sm" href="' + esc(helpSite()) + '" target="_blank" rel="noopener">▶ All how-to videos</a> ' +
         '<a class="btn btn-ghost btn-sm" href="' + esc(helpSite() + 'TQC-Leadership-Roadmap-How-To.pdf') + '" target="_blank" rel="noopener">' + icon('file') + ' How-To guide (PDF)</a></p>' : '') +
       '<div class="help-toc">' + toc + '</div></section>' + body;
+  }
+  /** Which "Start here" playlist on the help site fits this person (dev/video/playlists.js). */
+  function helpStartRole(signedIn) {
+    if (!signedIn || (S.data && S.data.viewer && S.data.viewer.isVisitor)) return 'sup';
+    var r = helpRoles();
+    return ['admin', 'masa', 'coach', 'sup'].filter(function (x) { return r.indexOf(x) > -1; })[0] || 'sup';
   }
   function renderHelp() { $app.innerHTML = helpHtml(true); }
   function helpJump(id, instant) {
@@ -15353,8 +18251,8 @@ window.HELP_TOPICS = [
     var st = enrollState(c, sup);
     if (!mayEnroll(sup)) return st === 'enrolled' ? '<span class="chip st ok">' + icon('check') + ' Enrolled</span>' : '';
     if (st === 'open') return '<button class="btn btn-primary' + (small ? ' btn-sm' : '') + '" data-act="enroll" data-code="' + esc(c.code) + '">' + icon('plus') + ' Enroll</button>';
-    if (st === 'waitlisted') { var wl = (sup.waitlisted || {})[c.code] || {}; return '<span class="chip st warn">' + icon('clock') + ' Waitlist #' + (wl.position || 1) + (wl.time ? ' · ' + esc(wl.time) : '') + '</span><button class="linkish" data-act="drop" data-code="' + esc(c.code) + '">Leave</button>'; }
-    if (st === 'enrolled') { var et = ((sup.enrolled || {})[c.code] || {}).time; return '<span class="chip st ok">' + icon('check') + ' Enrolled' + (et ? ' · ' + esc(et) : '') + '</span><button class="linkish" data-act="drop" data-code="' + esc(c.code) + '">Drop</button>'; }
+    if (st === 'waitlisted') { var wl = (sup.waitlisted || {})[c.code] || {}, cut = S.data.settings.waitlistCutoff; return '<span class="chip st warn" title="' + esc(cut ? 'The waitlist closes ' + cut + ' hours before the session.' : 'The waitlist stays open until the session starts.') + '">' + icon('clock') + ' Waitlist #' + (wl.position || 1) + (wl.time ? ' · ' + esc(wl.time) : '') + '</span><button class="linkish" data-act="drop" data-code="' + esc(c.code) + '">Leave</button>'; }
+    if (st === 'enrolled') { var en1 = (sup.enrolled || {})[c.code] || {}, et = en1.time; return '<span class="chip st ok">' + icon('check') + ' Enrolled' + (et ? ' · ' + esc(et) : '') + (en1.by === 'Waitlist' ? ' · from the waitlist' : '') + '</span><button class="linkish" data-act="drop" data-code="' + esc(c.code) + '">Drop</button>'; }
     return '';
   }
   function doEnroll(code, drop) {
@@ -15436,6 +18334,7 @@ window.HELP_TOPICS = [
         '<span class="small">' + (X.running.reminders ? icon('check') + ' Reminders are running (checked every hour).' : 'Reminders are not running.') + '</span>') +
       sw('adminSummary', X.adminSummary, 'Weekly summary for administrators', 'A Monday email: approvals waiting, sessions this week and how many are enrolled, people who have never signed in, and surveys not yet turned in. Off until you turn it on.',
         '<span class="small">' + (X.running.summary ? icon('check') + ' On: sent Mondays at 7 AM.' : 'Off.') + '</span>') +
+      '<p class="small"><button class="btn btn-ghost btn-sm" type="button" data-act="preview-reminders">' + icon('eye') + ' Practice run: preview the next 7 days of reminders</button> <span class="muted">Shows who would get which reminder, and sends nothing.</span></p>' +
       (X.demoMode ? '<p class="small"><b>The site is in demo mode, so no emails go out</b> even with these switches on (the DEMO_MODE row on the Settings tab).</p>' : '') +
       (X.quota !== null ? '<p class="small muted">Emails left today: about ' + esc(String(X.quota)) + ' (Google Workspace allows about 1,500 a day).</p>' : '') +
       '<h3>Credit</h3>' +
@@ -15443,17 +18342,39 @@ window.HELP_TOPICS = [
       sw('completionApproval', X.completionApproval, 'Other completions need approval', 'Hours logged, “count other learning” requests, and sessions marked complete without a survey wait for an administrator.') +
       '<h3>Seats</h3><label>Seats per session time<input name="seatLimit" type="number" min="1" max="1000" value="' + esc(String(X.seatLimit)) + '"></label>' +
       '<p class="small muted">When a time is full, people join its waitlist and are enrolled automatically, with an email, when a seat opens. Administrators and instructors can enroll someone past the limit. A course’s own “Seat Limit” on the Courses tab overrides this.</p>' +
+      '<label>Close the waitlist this many hours before a session<input name="waitlistCutoff" type="number" min="0" max="168" value="' + esc(String(X.waitlistCutoff)) + '"></label>' +
+      '<p class="small muted">After that, an open seat no longer moves someone off the waitlist, so nobody is enrolled too late to plan for it. 0 keeps it open until the session starts.</p>' +
+      '<h3>Hours</h3><div class="two"><label>Professional learning hours each school year<input name="pdHoursGoal" type="number" min="1" max="200" value="' + esc(String(X.pdHoursGoal)) + '"></label>' +
+      '<label>First-year mentoring hours<input name="mentoringGoal" type="number" min="1" max="200" value="' + esc(String(X.mentoringGoal)) + '"></label></div>' +
+      '<p class="small muted">The goals on each person’s Hours tab and printable hours summary. Missouri asks superintendents for 30 hours of professional learning a year; the summary says it is the program’s record, not a state record.</p>' +
       '<p class="form-error" id="siteSetError"></p><div class="dialog-actions"><button class="btn btn-primary" type="submit">Save settings</button></div></form></section>';
     var f = document.getElementById('siteSetForm');
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var out = { participantEmails: f.elements.participantEmails.checked, adminSummary: f.elements.adminSummary.checked, surveyCredit: f.elements.surveyCredit.checked,
-        completionApproval: f.elements.completionApproval.checked, seatLimit: f.elements.seatLimit.value };
+        completionApproval: f.elements.completionApproval.checked, seatLimit: f.elements.seatLimit.value, waitlistCutoff: f.elements.waitlistCutoff.value,
+        pdHoursGoal: f.elements.pdHoursGoal.value, mentoringGoal: f.elements.mentoringGoal.value };
       if (out.adminSummary && !X.adminSummary && !confirm('Turn on the weekly summary email to administrators? The first one goes out next Monday at 7 AM.')) return;
       if (out.participantEmails && !X.participantEmails && !confirm('Turn on emails to participants? From now on, people get enrollment confirmations and session reminders by email.')) return;
       var btn = f.querySelector('[type=submit]'); btn.disabled = true;
       api('saveSiteSettings', out).then(function (r) { S.siteSettings = r; renderSiteSettings(); toast('Settings saved.'); }, function (x) { btn.disabled = false; document.getElementById('siteSetError').textContent = x.message || String(x); });
     });
+  }
+
+  /** Site settings: the reminder practice run (previewReminders): who would get which reminder in the next 7 days. */
+  function openReminderPreview() {
+    openDlg('<h3>' + icon('eye') + ' Reminder practice run</h3><p id="rpStatus" role="status">Working out the next 7 days…</p><div id="rpOut"></div>' +
+      '<div class="dialog-actions"><button class="btn btn-primary" type="button" data-act="dlg-close">Close</button></div>');
+    api('previewReminders', 7).then(function (r) {
+      var st = document.getElementById('rpStatus'), out = document.getElementById('rpOut');
+      if (!st) return;
+      st.textContent = !r.total ? 'No session reminders are due in the next 7 days.' :
+        r.total + ' reminder' + (r.total === 1 ? '' : 's') + ' due in the next 7 days; ' + r.sending + ' would be emailed' +
+        (r.demo ? ' (none now: demo mode is on).' : !r.participantEmails ? ' (none now: participant emails are off).' : '.') + ' Nothing was sent.';
+      if (r.rows.length) out.innerHTML = '<div class="table-wrap"><table class="data"><thead><tr><th>When</th><th>Who</th><th>Email</th><th>Status</th></tr></thead><tbody>' + r.rows.map(function (x) {
+        return '<tr><td class="nowrap">' + esc(x.when) + '</td><td>' + esc(x.name) + '</td><td>' + esc(x.subject) + '</td><td><span class="chip st ' + (x.send ? 'ok' : 'info') + '">' + esc(x.why) + '</span></td></tr>';
+      }).join('') + '</tbody></table></div>';
+    }, function (x) { var st = document.getElementById('rpStatus'); if (st) st.textContent = (x && x.message) || String(x); });
   }
 
   /* ---------------- Calendar subscription and badge sharing ---------------- */
@@ -16902,6 +19823,12 @@ window.HELP_TOPICS = [
       printCertificate(current());
     }
     else if (act === 'proof') { printProof(current(), el.dataset.kind, el.dataset.id); }
+    else if (act === 'print-hours') { printHoursSummary(current()); }
+    else if (act === 'seat-seen') {
+      try { var seen = JSON.parse(localStorage.getItem('tqcSeatSeen') || '{}'); el.dataset.codes.split('|').forEach(function (k) { seen[el.dataset.email + '|' + k] = 1; }); localStorage.setItem('tqcSeatSeen', JSON.stringify(seen)); } catch (e) {}
+      var card = el.closest('.seat-opened'); if (card) card.remove();
+    }
+    else if (act === 'preview-reminders') { openReminderPreview(); }
     else if (act === 'grant' || act === 'revoke') {
       var sup = current();
       var course = S.data.courses.filter(function (c) { return c.code === code; })[0];
@@ -17109,7 +20036,16 @@ window.HELP_TOPICS = [
       if (window.TQC_COURSE) window.TQC_COURSE.reset();
       showPortal();
       load(data);
+      linkActions();
     });
+  }
+  /** A scanned check-in QR code (?checkin=<course>&pin=<code>): check in once signed in, then open the class. */
+  function linkActions() {
+    if (!PARAMS.checkin || !PARAMS.pin || PARAMS.checkinDone || !S.data || !S.data.viewer || S.data.viewer.isVisitor) return;
+    PARAMS.checkinDone = true;
+    var code = String(PARAMS.checkin);
+    api('checkIn', code, String(PARAMS.pin)).then(function (r) { toast('Checked in to ' + r.title + ': ' + r.status + '.'); go({ course: code, cwTab: 'home', cwItem: '' }); },
+      function (x) { fail(x); });
   }
   document.getElementById('forgotLink').addEventListener('click', function () {
     var typed = document.getElementById('loginUser').value;
@@ -17260,10 +20196,55 @@ window.HELP_TOPICS = [
     return base ? base + (base.indexOf('?') > -1 ? '&' : '?') + 'page=catalog' : '';
   }
 
+  /**
+   * The narrated tour on the sign-in page (dev/video/make-tour.js, published to the help site). The buttons appear only
+   * once the video is really there, so a site without it never shows a broken player.
+   */
+  function tourBase() {
+    if (window.PUBLIC_DEMO) return '../';         // the public demo lives at <help site>/demo/
+    if (window.MOCK_API) return 'tour/';          // the local preview: a copy made by dev/build-preview.js
+    return HELP_SITE ? HELP_SITE.replace(/\/?$/, '/') : '';
+  }
+  var tourChecked = '';
+  function setTour() {
+    var base = tourBase(), btns = [document.getElementById('tourBtn')].filter(Boolean);
+    if (!base || tourChecked === base || !window.fetch) return;
+    tourChecked = base;
+    fetch(base + 'videos/tour.vtt', { method: 'GET', cache: 'no-store' }).then(function (r) {
+      btns.forEach(function (b) { b.hidden = !r.ok; });
+    }, function () {});
+  }
+  function openTour() {
+    var base = tourBase(), dlg = document.getElementById('tourDlg'), v = document.getElementById('tourVideo');
+    if (!dlg || !base) return;
+    if (!v.getAttribute('src')) {
+      v.poster = base + 'shots/tour-poster.png';
+      v.innerHTML = '<track kind="captions" srclang="en" label="English" default src="' + esc(base + 'videos/tour.vtt') + '">';
+      v.src = base + 'videos/tour.mp4';
+      document.getElementById('tourLink').href = base + '#tour';
+    }
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function closeTour() {
+    var dlg = document.getElementById('tourDlg'), v = document.getElementById('tourVideo');
+    if (v) v.pause();
+    if (dlg && dlg.open) dlg.close();
+  }
+  (function () { var b = document.getElementById('tourBtn'); if (b) b.addEventListener('click', openTour); })();
+  (function () {
+    var dlg = document.getElementById('tourDlg');
+    if (!dlg) return;
+    document.getElementById('tourClose').addEventListener('click', closeTour);
+    dlg.addEventListener('close', function () { var v = document.getElementById('tourVideo'); if (v) v.pause(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeTour(); }); // a click outside the player closes it
+  })();
+
   function setLoginHelp(settings) {
     setPolicyLinks(settings);
     setFlyerLink(settings);
     if (settings && settings.helpSiteUrl) HELP_SITE = settings.helpSiteUrl;
+    setTour();
     if (settings && settings.programName) { document.getElementById('loginTitle').textContent = settings.programName; document.title = settings.programName; }
     var demo = !!(settings && settings.demoMode);
     HELP_DEMO = demo || !!window.PUBLIC_DEMO;
@@ -17349,6 +20330,7 @@ window.HELP_TOPICS = [
     }
     showPortal();
     load(data);
+    linkActions();
   }, bootFailed);
 })();
 </script>
@@ -17513,6 +20495,15 @@ window.HELP_TOPICS = [
         pis.map(function (x) { return '<li><b>' + esc(x.id) + '</b> ' + esc(x.name) + '</li>'; }).join('') + '</ul></div>' : '') + '</div>';
   }
 
+  /** In the room: type the check-in code the session leader shows (or scan its QR code). */
+  function checkinHtml() {
+    var ci = CW.data.checkin;
+    if (!ci) return '';
+    if (ci.status) return '<div class="cw-section checkin-card"><h3>' + icon('check') + ' Checked in</h3><p class="small">You’re marked <b>' + esc(ci.status) + '</b> for today’s session.</p></div>';
+    return '<div class="cw-section checkin-card"><h3>' + icon('check') + ' Check in</h3><p class="small">Type the code shown in the room, or scan its QR code with your phone.</p>' +
+      '<div class="enroll-row"><label>Code<input id="cwCheckinPin" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. K7M2QX"></label>' +
+      '<button class="btn btn-primary btn-sm" type="button" data-act="cw-checkin">Check in</button></div></div>';
+  }
   function homeView() {
     var d = CW.data, st = d.settings;
     if (d.closedCourse) return '<div class="empty-state"><h3>This course isn’t open yet</h3><p class="muted">Your instructor is still building it. Check back soon.</p></div>';
@@ -17535,7 +20526,7 @@ window.HELP_TOPICS = [
             (!a.published ? ' · draft' : a.showFrom && a.showFrom > d.today ? ' · shows ' + esc(fmt(a.showFrom)) : '') + '</span>' +
             (ed() ? '<span class="item-tools"><button class="linkish" data-act="cw-ann-edit" data-id="' + esc(a.id) + '">Edit</button><button class="linkish" data-act="cw-ann-del" data-id="' + esc(a.id) + '">Remove</button></span>' : '') + '</div><div class="rich">' + a.body + '</div></article>';
         }).join('') + (anns.length > 3 && !CW.allAnns ? '<button class="linkish" data-act="cw-ann-all">Show all ' + anns.length + '</button>' : '') : '<p class="muted small">No announcements yet.</p>') + '</div>' : '';
-    return '<div class="cw-section"><h3>Session</h3>' + enrolledHtml() + session + calendarButtons() + '</div>' + surveyCallHtml() + anchorDocsHtml() + annHtml +
+    return '<div class="cw-section"><h3>Session</h3>' + enrolledHtml() + session + calendarButtons() + '</div>' + checkinHtml() + surveyCallHtml() + anchorDocsHtml() + annHtml +
       section('Welcome', 'welcome', st.welcome, 'Add a welcome message.') +
       roadmapCreditHtml() + alignmentHtml(d.code) +
       section('What you’ll learn', 'objectives', st.objectives, 'Add the course objectives.') +
@@ -17964,11 +20955,12 @@ window.HELP_TOPICS = [
         '<button class="btn btn-primary btn-sm" type="button" data-act="cw-enroll-other">Enroll</button></div>'
         : '<p class="muted small">' + (biz ? 'Every business participant is enrolled. Add people on the Business screen.' : 'Everyone with this session on their pathway is enrolled or has finished it.') + '</p>') + '</div>' : '';
     var roll = P.canAttend && !CW.preview;
-    return html + msg + enrollBox + waitHtml + '<h3>Taking this course (' + P.participants.length + ')</h3>' + (roll && P.participants.length ? '<p class="small muted">Roll call' + (P.sessionDate ? ' for ' + esc(fmt(P.sessionDate)) : '') + ': mark who attended. Credit still comes from the survey; administrators can grant or remove it on the person’s pathway.</p>' : '') +
+    return html + msg + enrollBox + waitHtml + '<h3>Taking this course (' + P.participants.length + ')</h3>' + (roll && P.participants.length ? '<p class="small muted">Roll call' + (P.sessionDate ? ' for ' + esc(fmt(P.sessionDate)) : '') + ': mark who attended. Credit still comes from the survey; administrators can grant or remove it on the person’s pathway.' +
+      (P.sessionDate ? ' <button class="linkish" type="button" data-act="cw-checkin-code">' + icon('check') + ' Show the check-in code</button> so people mark themselves.' : '') + '</p>' : '') +
       (P.participants.length ? '<div class="table-wrap"><table><thead><tr><th>Name</th><th>' + (biz ? 'Company' : 'District') + '</th><th>Status</th>' + (roll ? '<th>Attended</th>' : '') + (P.enrollToTake ? '<th></th>' : '') + '</tr></thead><tbody>' +
       P.participants.map(function (p) { return '<tr><td>' + esc(p.name) + '</td><td class="sub">' + esc(p.district) + '</td><td><span class="chip' + (p.status === 'Completed' ? ' st ok' : '') + '">' + esc(p.status) + '</span></td>' +
-        (roll ? '<td class="nowrap"><button class="att-btn' + (p.attendance === 'Present' ? ' on' : '') + '" type="button" data-act="cw-att" data-email="' + esc(p.email) + '" data-status="' + (p.attendance === 'Present' ? '' : 'Present') + '" aria-pressed="' + (p.attendance === 'Present') + '">Present</button>' +
-          '<button class="att-btn' + (p.attendance === 'Absent' ? ' on absent' : '') + '" type="button" data-act="cw-att" data-email="' + esc(p.email) + '" data-status="' + (p.attendance === 'Absent' ? '' : 'Absent') + '" aria-pressed="' + (p.attendance === 'Absent') + '">Absent</button></td>' : '') +
+        (roll ? '<td class="nowrap"><select class="att-sel' + (p.attendance ? ' on' : '') + '" data-email="' + esc(p.email) + '" aria-label="Attendance for ' + esc(p.name) + '"><option value="">Not marked</option>' +
+          ['Present', 'Late', 'Excused', 'Absent', 'Watched recording'].map(function (x) { return '<option' + (p.attendance === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></td>' : '') +
         (P.enrollToTake ? '<td>' + (biz ? '<button class="linkish" type="button" data-act="cw-credit" data-email="' + esc(p.email) + '" data-grant="' + (p.credit ? '' : '1') + '">' + (p.credit ? 'Remove credit' : 'Give credit') + '</button> ' : '') +
           (p.enrolled && p.status !== 'Completed' ? '<button class="linkish" type="button" data-act="cw-drop-other" data-email="' + esc(p.email) + '">Drop</button>' : '') + '</td>' : '') + '</tr>'; }).join('') +
       '</tbody></table></div>' : '<p class="muted">No one yet.</p>') + (T.viewer().canEdit ? '' : '<p class="muted small">As an instructor you see who is taking this course and the work they turn in here. You don’t see their evaluation, coaching notes, or other courses.</p>');
@@ -18385,6 +21377,24 @@ window.HELP_TOPICS = [
         api('enrollMany', d.code, who, tm ? tm.value : '').then(function (t) { CW.people = t; draw(); var b = t.bulk || {}; T.toast(b.enrolled + ' enrolled' + (b.waitlisted ? ', ' + b.waitlisted + ' on the waitlist' : '') + (b.skipped && b.skipped.length ? ', ' + b.skipped.length + ' skipped' : '') + '.'); }, function (x) { el.disabled = false; T.fail(x); });
         return true;
       }
+      case 'cw-checkin': {
+        var pinEl = document.getElementById('cwCheckinPin');
+        if (!pinEl || !pinEl.value.trim()) { T.toast('Type the code shown in the room.', true); return true; }
+        el.disabled = true;
+        api('checkIn', d.code, pinEl.value).then(function (r) { CW.data.checkin = { open: true, status: r.status }; draw(); T.toast('Checked in: ' + r.status + '.'); },
+          function (x) { el.disabled = false; T.fail(x); });
+        return true;
+      }
+      case 'cw-checkin-code': case 'cw-checkin-renew':
+        if (act === 'cw-checkin-renew' && !confirm('Make a new code? The old one stops working.')) return true;
+        api('getCheckinCode', d.code, act === 'cw-checkin-renew').then(function (r) {
+          T.openDlg('<div class="checkin-show"><h3>Check in: ' + esc(r.title) + '</h3><p class="small muted">' + esc(fmt(r.date)) + (r.opens ? ' · works ' + esc(r.opens) + ' to ' + esc(r.closes) : '') + '</p>' +
+            '<div class="checkin-pin" aria-label="Check-in code">' + esc(r.pin) + '</div>' +
+            '<div class="checkin-qr">' + (window.qrSvg ? window.qrSvg(r.url, 220) : '') + '</div>' +
+            '<p class="small">Show this on the screen. People type the code on the class page, or scan the QR code with a phone camera and sign in. They’re marked Present (Late from 15 minutes after the start).</p>' +
+            '<div class="dialog-actions"><button class="btn btn-ghost" type="button" data-act="cw-checkin-renew">Make a new code</button><button class="btn btn-primary" type="button" data-act="dlg-close">Done</button></div></div>');
+        }, T.fail);
+        return true;
       case 'cw-att':
         api('setAttendance', d.code, el.dataset.email, el.dataset.status || '').then(function (t) { CW.people = t; draw(); }, T.fail);
         return true;
@@ -18469,6 +21479,13 @@ window.HELP_TOPICS = [
     if (itemById(m[2])) go(S.cwTab || 'modules', m[2]);
     else T.toast('That item isn’t available yet.');
   }
+  // Roll call: choosing a status saves it.
+  document.addEventListener('change', function (e) {
+    var sel = e.target;
+    if (!sel || !sel.classList || !sel.classList.contains('att-sel') || !CW.data) return;
+    sel.disabled = true;
+    api('setAttendance', CW.data.code, sel.dataset.email, sel.value).then(function (t) { CW.people = t; draw(); }, function (x) { sel.disabled = false; T.fail(x); });
+  });
   window.TQC_COURSE = { open: open, handle: handle, link: link, createCourse: openCreateCourse, reset: function () { CW = { key: '' }; RECENT = []; } };
 })();
 </script>

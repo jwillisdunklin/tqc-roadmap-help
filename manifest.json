@@ -7,6 +7,7 @@
       "all"
     ],
     "video": "videos/signing-in.mp4",
+    "captions": "videos/signing-in.vtt",
     "seconds": 48,
     "shots": [
       {
@@ -64,6 +65,7 @@
       "all"
     ],
     "video": "videos/getting-around.mp4",
+    "captions": "videos/getting-around.vtt",
     "seconds": 68,
     "shots": [
       {
@@ -141,6 +143,7 @@
       "all"
     ],
     "video": "videos/demo-roles.mp4",
+    "captions": "videos/demo-roles.vtt",
     "seconds": 33,
     "shots": [
       {
@@ -184,6 +187,7 @@
       "coach"
     ],
     "video": "videos/phases.mp4",
+    "captions": "videos/phases.vtt",
     "seconds": 23,
     "shots": [
       {
@@ -216,6 +220,7 @@
       "sup"
     ],
     "video": "videos/badges.mp4",
+    "captions": "videos/badges.vtt",
     "seconds": 28,
     "shots": [
       {
@@ -254,6 +259,7 @@
       "coach"
     ],
     "video": "videos/hours.mp4",
+    "captions": "videos/hours.vtt",
     "seconds": 28,
     "shots": [
       {
@@ -291,6 +297,7 @@
       "sup"
     ],
     "video": "videos/evaluation.mp4",
+    "captions": "videos/evaluation.vtt",
     "seconds": 28,
     "shots": [
       {
@@ -329,6 +336,7 @@
       "coach"
     ],
     "video": "videos/standards-alignment.mp4",
+    "captions": "videos/standards-alignment.vtt",
     "seconds": 23,
     "shots": [
       {
@@ -361,6 +369,7 @@
       "sup"
     ],
     "video": "videos/your-pathway.mp4",
+    "captions": "videos/your-pathway.vtt",
     "seconds": 38,
     "shots": [
       {
@@ -408,6 +417,7 @@
       "sup"
     ],
     "video": "videos/calendar.mp4",
+    "captions": "videos/calendar.vtt",
     "seconds": 23,
     "shots": [
       {
@@ -441,6 +451,7 @@
       "coach"
     ],
     "video": "videos/course-learner.mp4",
+    "captions": "videos/course-learner.vtt",
     "seconds": 48,
     "shots": [
       {
@@ -486,7 +497,7 @@
       {
         "file": "shots/course-learner-09.png",
         "title": "Pathway credit",
-        "text": "Finish every requirement and the course goes to an administrator to approve for your hours. It counts once."
+        "text": "After the session, turn in its survey (or finish every requirement) and it counts on your pathway at once. It counts once."
       }
     ]
   },
@@ -499,6 +510,7 @@
       "coach"
     ],
     "video": "videos/course-discussions.mp4",
+    "captions": "videos/course-discussions.vtt",
     "seconds": 23,
     "shots": [
       {
@@ -531,6 +543,7 @@
       "sup"
     ],
     "video": "videos/enrolling.mp4",
+    "captions": "videos/enrolling.vtt",
     "seconds": 28,
     "shots": [
       {
@@ -568,6 +581,7 @@
       "sup"
     ],
     "video": "videos/hours-and-badges.mp4",
+    "captions": "videos/hours-and-badges.vtt",
     "seconds": 33,
     "shots": [
       {
@@ -610,6 +624,7 @@
       "coach"
     ],
     "video": "videos/coach-tools.mp4",
+    "captions": "videos/coach-tools.vtt",
     "seconds": 23,
     "shots": [
       {
@@ -643,6 +658,7 @@
       "admin"
     ],
     "video": "videos/course-building.mp4",
+    "captions": "videos/course-building.vtt",
     "seconds": 48,
     "shots": [
       {
@@ -701,6 +717,7 @@
       "admin"
     ],
     "video": "videos/course-grading.mp4",
+    "captions": "videos/course-grading.vtt",
     "seconds": 38,
     "shots": [
       {
@@ -748,6 +765,7 @@
       "admin"
     ],
     "video": "videos/course-admin.mp4",
+    "captions": "videos/course-admin.vtt",
     "seconds": 23,
     "shots": [
       {
@@ -780,6 +798,7 @@
       "admin"
     ],
     "video": "videos/admin-import.mp4",
+    "captions": "videos/admin-import.vtt",
     "seconds": 63,
     "shots": [
       {
@@ -852,6 +871,7 @@
       "admin"
     ],
     "video": "videos/admin-roster.mp4",
+    "captions": "videos/admin-roster.vtt",
     "seconds": 53,
     "shots": [
       {
@@ -914,6 +934,7 @@
       "admin"
     ],
     "video": "videos/admin-people.mp4",
+    "captions": "videos/admin-people.vtt",
     "seconds": 28,
     "shots": [
       {
