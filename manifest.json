@@ -414,7 +414,9 @@
     "title": "Using the calendar",
     "summary": "See every session, coaching call, and due date by month.",
     "roles": [
-      "sup"
+      "sup",
+      "coach",
+      "masa"
     ],
     "video": "videos/calendar.mp4",
     "captions": "videos/calendar.vtt",
@@ -625,7 +627,7 @@
     ],
     "video": "videos/coach-tools.mp4",
     "captions": "videos/coach-tools.vtt",
-    "seconds": 23,
+    "seconds": 28,
     "shots": [
       {
         "file": "shots/coach-tools-01.png",
@@ -644,6 +646,11 @@
       },
       {
         "file": "shots/coach-tools-04.png",
+        "title": "Their calendar and catalog",
+        "text": "The Calendar and Course Catalog tabs show their sessions, enrollments, and path, view only."
+      },
+      {
+        "file": "shots/coach-tools-05.png",
         "title": "Log hours for them",
         "text": "Mentors log Mentoring hours only. Hours wait for an administrator’s approval."
       }
