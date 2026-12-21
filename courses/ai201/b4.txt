@@ -1,0 +1,21 @@
+TITLE: AI More Than a Chatbot 2 | Delegate to AI agents
+
+DESCRIPTION:
+Module 4: give an AI agent a multi-step job, like researching prospects or a weekly brief, with a clear brief, limits, and checkpoints.
+
+Part of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).
+
+For professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.
+
+TRANSCRIPT:
+Module four, also new. Delegating to AI agents. An agent doesn’t just answer. It takes several steps on its own: it searches, reads, compares, and comes back with a result.
+
+Good first jobs: prospect research, twenty companies that fit your best customer profile, with sources. A competitor scan: what three competitors offer and charge, from their own websites. And a weekly brief, with industry news and your own numbers, every Monday on a schedule.
+
+Brief it the way you’d delegate to a person. The outcome: what done looks like. The context: your customer profile, your market, an example. The limits: what it may not do, like buy, send, sign in, or delete. The checkpoints: stop and show me before you go further. And sources: every claim with a link you can open.
+
+Here’s a brief. Find twenty companies within sixty miles that match the attached profile. For each, the name, website, what they do, and why they fit, with a link for every fact. Use only public websites. Don’t sign in, fill out forms, or contact anyone. Stop after five and show me before you continue. Then you check the five, adjust the brief, and let it finish.
+
+One caution. Agents can do real things. Start with jobs that only read and report. Anything that sends, buys, signs, or deletes waits for a person to approve it. And any contact with a prospect follows the same rules as your own outreach.
+
+Your turn. Write one delegation brief, run it with a checkpoint, and turn in what you had to correct.

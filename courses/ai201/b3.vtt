@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:01.730
+Module three is new.
+
+2
+00:00:01.730 --> 00:00:03.253
+Building a tool with AI.
+
+3
+00:00:03.253 --> 00:00:08.993
+Not by learning to program, but by describing what you need, clearly, to an AI coding assistant.
+
+4
+00:00:08.993 --> 00:00:11.570
+Here are two real examples I built that way.
+
+5
+00:00:12.470 --> 00:00:16.391
+Example one is my own speaker page, for our leadership video channel.
+
+6
+00:00:16.391 --> 00:00:18.520
+This section shows the newest videos.
+
+7
+00:00:18.520 --> 00:00:19.585
+Nobody updates it.
+
+8
+00:00:19.585 --> 00:00:23.170
+Every time a new video goes up, the page picks it up on its own.
+
+9
+00:00:24.070 --> 00:00:27.822
+It runs on Google Apps Script, which comes free with a Google account.
+
+10
+00:00:27.822 --> 00:00:29.354
+This is a piece of the code.
+
+11
+00:00:29.354 --> 00:00:30.359
+I didn’t write it.
+
+12
+00:00:30.359 --> 00:00:36.330
+I described what the page should do, the AI wrote it, and I tested every part, asking for fixes until it worked.
+
+13
+00:00:37.230 --> 00:00:38.652
+And it brings in business.
+
+14
+00:00:38.652 --> 00:00:41.653
+A booking form sends every inquiry straight to my email.
+
+15
+00:00:41.653 --> 00:00:48.076
+And visitors can sign up for a weekly email that goes out every Monday morning on a schedule, with the week’s new videos.
+
+16
+00:00:48.076 --> 00:00:50.340
+That’s a marketing engine that runs itself.
+
+17
+00:00:51.240 --> 00:00:56.771
+Example two is an interactive toolkit I built for a financial education client, embedded on their website.
+
+18
+00:00:56.771 --> 00:00:59.821
+It has tabs for cash flow, banking, home equity, and more.
+
+19
+00:00:59.821 --> 00:01:05.610
+It was built over a series of conversations with AI: here’s what we need, here’s what’s wrong, make it clearer.
+
+20
+00:01:06.510 --> 00:01:09.241
+Here’s the pension estimator, with example numbers.
+
+21
+00:01:09.241 --> 00:01:10.974
+Notice what made it trustworthy.
+
+22
+00:01:10.974 --> 00:01:15.701
+Every rule was checked against the official sources, not against what the AI remembered.
+
+23
+00:01:15.701 --> 00:01:19.010
+And automatic tests check the math every time anything changes.
+
+24
+00:01:19.910 --> 00:01:21.302
+Here’s how to build yours.
+
+25
+00:01:21.302 --> 00:01:24.755
+Describe it: who uses it, what it does, and what it must never do.
+
+26
+00:01:24.755 --> 00:01:27.022
+Start small, with one page and one feature.
+
+27
+00:01:27.022 --> 00:01:29.238
+Test it with real cases and ask for fixes.
+
+28
+00:01:29.238 --> 00:01:31.712
+Check every rule and number against the source.
+
+29
+00:01:31.712 --> 00:01:33.980
+And keep passwords and keys out of the code.
+
+30
+00:01:34.880 --> 00:01:35.409
+Your turn.
+
+31
+00:01:35.409 --> 00:01:39.881
+Write a one-page description of a small tool your customers or your team would actually use.
+
+32
+00:01:39.881 --> 00:01:41.660
+That description is most of the work.

@@ -8,50 +8,55 @@
     ],
     "video": "videos/signing-in.mp4",
     "captions": "videos/signing-in.vtt",
-    "seconds": 48,
+    "seconds": 53,
     "shots": [
       {
         "file": "shots/signing-in-01.png",
+        "title": "The sign-in page",
+        "text": "Go to roadmap.thequalitycoach.com and bookmark it."
+      },
+      {
+        "file": "shots/signing-in-02.png",
         "title": "Email",
         "text": "Type the email address the program has for you."
       },
       {
-        "file": "shots/signing-in-02.png",
+        "file": "shots/signing-in-03.png",
         "title": "Password",
         "text": "Type your password. Passwords are stored only as scrambled hashes."
       },
       {
-        "file": "shots/signing-in-03.png",
+        "file": "shots/signing-in-04.png",
         "title": "Sign in",
-        "text": "Opens your pathway. Five wrong tries lock the email for 15 minutes."
+        "text": "Opens your pathway. After five wrong tries, each new try waits a little longer; the message says how long."
       },
       {
-        "file": "shots/signing-in-04.png",
+        "file": "shots/signing-in-05.png",
         "title": "First time here, or forgot your password?",
         "text": "Click this the first time you sign in, or whenever you forget your password."
       },
       {
-        "file": "shots/signing-in-05.png",
+        "file": "shots/signing-in-06.png",
         "title": "Email me a link",
-        "text": "Type your email and click Email me a link. The link works once and lasts 24 hours."
+        "text": "Type your email and click Email me a link. It comes from The Quality Coach (joe@thequalitycoach.com), works once, and lasts 24 hours. Not there in a few minutes? Check your spam folder."
       },
       {
-        "file": "shots/signing-in-06.png",
+        "file": "shots/signing-in-07.png",
         "title": "Set your password",
         "text": "The link opens this page. Choose 10+ characters with a letter and a number (not a common word like “password”), type it twice, and click Set password and sign in."
       },
       {
-        "file": "shots/signing-in-07.png",
+        "file": "shots/signing-in-08.png",
         "title": "Explore the demo",
         "text": "Choose mentor/coach, board president, superintendent, or site administrator. All public demo views use sample people and are view only."
       },
       {
-        "file": "shots/signing-in-08.png",
+        "file": "shots/signing-in-09.png",
         "title": "Choose a role",
         "text": "View as a mentor/coach, board president, superintendent, or site administrator. Board president is a sample preview, not a live login."
       },
       {
-        "file": "shots/signing-in-09.png",
+        "file": "shots/signing-in-10.png",
         "title": "How-to guide",
         "text": "Step-by-step help with pictures, even before you sign in."
       }
@@ -60,18 +65,18 @@
   {
     "id": "getting-around",
     "title": "Getting around",
-    "summary": "Tabs, Back, Help, your password, and signing out.",
+    "summary": "Tabs, Back, Help, Feedback, your password, and signing out.",
     "roles": [
       "all"
     ],
     "video": "videos/getting-around.mp4",
     "captions": "videos/getting-around.vtt",
-    "seconds": 68,
+    "seconds": 78,
     "shots": [
       {
         "file": "shots/getting-around-01.png",
         "title": "Tabs",
-        "text": "Switch between My Pathway, Calendar, Course Catalog, Phases, Badges, Hours, Evaluation, and Standards Alignment."
+        "text": "Switch between My Pathway, Calendar, Course Catalog, Phases, Badges, Hours, Evaluation, Standards Alignment, and Sharing & goals."
       },
       {
         "file": "shots/getting-around-02.png",
@@ -115,21 +120,31 @@
       },
       {
         "file": "shots/getting-around-10.png",
+        "title": "Sharing & goals",
+        "text": "Choose what your coach, mentor, and board president can see, and write your evaluation goals."
+      },
+      {
+        "file": "shots/getting-around-11.png",
         "title": "Back",
         "text": "Goes back one screen, for example from the calendar to your pathway."
       },
       {
-        "file": "shots/getting-around-11.png",
+        "file": "shots/getting-around-12.png",
         "title": "Help",
         "text": "Opens the how-to guide, with pictures and Show me buttons."
       },
       {
-        "file": "shots/getting-around-12.png",
+        "file": "shots/getting-around-13.png",
+        "title": "Feedback",
+        "text": "Tell MASA and TQC what is working and what to change. Program administrators read it."
+      },
+      {
+        "file": "shots/getting-around-14.png",
         "title": "Change password",
         "text": "The key button changes your password."
       },
       {
-        "file": "shots/getting-around-13.png",
+        "file": "shots/getting-around-15.png",
         "title": "Sign out",
         "text": "Ends your session on this device."
       }
@@ -298,7 +313,7 @@
     ],
     "video": "videos/evaluation.mp4",
     "captions": "videos/evaluation.vtt",
-    "seconds": 28,
+    "seconds": 23,
     "shots": [
       {
         "file": "shots/evaluation-01.png",
@@ -307,21 +322,16 @@
       },
       {
         "file": "shots/evaluation-02.png",
-        "title": "Aligning evaluation",
-        "text": "The selection and labels update immediately. This message stays visible while the choice saves; you can browse other tabs."
+        "title": "Pick a tool",
+        "text": "Your choice saves right away. Badges and Standards Alignment follow it."
       },
       {
         "file": "shots/evaluation-03.png",
-        "title": "Saved alignment",
-        "text": "Wait for Evaluation saved before changing this person’s choice again. If saving fails, the previous alignment returns with a refresh or retry message."
-      },
-      {
-        "file": "shots/evaluation-04.png",
         "title": "Your local tool",
         "text": "Name the district’s tool and upload a blank copy only. Do not upload ratings, board comments, or student information."
       },
       {
-        "file": "shots/evaluation-05.png",
+        "file": "shots/evaluation-04.png",
         "title": "Use the alignment report",
         "text": "Standards Alignment organizes the evidence for board discussion and printing. Public preview choices are not saved."
       }
@@ -546,7 +556,7 @@
     ],
     "video": "videos/enrolling.mp4",
     "captions": "videos/enrolling.vtt",
-    "seconds": 28,
+    "seconds": 33,
     "shots": [
       {
         "file": "shots/enrolling-01.png",
@@ -570,8 +580,94 @@
       },
       {
         "file": "shots/enrolling-05.png",
+        "title": "Pick a time",
+        "text": "When a session is offered twice, choose the time you’ll attend. If that time is full, you join its waitlist and get an email when a seat opens."
+      },
+      {
+        "file": "shots/enrolling-06.png",
         "title": "Enrolled",
-        "text": "Click Drop if your plans change."
+        "text": "Shows your time. A confirmation email with a calendar invite follows (when the program has emails on). Click Drop if your plans change."
+      }
+    ]
+  },
+  {
+    "id": "session-survey",
+    "title": "Session sign-up and survey credit",
+    "summary": "Enroll in a live session, use its class page, and take the survey that counts it.",
+    "roles": [
+      "sup"
+    ],
+    "video": "videos/session-survey.mp4",
+    "captions": "videos/session-survey.vtt",
+    "seconds": 28,
+    "shots": [
+      {
+        "file": "shots/session-survey-01.png",
+        "title": "Enroll in a session",
+        "text": "Click a session’s title for when and where. Enroll opens the class: the join link, the documents, the recording, and the survey."
+      },
+      {
+        "file": "shots/session-survey-02.png",
+        "title": "The class page",
+        "text": "When, where, and the join link. Session documents open 30 minutes before it starts. With program emails on, a confirmation with a calendar invite arrives too."
+      },
+      {
+        "file": "shots/session-survey-03.png",
+        "title": "After the session",
+        "text": "Take the survey after the live session, or after you watch the recording. Turning it in counts the session on your pathway."
+      },
+      {
+        "file": "shots/session-survey-04.png",
+        "title": "The survey",
+        "text": "Say whether you joined live or watched the recording, rate the session, and name one thing you will do in your district."
+      },
+      {
+        "file": "shots/session-survey-05.png",
+        "title": "Credit at once",
+        "text": "Turn it in and the session counts on your pathway right away, toward your hours and badges. It counts once."
+      }
+    ]
+  },
+  {
+    "id": "sharing-goals",
+    "title": "Sharing & goals",
+    "summary": "Choose what each person sees, write your evaluation goals, and download your record.",
+    "roles": [
+      "sup"
+    ],
+    "video": "videos/sharing-goals.mp4",
+    "captions": "videos/sharing-goals.vtt",
+    "seconds": 33,
+    "shots": [
+      {
+        "file": "shots/sharing-goals-01.png",
+        "title": "Who can see my information?",
+        "text": "Open Sharing & goals. Choose, for each person assigned to you, what they can see. Administrators always see everything."
+      },
+      {
+        "file": "shots/sharing-goals-02.png",
+        "title": "Your coach",
+        "text": "Check or uncheck each item: pathway, standards, hours, goals, and coaching notes and submitted work. Then click Save sharing choices."
+      },
+      {
+        "file": "shots/sharing-goals-03.png",
+        "title": "Your board president",
+        "text": "Sees nothing until you share your goals, and then only your completed learning with those goals. Mentors never see notes or your evaluation."
+      },
+      {
+        "file": "shots/sharing-goals-04.png",
+        "title": "My evaluation goals",
+        "text": "Under each standard, write the evaluation area, your goal, and how you will measure it, then click Save evaluation goals. No ratings, board comments, or student information."
+      },
+      {
+        "file": "shots/sharing-goals-05.png",
+        "title": "When you complete the pathway",
+        "text": "If you turn it on, your board president, and up to five others you name, get one email when you earn the certificate."
+      },
+      {
+        "file": "shots/sharing-goals-06.png",
+        "title": "My record",
+        "text": "Download everything the program holds about you as spreadsheet files in a .zip. Passwords are never included."
       }
     ]
   },
@@ -873,61 +969,76 @@
   {
     "id": "admin-roster",
     "title": "Administrators: roster and approvals",
-    "summary": "Approve work, record attendance, add superintendents or a whole cohort, and review engagement.",
+    "summary": "Approve work (with Undo), record attendance, add superintendents or a whole cohort, and review engagement.",
     "roles": [
       "admin"
     ],
     "video": "videos/admin-roster.mp4",
     "captions": "videos/admin-roster.vtt",
-    "seconds": 53,
+    "seconds": 68,
     "shots": [
       {
         "file": "shots/admin-roster-01.png",
+        "title": "Program and Learner view",
+        "text": "Your tabs are grouped. Program: Roster Dashboard, Classes, PD Schedule, People & sign-in, Site settings, and Import courses. Learner view: the pathway tabs for the superintendent you pick."
+      },
+      {
+        "file": "shots/admin-roster-02.png",
         "title": "At a glance",
         "text": "How many superintendents are in each phase."
       },
       {
-        "file": "shots/admin-roster-02.png",
+        "file": "shots/admin-roster-03.png",
         "title": "Waiting for approval",
         "text": "Sessions marked complete, hours logged, and requests to count other learning."
       },
       {
-        "file": "shots/admin-roster-03.png",
-        "title": "Approve or Decline",
-        "text": "Approved items count toward badges right away. A decline asks for a short reason."
+        "file": "shots/admin-roster-04.png",
+        "title": "Approve, Ask for more, or Decline",
+        "text": "Approved items count toward badges right away. Ask for more sends it back with your question; a decline asks for a short reason."
       },
       {
-        "file": "shots/admin-roster-04.png",
+        "file": "shots/admin-roster-05.png",
+        "title": "Approve several at once",
+        "text": "Tick items, or click Select all, then Approve selected."
+      },
+      {
+        "file": "shots/admin-roster-06.png",
+        "title": "Undo",
+        "text": "Every decision offers Undo for a few seconds. A bulk approve is one Undo."
+      },
+      {
+        "file": "shots/admin-roster-07.png",
         "title": "Search",
         "text": "Find someone by name or district. Click View to open their pathway."
       },
       {
-        "file": "shots/admin-roster-05.png",
+        "file": "shots/admin-roster-08.png",
         "title": "Superintendent View",
         "text": "See exactly what that superintendent sees."
       },
       {
-        "file": "shots/admin-roster-06.png",
+        "file": "shots/admin-roster-09.png",
         "title": "Record attendance",
         "text": "Give credit for a session to everyone who attended, at once."
       },
       {
-        "file": "shots/admin-roster-07.png",
+        "file": "shots/admin-roster-10.png",
         "title": "Attendance",
         "text": "Pick the session and date, check who attended, and click Save attendance."
       },
       {
-        "file": "shots/admin-roster-08.png",
+        "file": "shots/admin-roster-11.png",
         "title": "Add superintendent",
         "text": "Adds them to the roster and emails a link to set a password."
       },
       {
-        "file": "shots/admin-roster-09.png",
+        "file": "shots/admin-roster-12.png",
         "title": "Add a cohort",
         "text": "Paste a whole cohort from a spreadsheet and email everyone a sign-in link in one step."
       },
       {
-        "file": "shots/admin-roster-10.png",
+        "file": "shots/admin-roster-13.png",
         "title": "Engagement report",
         "text": "Sign-ins, sessions, and course activity for each superintendent (counts only), plus participant feedback, for the pilot review."
       }
@@ -957,7 +1068,7 @@
       {
         "file": "shots/admin-people-03.png",
         "title": "More",
-        "text": "Edit name, Copy link (a link you can send yourself), and Turn off."
+        "text": "Edit name, Change email address, Copy link (a link you can send yourself), and Turn off."
       },
       {
         "file": "shots/admin-people-04.png",

@@ -1,0 +1,25 @@
+TITLE: AI More Than a Chatbot 2 | Build a tool with AI: two real examples
+
+DESCRIPTION:
+Module 3: two real Google Apps Script web apps built by describing them to an AI coding assistant: a speaker page that keeps itself up to date and brings in leads, and an interactive calculator for a client.
+
+Part of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).
+
+For professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.
+
+TRANSCRIPT:
+Module three is new. Building a tool with AI. Not by learning to program, but by describing what you need, clearly, to an AI coding assistant. Here are two real examples I built that way.
+
+Example one is my own speaker page, for our leadership video channel. This section shows the newest videos. Nobody updates it. Every time a new video goes up, the page picks it up on its own.
+
+It runs on Google Apps Script, which comes free with a Google account. This is a piece of the code. I didn’t write it. I described what the page should do, the AI wrote it, and I tested every part, asking for fixes until it worked.
+
+And it brings in business. A booking form sends every inquiry straight to my email. And visitors can sign up for a weekly email that goes out every Monday morning on a schedule, with the week’s new videos. That’s a marketing engine that runs itself.
+
+Example two is an interactive toolkit I built for a financial education client, embedded on their website. It has tabs for cash flow, banking, home equity, and more. It was built over a series of conversations with AI: here’s what we need, here’s what’s wrong, make it clearer.
+
+Here’s the pension estimator, with example numbers. Notice what made it trustworthy. Every rule was checked against the official sources, not against what the AI remembered. And automatic tests check the math every time anything changes.
+
+Here’s how to build yours. Describe it: who uses it, what it does, and what it must never do. Start small, with one page and one feature. Test it with real cases and ask for fixes. Check every rule and number against the source. And keep passwords and keys out of the code.
+
+Your turn. Write a one-page description of a small tool your customers or your team would actually use. That description is most of the work.

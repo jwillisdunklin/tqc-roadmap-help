@@ -1,0 +1,80 @@
+[
+  {
+    "id": "b0",
+    "title": "Welcome back: from your tasks to your team",
+    "ytTitle": "AI More Than a Chatbot 2 | Welcome back: from your tasks to your team",
+    "description": "A short welcome to Course 2: what is new, how it builds on Course 1, and how the course works.\n\nPart of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).\n\nFor professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.",
+    "seconds": 49,
+    "length": "0:49",
+    "mp4": "b0.mp4",
+    "vtt": "b0.vtt",
+    "pdf": "b0-slides.pdf",
+    "voice": "clone"
+  },
+  {
+    "id": "b1",
+    "title": "From prompts to workflows, and a marketing engine",
+    "ytTitle": "AI More Than a Chatbot 2 | From prompts to workflows, and a marketing engine",
+    "description": "Module 1: turn a prompt that worked into a repeatable workflow, chain steps together, and build a weekly marketing engine.\n\nPart of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).\n\nFor professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.",
+    "seconds": 75,
+    "length": "1:15",
+    "mp4": "b1.mp4",
+    "vtt": "b1.vtt",
+    "pdf": "b1-slides.pdf",
+    "voice": "clone"
+  },
+  {
+    "id": "b2",
+    "title": "Your documents and your data",
+    "ytTitle": "AI More Than a Chatbot 2 | Your documents and your data",
+    "description": "Module 2: ask questions of your own documents, find the themes in customer and employee comments, and question a spreadsheet, then check the answers.\n\nPart of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).\n\nFor professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.",
+    "seconds": 67,
+    "length": "1:07",
+    "mp4": "b2.mp4",
+    "vtt": "b2.vtt",
+    "pdf": "b2-slides.pdf",
+    "voice": "clone"
+  },
+  {
+    "id": "b3",
+    "title": "Build a tool with AI: two real examples",
+    "ytTitle": "AI More Than a Chatbot 2 | Build a tool with AI: two real examples",
+    "description": "Module 3: two real Google Apps Script web apps built by describing them to an AI coding assistant: a speaker page that keeps itself up to date and brings in leads, and an interactive calculator for a client.\n\nPart of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).\n\nFor professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.",
+    "seconds": 103,
+    "length": "1:43",
+    "mp4": "b3.mp4",
+    "vtt": "b3.vtt",
+    "pdf": "b3-slides.pdf",
+    "voice": "clone"
+  },
+  {
+    "id": "b4",
+    "title": "Delegate to AI agents",
+    "ytTitle": "AI More Than a Chatbot 2 | Delegate to AI agents",
+    "description": "Module 4: give an AI agent a multi-step job, like researching prospects or a weekly brief, with a clear brief, limits, and checkpoints.\n\nPart of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).\n\nFor professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.",
+    "seconds": 90,
+    "length": "1:30",
+    "mp4": "b4.mp4",
+    "vtt": "b4.vtt",
+    "pdf": "b4-slides.pdf",
+    "voice": "clone"
+  },
+  {
+    "id": "b5",
+    "title": "The human advantage: leading your team through it",
+    "ytTitle": "AI More Than a Chatbot 2 | The human advantage: leading your team through it",
+    "description": "Module 5: what your people need from you as AI changes their work, a task audit, a team conversation, team norms, and your 90-day roadmap.\n\nPart of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).\n\nFor professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.",
+    "seconds": 103,
+    "length": "1:43",
+    "mp4": "b5.mp4",
+    "vtt": "b5.vtt",
+    "pdf": "b5-slides.pdf",
+    "voice": "clone"
+  },
+  {
+    "id": "d2",
+    "title": "Session slides",
+    "pdf": "d2-slides.pdf",
+    "deck": true
+  }
+]

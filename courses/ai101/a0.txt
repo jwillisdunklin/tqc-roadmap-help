@@ -1,0 +1,19 @@
+TITLE: AI: More Than a Chatbot | Welcome: what this course will do for you
+
+DESCRIPTION:
+A short welcome to the self-paced AI: More Than a Chatbot: what you will be able to do, and how the course works.
+
+Part of AI: More Than a Chatbot, a course for business leaders and managers from The Quality Coach (in person or self-paced).
+
+For professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.
+
+TRANSCRIPT:
+Welcome. I’m glad you’re here. Most leaders have tried an AI chatbot once or twice, asked it something, and thought, that’s neat. Then went back to work the old way. This course is about the other way.
+
+This isn’t a tour of fifty tools. You’ll learn two practical uses you can do tomorrow, with your own work, and one advanced idea that changes how you work: an assistant that already knows your business.
+
+Every module works the same way. Watch a short video. Try it right away on your own real work, not a made-up example. Check what the AI got wrong, because it will get something wrong. Turn in what you did, and your instructor replies with feedback. And every use comes with a one-page tool you can keep.
+
+Here’s what you need. An account with any of the main assistants: ChatGPT, Claude, Gemini, or Microsoft Copilot. If your company already pays for one, use that. Know your company’s rules on AI, if it has them. Bring one real task you’d love to get off your plate. And plan on about two hours, in as many sittings as you like.
+
+One rule runs through everything: AI drafts, and you decide. Let’s get started.

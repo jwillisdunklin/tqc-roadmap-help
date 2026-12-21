@@ -1,0 +1,21 @@
+TITLE: AI: More Than a Chatbot | The advanced idea: an assistant that knows your business
+
+DESCRIPTION:
+Module 4: build a custom AI assistant with your business context and standing instructions, so you stop explaining yourself every time.
+
+Part of AI: More Than a Chatbot, a course for business leaders and managers from The Quality Coach (in person or self-paced).
+
+For professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.
+
+TRANSCRIPT:
+Module four. The advanced idea. An assistant that already knows your business, so you stop explaining yourself every time you open a chat.
+
+Every major assistant has a place to build one. ChatGPT has Projects and custom G P Ts. Claude has Projects. Gemini has Gems. Microsoft Copilot has agents. The names change, but the idea is the same: standing instructions plus your documents.
+
+You can build one in fifteen minutes. Name the job, like marketing helper, or new hire coach. Write standing instructions: who it serves, what tone to use, and what it must never do. Add knowledge: your services, your prices, your F A Qs, and your best examples. Then test it with three real requests, and fix the instructions where it misses.
+
+Here’s an example. You help our company write marketing for small manufacturers in our region. Use the attached service list, price sheet, and our five best emails. Sound practical and friendly, never hype. Never invent prices, results, or customer quotes; if you don’t know, ask me. And always end with one question I should answer before this goes out. That last line keeps you in charge.
+
+Which jobs deserve an assistant? Ask four questions. Does it repeat every week or month? Is it mostly words or numbers? Can you check the result quickly? And would a mistake be cheap to fix? Four yeses, and you’ve found a good one.
+
+Your turn. Build one assistant for one job you do every week, test it three times, and turn in its instructions.

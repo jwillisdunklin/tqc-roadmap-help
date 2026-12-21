@@ -1,0 +1,19 @@
+TITLE: AI More Than a Chatbot 2 | Your documents and your data
+
+DESCRIPTION:
+Module 2: ask questions of your own documents, find the themes in customer and employee comments, and question a spreadsheet, then check the answers.
+
+Part of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).
+
+For professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.
+
+TRANSCRIPT:
+Module two. Your documents and your data. The most useful answers come from what your business already has.
+
+Try three things. Your documents: upload the handbook, a contract, or your past proposals, and ask questions that get answers with page references. Your comments: upload survey answers or online reviews, and get the themes, how many people said each one, and real quotes. And your spreadsheet: sales, jobs, or hours. Who grew, who went quiet, and what changed.
+
+Here’s a marketing use most businesses never try. Upload your sales by customer. Ask which ten customers bought less this year than last, with the change and the month they slowed down, as a table you can check. Then ask for a short check-in note you can personalize. Winning back a quiet customer is usually cheaper than finding a new one.
+
+Then check it. Spot-check three rows by hand. Ask what it left out and why. Ask for real quotes, not just themes, so you can see the evidence. And remove names and private details before you upload, unless your company has approved that tool for them.
+
+Your turn. Pick one document, one set of comments, or one spreadsheet, and find one thing you didn’t know.

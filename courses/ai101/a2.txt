@@ -1,0 +1,21 @@
+TITLE: AI: More Than a Chatbot | Practical use 1: Meetings and messages
+
+DESCRIPTION:
+Module 2: prepare for a meeting, turn notes into decisions and follow-ups, and draft the hard email you have been putting off.
+
+Part of AI: More Than a Chatbot, a course for business leaders and managers from The Quality Coach (in person or self-paced).
+
+For professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.
+
+TRANSCRIPT:
+Module two. Practical use number one: meetings and messages. This is where most leaders get their first real hour back.
+
+Think before, during, and after. Before: paste in what you know and ask for an agenda, the outcome you want, and the three questions you need answered. During: if your meeting tool has a built-in note-taker, use it, and tell everyone first. After: paste the notes and ask for the decisions, who owns what, and by when. Then have it draft the follow-up email.
+
+Here’s the prompt. Here are my rough notes from today’s meeting. List the decisions we made, the action items with an owner and a due date, and the open questions. Flag anything that’s unclear instead of guessing. Then draft a short follow-up email. That one line, flag anything unclear instead of guessing, keeps it from making up an owner or a date.
+
+The second half of this use is the message you’ve been avoiding. The late payment reminder. The no to a good employee’s request. Describe the situation, leave out names and private details, and ask for three versions: direct, warm, and brief. Then ask how it might land with the person reading it. Use what helps, and make sure it sounds like you before you send it.
+
+Two cautions. Recording or transcribing a meeting without telling people is a real legal and trust problem, so announce it every time and follow your company’s rules. And keep personnel, medical, and customer account details out of any tool your company hasn’t approved.
+
+Your turn. Pick one real meeting and one real message this week. Use the playbook, and note what you had to fix.

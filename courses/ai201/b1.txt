@@ -1,0 +1,19 @@
+TITLE: AI More Than a Chatbot 2 | From prompts to workflows, and a marketing engine
+
+DESCRIPTION:
+Module 1: turn a prompt that worked into a repeatable workflow, chain steps together, and build a weekly marketing engine.
+
+Part of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).
+
+For professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.
+
+TRANSCRIPT:
+Module one. From prompts to workflows. A prompt that worked once is a lucky break. A workflow is something your team can do every week.
+
+A workflow is a chain of steps. Gather the inputs. Ask it to think first: options, objections, what’s missing. Then ask for the draft, in your format. Then a check, with a checklist that both the AI and a person run. And save the prompts as a playbook, so anyone on your team can repeat it.
+
+Here’s the deeper version of finding customers: a weekly marketing engine. On Monday, pick one real question a customer asked this week. Turn it into a post, an email, a short video script, and a page for your website. Review the facts, the prices, and the voice. Schedule it, with a person pressing send. And every week, look at which one brought a reply, and do more of that.
+
+Here’s the chain. Step one: here is a customer question and our answer. Before you write anything, list five angles, and the objection a skeptical buyer would raise. Wait for me to pick one. Step two: use angle three, and draft the post, the email, and the script. Step three: check every claim against our service sheet. Asking it to wait, and to check, is what makes the output better than a single prompt.
+
+Your turn. Take the best prompt from your Course one log, turn it into a three-step chain, and save it as a playbook your team can use.

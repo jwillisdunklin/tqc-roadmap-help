@@ -1,0 +1,21 @@
+TITLE: AI: More Than a Chatbot | More than a chatbot, and the prompt formula
+
+DESCRIPTION:
+Module 1: what AI can do beyond a chat window, where it fails, and a four-part prompt formula you can use today.
+
+Part of AI: More Than a Chatbot, a course for business leaders and managers from The Quality Coach (in person or self-paced).
+
+For professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.
+
+TRANSCRIPT:
+Module one. More than a chatbot. Let’s start with what AI can actually do for a leader, and how to ask so you get something useful.
+
+Think of four jobs. A drafter, for the first draft of an email, a post, a plan, or a procedure. A thinking partner, that pushes back on your idea and finds the holes. An analyst, that reads the documents, the comments, and the spreadsheet for you. And an assistant, that already knows your business and handles routine work. Most people only ever use the first one.
+
+It’s strong at first drafts, summaries, finding themes, giving you options, and changing the tone of something you wrote. It’s weak at facts you didn’t give it, at knowing your people, at math you didn’t check, and at judgment. It will sound confident either way. That’s why you check.
+
+Here’s the formula. Persona, task, context, format. Persona: who should it be? An experienced operations manager, a skeptical customer. Task: exactly what you want, with one clear verb. Context: who it’s for, why it matters, and what you already know. Format: how long, what tone, bullets or a table or an email.
+
+Here’s the difference. Instead of, write a thank-you email to my team, try this. You are a plain-spoken plant manager. Write a short thank-you email to my second shift crew. They covered three extra weekends so we could ship a rush order on time. Mention that the customer noticed. Under a hundred and twenty words, warm, no clichés. Then push back. Make it sound more like me. Cut the first sentence. The second and third tries are where it gets good.
+
+The simplest way to remember it: treat AI like a capable new hire on their first day. Brief it well, then check the work. Now try it on something real.

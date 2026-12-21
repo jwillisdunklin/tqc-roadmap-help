@@ -1,0 +1,17 @@
+TITLE: AI More Than a Chatbot 2 | Welcome back: from your tasks to your team
+
+DESCRIPTION:
+A short welcome to Course 2: what is new, how it builds on Course 1, and how the course works.
+
+Part of AI More Than a Chatbot 2, the second course in the AI for Leaders series from The Quality Coach (in person, virtual, or self-paced).
+
+For professional learning. Product names and features change often; check your company’s rules before you use any AI tool with work information.
+
+TRANSCRIPT:
+Welcome back. In Course one, you used AI for your own work: meetings and messages, finding customers, and an assistant that knows your business. Course two goes deeper.
+
+Here’s what goes deeper. One-off prompts become repeatable workflows. Marketing becomes a weekly engine. And you’ll put your own documents and data to work. Here’s what’s new. You’ll see two real tools I built by describing them to AI, without writing the code myself. You’ll delegate multi-step work to AI agents. And you’ll lead your team through the change, which turns out to matter more than any tool.
+
+Before you start, bring your thirty day log from Course one. If you didn’t keep one, start now. Have the assistant you built open. And plan on about three hours, in as many sittings as you like.
+
+The tools will keep changing. Leading your people through the change is the advantage that lasts. Let’s go.

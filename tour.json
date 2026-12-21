@@ -5,11 +5,11 @@
   "video": "videos/tour.mp4",
   "captions": "videos/tour.vtt",
   "poster": "shots/tour-poster.png",
-  "seconds": 112,
+  "seconds": 113,
   "transcript": [
     "This is the TQC Leadership Roadmap. In the next two minutes, I’ll show you how simple it is to grow as a leader when everything lives in one place.",
     "Getting in takes seconds. Use your email and a password you choose. The very first time, one emailed link sets you up.",
-    "Your pathway opens right away. It tells you where you are, the one thing to do next, and exactly what each phase needs, from the day you’re hired through Year 3.",
+    "Your pathway opens right away. It tells you where you are, the one thing to do next, and exactly what each phase needs, from the day you’re hired through Year 3. Every screen opens quickly, on any device.",
     "Every session, coaching call, and due date sits on one calendar, so nothing sneaks up on you.",
     "Courses work the way you’d expect: modules, readings, quizzes, and discussions, with a progress bar that shows what’s left.",
     "Want more? Browse the catalog and enroll yourself with one click. It lands on your calendar automatically.",
@@ -19,7 +19,7 @@
     "And you stay in control. You decide, person by person, what your coach, your mentor, and your board president can see.",
     "Coaches and mentors see their own people at a glance, with anyone who needs a nudge flagged at the top, and a booking link that makes the next meeting one click away.",
     "For program staff, approvals take a single click, with an undo if you change your mind. Attendance can even take care of itself, with a check-in code or a Zoom report.",
-    "And if you ever get stuck, help is built right in, with a Show me button and a short video for every screen.",
+    "And if you ever get stuck, help is built right in, with a Show me button and a short video for the main screens.",
     "Explore the demo, or sign in, and see for yourself how easy growing as a leader can be."
   ],
   "shots": [
@@ -36,7 +36,7 @@
     {
       "file": "shots/tour-pathway.jpg",
       "title": "Always know your next step",
-      "text": "Your pathway opens right away. It tells you where you are, the one thing to do next, and exactly what each phase needs, from the day you’re hired through Year 3."
+      "text": "Your pathway opens right away. It tells you where you are, the one thing to do next, and exactly what each phase needs, from the day you’re hired through Year 3. Every screen opens quickly, on any device."
     },
     {
       "file": "shots/tour-calendar.jpg",
@@ -86,7 +86,7 @@
     {
       "file": "shots/tour-help.jpg",
       "title": "Help on every screen",
-      "text": "And if you ever get stuck, help is built right in, with a Show me button and a short video for every screen."
+      "text": "And if you ever get stuck, help is built right in, with a Show me button and a short video for the main screens."
     },
     {
       "file": "shots/tour-end.jpg",
