@@ -896,7 +896,7 @@
   {
     "id": "admin-import",
     "title": "Administrators: import courses",
-    "summary": "Bring courses in from Canvas, Google Classroom, or TalentLMS as unpublished drafts, using the synthetic sample export.",
+    "summary": "Bring courses in from Canvas, Google Classroom, or a course list as unpublished drafts, using the synthetic sample export.",
     "roles": [
       "admin"
     ],
@@ -912,7 +912,7 @@
       {
         "file": "shots/admin-import-02.png",
         "title": "Choose the source",
-        "text": "Canvas (.imscc), Google Classroom (Google Takeout), or TalentLMS (CSV or XLSX plus course files)."
+        "text": "Canvas (.imscc), Google Classroom (Google Takeout), or a course list from another system (CSV or XLSX plus course files)."
       },
       {
         "file": "shots/admin-import-03.png",

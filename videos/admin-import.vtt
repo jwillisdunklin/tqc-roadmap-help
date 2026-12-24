@@ -2,7 +2,7 @@ WEBVTT
 
 1
 00:00:00.000 --> 00:00:03.000
-Administrators: import courses: Bring courses in from Canvas, Google Classroom, or TalentLMS as unpublished drafts, using the synthetic sample export.
+Administrators: import courses: Bring courses in from Canvas, Google Classroom, or a course list as unpublished drafts, using the synthetic sample export.
 
 2
 00:00:03.000 --> 00:00:08.000
@@ -10,7 +10,7 @@ Import courses. Under Program, open Import courses. Classes also has an Import c
 
 3
 00:00:08.000 --> 00:00:13.000
-Choose the source. Canvas (.imscc), Google Classroom (Google Takeout), or TalentLMS (CSV or XLSX plus course files).
+Choose the source. Canvas (.imscc), Google Classroom (Google Takeout), or a course list from another system (CSV or XLSX plus course files).
 
 4
 00:00:13.000 --> 00:00:18.000
