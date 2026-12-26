@@ -8,7 +8,7 @@
     ],
     "video": "videos/signing-in.mp4",
     "captions": "videos/signing-in.vtt",
-    "seconds": 53,
+    "seconds": 58,
     "shots": [
       {
         "file": "shots/signing-in-01.png",
@@ -42,21 +42,26 @@
       },
       {
         "file": "shots/signing-in-07.png",
+        "title": "Request access",
+        "text": "Not in the program yet? Click Request access and tell the program team who you are. They’ll email you."
+      },
+      {
+        "file": "shots/signing-in-08.png",
         "title": "Set your password",
         "text": "The link opens this page. Choose 10+ characters with a letter and a number (not a common word like “password”), type it twice, and click Set password and sign in."
       },
       {
-        "file": "shots/signing-in-08.png",
+        "file": "shots/signing-in-09.png",
         "title": "Explore the demo",
         "text": "Choose mentor/coach, board president, superintendent, or site administrator. All public demo views use sample people and are view only."
       },
       {
-        "file": "shots/signing-in-09.png",
+        "file": "shots/signing-in-10.png",
         "title": "Choose a role",
         "text": "View as a mentor/coach, board president, superintendent, or site administrator. Board president is a sample preview, not a live login."
       },
       {
-        "file": "shots/signing-in-10.png",
+        "file": "shots/signing-in-11.png",
         "title": "How-to guide",
         "text": "Step-by-step help with pictures, even before you sign in."
       }
@@ -464,7 +469,7 @@
     ],
     "video": "videos/course-learner.mp4",
     "captions": "videos/course-learner.vtt",
-    "seconds": 48,
+    "seconds": 53,
     "shots": [
       {
         "file": "shots/course-learner-01.png",
@@ -509,7 +514,12 @@
       {
         "file": "shots/course-learner-09.png",
         "title": "Pathway credit",
-        "text": "After the session, turn in its survey (or finish every requirement) and it counts on your pathway at once. It counts once."
+        "text": "A live session counts when you turn in its survey, unless the class page says everything must be done. A self-paced course counts when everything is done, including its survey."
+      },
+      {
+        "file": "shots/course-learner-10.png",
+        "title": "Questions?",
+        "text": "Ask your instructor about the class right here; the answer comes to your email. For help with the site, use the support address."
       }
     ]
   },
@@ -614,7 +624,7 @@
       {
         "file": "shots/session-survey-03.png",
         "title": "After the session",
-        "text": "Take the survey after the live session, or after you watch the recording. Turning it in counts the session on your pathway."
+        "text": "Take the survey after the live session, or after you watch the recording. Turning it in counts the session on your pathway. If your instructor asks for everything to be done first, this page says so."
       },
       {
         "file": "shots/session-survey-04.png",
@@ -762,7 +772,7 @@
     ],
     "video": "videos/course-building.mp4",
     "captions": "videos/course-building.vtt",
-    "seconds": 48,
+    "seconds": 53,
     "shots": [
       {
         "file": "shots/course-building-01.png",
@@ -776,36 +786,41 @@
       },
       {
         "file": "shots/course-building-03.png",
+        "title": "Credit for a live class",
+        "text": "Turning in the survey gives credit. Clear this box to ask for everything instead. Self-paced courses always need everything done, including the survey."
+      },
+      {
+        "file": "shots/course-building-04.png",
         "title": "Announcements",
         "text": "Post news to everyone taking the course, now or on a date."
       },
       {
-        "file": "shots/course-building-04.png",
+        "file": "shots/course-building-05.png",
         "title": "Add a module",
         "text": "One per week, unit, or topic. Set prerequisites and an unlock date."
       },
       {
-        "file": "shots/course-building-05.png",
+        "file": "shots/course-building-06.png",
         "title": "Add to a module",
         "text": "Page, video, slide show, resource, assignment, quiz, or discussion."
       },
       {
-        "file": "shots/course-building-06.png",
+        "file": "shots/course-building-07.png",
         "title": "The editor",
         "text": "Format text, add images, links, YouTube, Vimeo, Loom, or Google Drive videos, and documents. Set dates and the completion requirement."
       },
       {
-        "file": "shots/course-building-07.png",
+        "file": "shots/course-building-08.png",
         "title": "Reorder",
         "text": "Move items and modules up and down."
       },
       {
-        "file": "shots/course-building-08.png",
+        "file": "shots/course-building-09.png",
         "title": "Learner preview",
         "text": "See exactly what learners see. Drafts and future items are hidden."
       },
       {
-        "file": "shots/course-building-09.png",
+        "file": "shots/course-building-10.png",
         "title": "Publish",
         "text": "Drafts are visible only to instructors and administrators until you publish."
       }
